@@ -75,19 +75,19 @@
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check JavaScript syntax
+      - name: Syntax check
         run: |
           node --check app/app.js
           node --check app/model.js
           node --check app/views.js
           node --check app/cloud.js
           node --check app/cli.cjs
-      - name: Run workspace and command tests
+      - name: Tests
         run: node --test app/tests/*.test.cjs
 
   github-pages:
-    if: github.event_name != 'pull_request' &amp;&amp; github.ref == 'refs/heads/main'
-    needs: source-and-tests</code></pre>
+    needs: source-and-tests
+    if: github.ref == 'refs/heads/main'</code></pre>
         </figure>
 
         <p><code>needs: source-and-tests</code> is the whole idea. If the first job fails, the second never starts; the previously deployed artefact stays live. A pull request runs the tests but cannot deploy, because the Pages job is restricted to pushes on <code>main</code>.</p>
@@ -102,7 +102,9 @@
         <figure class="code-block">
           <figcaption>Staging step — explicit file list</figcaption>
           <pre><code>mkdir -p _site
-for file in index.html styles.css model.js views.js cloud.js app.js; do
+files="index.html styles.css model.js"
+files="$files views.js cloud.js app.js"
+for file in $files; do
   cp "app/$file" "_site/$file"
 done</code></pre>
         </figure>
@@ -114,13 +116,17 @@ done</code></pre>
 
         <figure class="code-block">
           <figcaption>Cloud configuration guard</figcaption>
-          <pre><code>if (!url &amp;&amp; !publishableKey) process.exit(0);
-if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url) ||
-    !/^sb_publishable_[A-Za-z0-9_-]+$/.test(publishableKey)) {
-  throw new Error('Set both Reifold Supabase repository variables to valid public client values.');
+          <pre><code>if (!url &amp;&amp; !key) process.exit(0);
+
+const okUrl = /^https:\/\/[a-z0-9]+\.supabase\.co$/;
+const okKey = /^sb_publishable_[A-Za-z0-9_-]+$/;
+if (!okUrl.test(url) ||
+    !okKey.test(key)) {
+  throw new Error('Set both public client variables.');
 }
-const marker = '&lt;script type="application/json" id="cloud-config"&gt;{}&lt;/script&gt;';
-if (!html.includes(marker)) throw new Error('Cloud config slot is missing.');</code></pre>
+
+const slot = '&lt;script id="cloud-config"&gt;{}&lt;/script&gt;';
+if (!html.includes(slot)) throw new Error('Slot missing.');</code></pre>
         </figure>
 
         <p>A malformed key becomes a failed build instead of a page that loads and then cannot sync. The publishable key is public by design; the workflow never handles a secret key, because the browser should never receive one.</p>

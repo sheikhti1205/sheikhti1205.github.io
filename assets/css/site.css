@@ -1483,6 +1483,15 @@ button {
 }
 
 @media (max-width: 640px) {
+  .code-block {
+    margin-inline: calc(var(--gutter) * -1);
+    border-radius: 0;
+    border-inline: 0;
+  }
+  .code-block pre { font-size: 11px; padding: 14px var(--gutter); }
+}
+
+@media (max-width: 640px) {
   :root { --gutter: 20px; --header-h: 58px; }
   .caps { grid-template-columns: 1fr; }
   .cap { min-height: 0; }

@@ -69,7 +69,8 @@
           <figcaption>app/model.js — the wrapper</figcaption>
           <pre><code>((root, factory) =&gt; {
   const api = factory();
-  if (typeof module === 'object' &amp;&amp; module.exports) module.exports = api;
+  if (typeof module === 'object' &amp;&amp;
+      module.exports) module.exports = api;
   else root.ReifoldModel = api;
 })(globalThis, () =&gt; {
   'use strict';
@@ -85,19 +86,27 @@
         <figure class="code-block">
           <figcaption>Statuses, fields and the alias table</figcaption>
           <pre><code>const STATUSES = [
-  { id: 'progress', label: 'In Progress' }, { id: 'todo', label: 'To Do' },
-  { id: 'blocked', label: 'Blocked' }, { id: 'deferred', label: 'Deferred' },
+  { id: 'progress', label: 'In Progress' },
+  { id: 'todo', label: 'To Do' },
+  { id: 'blocked', label: 'Blocked' },
+  { id: 'deferred', label: 'Deferred' },
   { id: 'done', label: 'Completed' },
 ];
 const fields = [
-  'id', 'title', 'status', 'workstream', 'category', 'subcategory', 'description',
-  'done_so_far', 'remaining', 'next_action', 'blocker', 'reason', 'evidence',
-  'depends_on', 'priority', 'size', 'area', 'when',
+  'id', 'title', 'status', 'workstream',
+  'category', 'subcategory', 'description',
+  'done_so_far', 'remaining', 'next_action',
+  'blocker', 'reason', 'evidence',
+  'depends_on', 'priority', 'size',
+  'area', 'when',
 ];
 const taskAliases = {
-  workstream: ['area'], category: ['cat'], subcategory: ['sub'],
-  next_action: ['next'], done_so_far: ['doneSoFar', 'sofar'], remaining: ['remain'],
-  depends_on: ['dependency', 'dep'], priority: ['pri'],
+  workstream: ['area'], category: ['cat'],
+  subcategory: ['sub'], next_action: ['next'],
+  done_so_far: ['doneSoFar', 'sofar'],
+  remaining: ['remain'],
+  depends_on: ['dependency', 'dep'],
+  priority: ['pri'],
 };</code></pre>
         </figure>
 

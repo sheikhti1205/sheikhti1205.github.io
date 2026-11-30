@@ -78,7 +78,7 @@
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Version sync (root == mobile) + clean tree
+      - name: Version sync
         run: node scripts/check-version-sync.mjs</code></pre>
         </figure>
 
@@ -97,12 +97,12 @@
 
         <figure class="code-block">
           <figcaption>Brand provenance gate</figcaption>
-          <pre><code>- name: Canonical brand provenance and reference gate (no APK)
+          <pre><code>- name: Canonical brand gate (no APK)
   run: |
     node scripts/check-brand-consistency.mjs
-    node --test scripts/check-brand-consistency.test.mjs
+    node --test scripts/check-brand-*.test.mjs
 
-- name: Reproduce brand derivatives from the master asset
+- name: Reproduce brand derivatives
   run: |
     python -m pip install Pillow==11.1.0
     python scripts/generate-brand-assets.py --check
