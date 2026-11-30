@@ -1248,6 +1248,7 @@ button {
   padding-block: var(--s9);
   border-top: 1px solid var(--border);
 }
+.case-body > * { min-width: 0; }
 .case-body:first-of-type { border-top: 0; }
 
 .case-aside {
@@ -1316,7 +1317,7 @@ button {
 .article-lede { font-size: 16.5px; color: var(--text-2); max-width: 60ch; line-height: 1.62; }
 
 .article { padding-block: var(--s9); }
-.article .prose { max-width: 68ch; margin-inline: auto; }
+.article .prose { max-width: 68ch; }
 .article .prose h2 { font-size: clamp(21px, 2.4vw, 26px); letter-spacing: -0.025em; margin-top: var(--s9); margin-bottom: var(--s4); }
 .article .prose h2:first-child { margin-top: 0; }
 .article .prose h3 { margin-top: var(--s7); }
