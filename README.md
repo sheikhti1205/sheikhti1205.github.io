@@ -1,46 +1,31 @@
-# Sheikh Tawsif Bin Aftab — GitHub Pages portfolio
+# sheikhti1205.github.io
 
-This folder is prepared for the GitHub Pages user site:
+Personal portfolio site for **Sheikh Tawsif Bin Aftab**, published with GitHub
+Pages at <https://sheikhti1205.github.io/>.
 
-`https://sheikhti1205.github.io/`
+The site is a single static page. There is no build step and no dependencies:
+`index.html` carries the markup, styles and the theme script.
 
-## 1. Create the repository
+## Files
 
-Create a **public** repository under `sheikhti1205` named exactly:
+| File           | Purpose                                            |
+| -------------- | -------------------------------------------------- |
+| `index.html`   | The whole site — content, styles and theme script. |
+| `robots.txt`   | Allows crawlers and points to the sitemap.         |
+| `sitemap.xml`  | Single-URL sitemap for search engines.             |
+| `.nojekyll`    | Serves files as-is instead of running Jekyll.      |
 
-`sheikhti1205.github.io`
+## Editing
 
-Do not add a template or generated site; an empty repository is fine.
+- **Projects** — each entry is an `<article class="project">` block inside the
+  `.projects` grid. The status pill is a `<span class="status">`.
+- **Colours** — theme tokens live in `:root` for light mode and
+  `[data-theme="dark"]` for dark mode.
+- **Theme choice** — the toggle stores the visitor's preference under the
+  `portfolio-theme` key in `localStorage`, falling back to the operating
+  system preference.
 
-## 2. Upload the site
+## Publishing
 
-Upload `index.html` to the repository root and commit it to `main`.
-
-## 3. Enable GitHub Pages
-
-In the repository, open **Settings → Pages**.
-
-Under **Build and deployment**:
-- Source: **Deploy from a branch**
-- Branch: **main**
-- Folder: **/(root)**
-
-Save. GitHub says initial publication can take up to about 10 minutes.
-
-## 4. Verify with Google Search Console
-
-1. Open Google Search Console: https://search.google.com/search-console
-2. Add a **URL-prefix** property: `https://sheikhti1205.github.io/` (include the final slash).
-3. Choose **HTML file** verification and download the exact file Google gives you.
-4. Upload that file unchanged to the **repository root**, beside `index.html`.
-5. Wait for GitHub Pages to publish the file.
-6. Open the exact file URL in a private/incognito window to confirm it is publicly accessible.
-7. Return to Search Console and click **Verify**.
-
-**Important:** The Google verification file is unique to your Google account. It is intentionally not included here and must not be fabricated, renamed, or edited. Keep it in the repository after verification so ownership remains verified.
-
-## Notes
-
-- This is a public portfolio. Anything committed to this repository and anything served by GitHub Pages is public.
-- Review the project descriptions and links before publishing. Project status labels are intentionally conservative.
-- Do not put passwords, API keys, private contact details, or other secrets in this repository.
+Pages serves the repository root from `main`. Commit to `main` and the site
+redeploys automatically; a change usually appears within a minute or two.
