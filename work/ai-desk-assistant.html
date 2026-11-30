@@ -124,6 +124,11 @@
             <path class="line" d="M452 96H520" marker-end="url(#ad-arrow)"/>
             <path class="line" d="M636 142V190H106V150" marker-end="url(#ad-arrow)"/>
           </svg>
+          <ol class="arch-stack" aria-label="Components">
+            <li><span class="arch-node">ESP32-S3</span><span class="arch-note">mic · TFT · speaker</span></li>
+            <li><span class="arch-node">FastAPI bridge</span><span class="arch-note">Windows PC · local</span></li>
+            <li><span class="arch-node">AI service</span><span class="arch-note">speech-to-text · chat · text-to-speech</span></li>
+          </ol>
         </div>
         <p>Keeping the model off the device was a constraint, not a preference: an ESP32-S3 cannot host speech recognition. The interesting part is the seam — the device has to behave well while the network is slow, and the bridge has to return audio the device can actually play (8&nbsp;kHz WAV).</p>
       </div>

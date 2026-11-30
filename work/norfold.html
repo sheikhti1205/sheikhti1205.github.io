@@ -134,6 +134,14 @@
             <path class="line" d="M372 92V152" marker-end="url(#nf-arrow)"/>
             <path class="line" d="M472 191H544" marker-end="url(#nf-arrow)"/>
           </svg>
+          <ol class="arch-stack" aria-label="Components">
+            <li><span class="arch-node">React + Capacitor</span><span class="arch-note">browser and Android shell</span></li>
+            <li><span class="arch-node">On-device</span><span class="arch-note">smart search · match suggestions</span></li>
+            <li><span class="arch-node">Supabase</span><span class="arch-note">auth · Postgres · storage</span></li>
+            <li><span class="arch-node">Edge functions</span><span class="arch-note">privileged actions</span></li>
+            <li><span class="arch-node">FCM push</span><span class="arch-note">wake the app, not the text</span></li>
+            <li><span class="arch-node">Release workflow</span><span class="arch-note">signed beta build</span></li>
+          </ol>
         </div>
         <p>The split is intentional. Matching is a local operation over reports the device already has, so it stays fast and private. Shared state — accounts, comments, conversations, moderation — belongs on the server, where a role can actually be checked.</p>
       </div>

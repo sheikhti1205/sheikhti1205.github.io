@@ -131,6 +131,14 @@
             <path class="line" d="M475 157H510V227H538" marker-end="url(#rf-arrow)"/>
             <path class="line" d="M380 172V240" stroke-dasharray="4 4" marker-end="url(#rf-arrow)"/>
           </svg>
+          <ol class="arch-stack" aria-label="Components">
+            <li><span class="arch-node">Browser app</span><span class="arch-note">app.js · views.js</span></li>
+            <li><span class="arch-node">CLI</span><span class="arch-note">cli.cjs</span></li>
+            <li><span class="arch-node">model.js</span><span class="arch-note">workspace rules</span></li>
+            <li><span class="arch-node">localStorage</span><span class="arch-note">per-origin workspace</span></li>
+            <li><span class="arch-node">workspace.json</span><span class="arch-note">portable backup</span></li>
+            <li><span class="arch-node">cloud.js</span><span class="arch-note">optional Supabase</span></li>
+          </ol>
         </div>
         <p>The dashed edge is optional by design. The public app works with no backend at all; when Supabase variables exist at deploy time, the workflow injects a public URL and publishable key into the page and the cloud module becomes available. A workspace can also be exported and restored between origins, which is the documented way to move it between browsers.</p>
       </div>

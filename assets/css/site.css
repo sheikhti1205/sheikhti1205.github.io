@@ -1283,15 +1283,41 @@ button {
   background: var(--surface);
   padding: var(--s5);
   margin-block: var(--s5);
-  overflow-x: auto;
 }
-.arch svg { display: block; width: 100%; height: auto; min-width: 520px; }
+.arch svg { display: block; width: 100%; height: auto; }
 .arch text { font-family: var(--font-mono); font-size: 11px; fill: var(--text-2); }
 .arch text.label { fill: var(--text); font-family: var(--font-sans); font-size: 12.5px; font-weight: 500; }
 .arch .box { fill: var(--bg-raised); stroke: var(--border-strong); }
 .arch .box-accent { fill: var(--accent-soft); stroke: var(--accent); }
 .arch .line { stroke: var(--border-strong); fill: none; }
 .arch .arrowhead { fill: var(--border-strong); }
+
+/* Narrow screens get the same components as a vertical stack, not a scrollbar. */
+.arch-stack { display: none; }
+.arch-stack li {
+  position: relative;
+  margin-left: 4px;
+  padding: 0 0 var(--s4) 22px;
+  border-left: 1px solid var(--border-strong);
+}
+.arch-stack li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.arch-stack li::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.arch-node { display: block; font-size: 14px; font-weight: 500; color: var(--text); }
+.arch-note { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--text-3); margin-top: 2px; }
+
+@media (max-width: 760px) {
+  .arch svg { display: none; }
+  .arch-stack { display: grid; gap: 0; }
+}
 
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s5); }
 .gallery figure { margin: 0; }
@@ -1341,7 +1367,8 @@ button {
 .code-block pre {
   margin: 0;
   padding: var(--s4);
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: 12.5px;
   line-height: 1.65;
