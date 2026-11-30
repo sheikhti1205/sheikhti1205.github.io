@@ -1293,7 +1293,7 @@ button {
 .arch .arrowhead { fill: var(--border-strong); }
 
 /* Narrow screens get the same components as a vertical stack, not a scrollbar. */
-.arch-stack { display: none; }
+.arch-stack { display: none; list-style: none; padding: 0; margin: 0; }
 .arch-stack li {
   position: relative;
   margin-left: 4px;
