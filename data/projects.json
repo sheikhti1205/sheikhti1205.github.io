@@ -76,9 +76,9 @@
     {
       "name": "CodeHolder",
       "displayName": "CodeHolder",
-      "summary": "Programming exercises, coursework, solved problems and experiments.",
-      "category": "web",
-      "status": "in-development",
+      "summary": "Programming exercises, coursework, solved problems and small experiments.",
+      "category": "other",
+      "status": "ongoing",
       "language": "TeX",
       "topics": [
         "algorithms",
@@ -94,10 +94,10 @@
     },
     {
       "name": "FindBack-Models",
-      "displayName": "FindBack-Models",
+      "displayName": "FindBack Models",
       "summary": "Model distribution and integrity metadata for the FindBack/Norfold product lineage.",
-      "category": "web",
-      "status": "in-development",
+      "category": "other",
+      "status": "support",
       "language": "Shell",
       "topics": [],
       "htmlUrl": "https://github.com/sheikhti1205/FindBack-Models",
@@ -107,10 +107,10 @@
     },
     {
       "name": "DBMS_Project",
-      "displayName": "DBMS_Project",
-      "summary": "Team/course project: normalized Bangladesh environmental database with SQLite, MySQL/MariaDB and Python tooling.",
-      "category": "web",
-      "status": "in-development",
+      "displayName": "DBMS Project",
+      "summary": "A normalized Bangladesh environmental database built with SQLite, MySQL/MariaDB and Python tooling.",
+      "category": "backend",
+      "status": "coursework",
       "language": "Python",
       "topics": [
         "bangladesh",

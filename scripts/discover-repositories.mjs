@@ -62,6 +62,24 @@ const CURATED = {
     category: "embedded",
     status: "prototype",
   },
+  CodeHolder: {
+    displayName: "CodeHolder",
+    summary: "Programming exercises, coursework, solved problems and small experiments.",
+    category: "other",
+    status: "ongoing",
+  },
+  "FindBack-Models": {
+    displayName: "FindBack Models",
+    summary: "Model distribution and integrity metadata for the FindBack/Norfold product lineage.",
+    category: "other",
+    status: "support",
+  },
+  DBMS_Project: {
+    displayName: "DBMS Project",
+    summary: "A normalized Bangladesh environmental database built with SQLite, MySQL/MariaDB and Python tooling.",
+    category: "backend",
+    status: "coursework",
+  },
 };
 
 if (!TOKEN) {
