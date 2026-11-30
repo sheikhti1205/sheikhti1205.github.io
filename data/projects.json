@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "owner": "sheikhti1205",
-  "generatedAt": "2026-11-30T13:05:41.262Z",
+  "generatedAt": "2026-11-30T13:15:23.659Z",
   "source": "https://api.github.com/users/sheikhti1205/repos",
   "projects": [
     {
@@ -22,7 +22,7 @@
       ],
       "htmlUrl": "https://github.com/sheikhti1205/Norfold",
       "homepage": "https://findbackapp.social",
-      "pushedAt": "2026-11-30T11:40:19Z",
+      "pushedAt": "2026-11-30T13:06:52Z",
       "featured": false
     },
     {
@@ -76,9 +76,9 @@
     {
       "name": "CodeHolder",
       "displayName": "CodeHolder",
-      "summary": "Programming exercises, coursework, solved problems and small experiments.",
-      "category": "other",
-      "status": "ongoing",
+      "summary": "Programming exercises, coursework, solved problems and experiments.",
+      "category": "web",
+      "status": "in-development",
       "language": "TeX",
       "topics": [
         "algorithms",
@@ -94,10 +94,10 @@
     },
     {
       "name": "FindBack-Models",
-      "displayName": "FindBack Models",
+      "displayName": "FindBack-Models",
       "summary": "Model distribution and integrity metadata for the FindBack/Norfold product lineage.",
-      "category": "other",
-      "status": "support",
+      "category": "web",
+      "status": "in-development",
       "language": "Shell",
       "topics": [],
       "htmlUrl": "https://github.com/sheikhti1205/FindBack-Models",
@@ -107,10 +107,10 @@
     },
     {
       "name": "DBMS_Project",
-      "displayName": "DBMS Project",
-      "summary": "A normalized Bangladesh environmental database built with SQLite, MySQL/MariaDB and Python tooling.",
-      "category": "backend",
-      "status": "coursework",
+      "displayName": "DBMS_Project",
+      "summary": "Team/course project: normalized Bangladesh environmental database with SQLite, MySQL/MariaDB and Python tooling.",
+      "category": "web",
+      "status": "in-development",
       "language": "Python",
       "topics": [
         "bangladesh",
