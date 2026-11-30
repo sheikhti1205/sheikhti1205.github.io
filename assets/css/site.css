@@ -1402,6 +1402,7 @@ button {
 .resume-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 
 @media print {
+  @page { margin: 14mm; }
   :root,
   [data-theme="dark"],
   [data-theme="amoled"] {
