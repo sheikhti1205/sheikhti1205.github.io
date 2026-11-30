@@ -1,0 +1,51 @@
+name: Portfolio catalogue sync
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/discover-repositories.mjs"
+      - "scripts/validate-portfolio.mjs"
+      - ".github/workflows/portfolio-sync.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Discover public repositories
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate catalogue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PORTFOLIO_OWNER: sheikhti1205
+        run: node scripts/discover-repositories.mjs
+
+      - name: Validate catalogue
+        run: node scripts/validate-portfolio.mjs
+
+      - name: Commit the catalogue when it changed
+        run: |
+          if git diff --quiet -- data/projects.json; then
+            echo "Catalogue unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/projects.json
+          git commit -m "chore: refresh project catalogue"
+          git push

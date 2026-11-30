@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "owner": "sheikhti1205",
+  "generatedAt": "2026-11-30T00:00:00.000Z",
+  "source": "https://api.github.com/users/sheikhti1205/repos",
+  "projects": [
+    {
+      "name": "Norfold",
+      "displayName": "Norfold",
+      "summary": "A local-first lost-and-found network for reporting, matching and recovering lost items.",
+      "category": "mobile",
+      "status": "beta",
+      "language": "TypeScript",
+      "topics": ["android", "capacitor", "local-first", "lost-and-found", "react", "supabase"],
+      "htmlUrl": "https://github.com/sheikhti1205/Norfold",
+      "homepage": "https://findbackapp.social",
+      "pushedAt": "2026-11-30T11:40:19Z",
+      "featured": false
+    },
+    {
+      "name": "reifold",
+      "displayName": "ReiFold",
+      "summary": "A local-first Kanban workspace and command-line tool sharing one JSON workspace model.",
+      "category": "tooling",
+      "status": "live",
+      "language": "JavaScript",
+      "topics": ["javascript", "kanban", "local-first"],
+      "htmlUrl": "https://github.com/sheikhti1205/reifold",
+      "homepage": null,
+      "pushedAt": "2026-11-30T05:21:48Z",
+      "featured": false
+    },
+    {
+      "name": "MinuteMeadow",
+      "displayName": "MinuteMeadow",
+      "summary": "An Android focus timer with pixel-art companions.",
+      "category": "mobile",
+      "status": "in-development",
+      "language": "Dart",
+      "topics": ["android", "flutter"],
+      "htmlUrl": "https://github.com/sheikhti1205/MinuteMeadow",
+      "homepage": null,
+      "pushedAt": "2026-11-27T13:38:27Z",
+      "featured": false
+    },
+    {
+      "name": "LNotes",
+      "displayName": "LNotes",
+      "summary": "A local-first, Markdown-first notes project with a web prototype and native Android scaffold.",
+      "category": "mobile",
+      "status": "paused",
+      "language": "Dart",
+      "topics": ["android", "jetpack-compose", "kotlin", "local-first", "markdown", "react"],
+      "htmlUrl": "https://github.com/sheikhti1205/LNotes",
+      "homepage": null,
+      "pushedAt": "2026-11-03T12:16:06Z",
+      "featured": false
+    },
+    {
+      "name": "AI-Desk-Assistant",
+      "displayName": "AI Desk Assistant",
+      "summary": "ESP32-S3 voice assistant with display UI, microphone/speaker controls and a local FastAPI bridge.",
+      "category": "embedded",
+      "status": "prototype",
+      "language": "C++",
+      "topics": ["cpp", "embedded", "esp32", "fastapi", "voice-assistant"],
+      "htmlUrl": "https://github.com/sheikhti1205/AI-Desk-Assistant",
+      "homepage": null,
+      "pushedAt": "2026-06-16T16:05:24Z",
+      "featured": false
+    }
+  ]
+}

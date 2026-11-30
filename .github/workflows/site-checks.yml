@@ -1,0 +1,33 @@
+name: Site checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Structure, links and catalogue
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Parse the sync scripts
+        run: |
+          node --check scripts/discover-repositories.mjs
+          node --check scripts/validate-portfolio.mjs
+          node --check scripts/check-site.mjs
+
+      - name: Check pages and internal links
+        run: node scripts/check-site.mjs
+
+      - name: Validate the project catalogue
+        run: node scripts/validate-portfolio.mjs

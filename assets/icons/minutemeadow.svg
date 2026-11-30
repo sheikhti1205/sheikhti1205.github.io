@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MinuteMeadow">
+  <rect width="64" height="64" rx="14" fill="#262d37"/>
+  <circle cx="32" cy="27" r="9.5" fill="none" stroke="#f3f5f9" stroke-width="2.4"/>
+  <path d="M32 27v-5M32 15.5V13M25 12h14" stroke="#f3f5f9" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="32" y="52" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="9" letter-spacing="1.6" fill="#a9b2c0">MM</text>
+</svg>

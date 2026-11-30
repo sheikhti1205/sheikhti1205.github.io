@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AI Desk Assistant">
+  <rect width="64" height="64" rx="14" fill="#262d37"/>
+  <rect x="22" y="17" width="20" height="20" rx="2.5" fill="none" stroke="#f3f5f9" stroke-width="2.2"/>
+  <rect x="28" y="23" width="8" height="8" rx="1" fill="none" stroke="#f3f5f9" stroke-width="1.8"/>
+  <path d="M26 13v4M38 13v4M26 37v4M38 37v4M18 23h4M18 31h4M42 23h4M42 31h4" stroke="#f3f5f9" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="32" y="53" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="9" letter-spacing="1.6" fill="#a9b2c0">AD</text>
+</svg>

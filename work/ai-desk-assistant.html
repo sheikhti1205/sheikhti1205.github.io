@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Desk Assistant — ESP32-S3 voice assistant | Sheikh Tawsif Bin Aftab</title>
+<meta name="description" content="Case study: an ESP32-S3 desk assistant with a round TFT interface, microphone and speaker, a local FastAPI bridge and phone-hosted AI services.">
+<link rel="canonical" href="https://sheikhti1205.github.io/work/ai-desk-assistant.html">
+<meta name="author" content="Sheikh Tawsif Bin Aftab">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Desk Assistant — ESP32-S3 voice assistant">
+<meta property="og:description" content="Hardware, firmware and a local bridge: an ESP32-S3 device talking to AI services through a PC and a phone.">
+<meta property="og:url" content="https://sheikhti1205.github.io/work/ai-desk-assistant.html">
+<meta property="og:site_name" content="Sheikh Tawsif Bin Aftab">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem("portfolio-theme");document.documentElement.setAttribute("data-theme",t==="dark"||t==="amoled"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">Sheikh Tawsif <span class="brand-role">Software Developer</span></a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a class="nav-link" href="/work/" aria-current="page">Work</a>
+      <a class="nav-link" href="/notes/">Notes</a>
+      <a class="nav-link" href="/#about">About</a>
+      <a class="nav-link" href="/#contact">Contact</a>
+      <a class="nav-link" href="/resume.html">Résumé</a>
+    </nav>
+    <div class="header-tools">
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button class="theme-btn" type="button" data-theme-btn="light" aria-pressed="false" aria-label="Light theme" title="Light"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-sun"></use></svg></button>
+        <button class="theme-btn" type="button" data-theme-btn="dark" aria-pressed="false" aria-label="Dark theme" title="Dark"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-moon"></use></svg></button>
+        <button class="theme-btn" type="button" data-theme-btn="amoled" aria-pressed="false" aria-label="Black theme" title="Black"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-contrast"></use></svg></button>
+      </div>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-menu"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap case-hero">
+    <a class="crumb" href="/work/"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-left"></use></svg> All work</a>
+    <div class="case-head">
+      <div>
+        <h1 class="case-title"><span class="project-icon"><img src="/assets/icons/ai-desk.svg" alt="" width="56" height="56"></span> AI Desk Assistant</h1>
+        <p class="case-lede">An ESP32-S3 desk companion with a round TFT interface, microphone and speaker. It records a short voice command, sends it to a local FastAPI bridge, and plays back an answer produced by a phone-hosted OpenAI-compatible service.</p>
+        <div class="case-actions">
+          <a class="btn btn-primary" href="https://github.com/sheikhti1205/AI-Desk-Assistant" rel="noopener">Source <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/sheikhti1205/AI-Desk-Assistant/blob/main/Documentation/Wiring.md" rel="noopener">Wiring notes</a>
+        </div>
+      </div>
+      <dl class="case-meta">
+        <div class="fact"><dt>Status</dt><dd><span class="status status--paused">Prototype</span></dd></div>
+        <div class="fact"><dt>Built</dt><dd>June 2026</dd></div>
+        <div class="fact"><dt>Board</dt><dd>ESP32-S3</dd></div>
+        <div class="fact"><dt>Firmware</dt><dd>C++ (Arduino)</dd></div>
+        <div class="fact"><dt>Bridge</dt><dd>Python · FastAPI</dd></div>
+        <div class="fact"><dt>CI</dt><dd>None</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="case-body">
+      <div class="case-aside"><span class="num">01</span><h2>Overview</h2></div>
+      <div class="prose">
+        <p>A desk device with a small screen that shows a clock, weather and system pages, and answers spoken questions. It is deliberately not an always-listening assistant: the button decides when audio is captured.</p>
+        <p>The flow is three presses. The first enters AI mode, the second starts recording, the third stops and sends the request. While waiting, the face shows a rotating animation; while speaking, it changes colour. Touch cycles the display pages, and a setup access point serves a configuration page with a QR code.</p>
+        <figure class="case-figure" style="margin-top:var(--s6)">
+          <img src="/assets/img/aidesk-esp32.png" alt="An ESP32-S3 development board, the controller used in the build." width="800" height="600" loading="lazy">
+          <figcaption>ESP32-S3 development board — component reference from the project report.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="case-aside"><span class="num">02</span><h2>Hardware</h2></div>
+      <div class="prose">
+        <p>Off-the-shelf modules, documented pin by pin in the repository so the build can be repeated.</p>
+        <dl class="facts" style="margin-top:var(--s5)">
+          <div class="fact"><dt>Controller</dt><dd>ESP32-S3 · UI, Wi-Fi, mic sampling, speaker PWM</dd></div>
+          <div class="fact"><dt>Display</dt><dd>ST7789 240×240 TFT</dd></div>
+          <div class="fact"><dt>Input</dt><dd>MAX4466 microphone · TTP223 touch · push button</dd></div>
+          <div class="fact"><dt>Audio out</dt><dd>HW-104 amplifier (right channel) · XL6009 booster · speaker</dd></div>
+          <div class="fact"><dt>Bridge</dt><dd>Windows PC running the FastAPI server</dd></div>
+          <div class="fact"><dt>AI service</dt><dd>Android phone running Tool Neuron or another compatible endpoint</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="case-aside"><span class="num">03</span><h2>Architecture</h2></div>
+      <div class="prose">
+        <p>The device does capture and playback; it does not run a model. The bridge owns the request, and the AI service owns transcription, chat and speech synthesis.</p>
+        <div class="arch">
+          <svg viewBox="0 0 760 220" role="img" aria-labelledby="ad-arch-title">
+            <title id="ad-arch-title">AI Desk Assistant data flow: the ESP32-S3 records audio from the microphone and sends it over Wi-Fi to a FastAPI bridge on a PC. The bridge calls a phone-hosted OpenAI-compatible service for speech-to-text, chat and text-to-speech, then returns a transcript, a response and an audio URL that the device plays through the speaker.</title>
+            <defs><marker id="ad-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrowhead" d="M0 0L10 5L0 10z"/></marker></defs>
+            <rect class="box box-accent" x="16" y="76" width="180" height="66" rx="8"/>
+            <text class="label" x="106" y="102" text-anchor="middle">ESP32-S3</text>
+            <text x="106" y="120" text-anchor="middle">mic · TFT · speaker</text>
+
+            <rect class="box" x="272" y="76" width="180" height="66" rx="8"/>
+            <text class="label" x="362" y="102" text-anchor="middle">FastAPI bridge</text>
+            <text x="362" y="120" text-anchor="middle">Windows PC · local</text>
+
+            <rect class="box" x="528" y="76" width="216" height="66" rx="8"/>
+            <text class="label" x="636" y="102" text-anchor="middle">AI service</text>
+            <text x="636" y="120" text-anchor="middle">STT · chat · TTS</text>
+
+            <text x="236" y="56" text-anchor="middle">audio</text>
+            <text x="490" y="56" text-anchor="middle">request</text>
+            <text x="636" y="176" text-anchor="middle">transcript + audio URL</text>
+
+            <path class="line" d="M196 96H264" marker-end="url(#ad-arrow)"/>
+            <path class="line" d="M452 96H520" marker-end="url(#ad-arrow)"/>
+            <path class="line" d="M636 142V190H106V150" marker-end="url(#ad-arrow)"/>
+          </svg>
+        </div>
+        <p>Keeping the model off the device was a constraint, not a preference: an ESP32-S3 cannot host speech recognition. The interesting part is the seam — the device has to behave well while the network is slow, and the bridge has to return audio the device can actually play (8&nbsp;kHz WAV).</p>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="case-aside"><span class="num">04</span><h2>Decisions</h2></div>
+      <div class="prose">
+        <h3>Explicit recording, not wake-word listening</h3>
+        <p>A three-press flow is unambiguous and cheap: no always-on microphone, no wake-word model, no accidental captures. The button is the consent gesture.</p>
+        <h3>A local bridge instead of cloud credentials on the device</h3>
+        <p>API keys stay on the PC and the phone. The device only knows the bridge's address, which also makes it possible to swap providers without reflashing.</p>
+        <h3>Design for the failure case</h3>
+        <p>Waiting, speaking and setup each have their own visual state. The setup access point exists so a device with no saved network can be configured without a serial console.</p>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="case-aside"><span class="num">05</span><h2>Status</h2></div>
+      <div class="prose">
+        <p>A finished prototype, not a maintained product. The last commit is 16 June 2026, there is no CI, and the repository was cleaned for storage and submission — runtime configuration, credentials, generated audio and Python environments were removed. The documentation, wiring map, pin table, report and troubleshooting notes remain.</p>
+        <p>It is included because hardware changes the kind of engineer you become: latency, power, audio quality and a device that cannot be redeployed with a git push.</p>
+        <div class="case-actions">
+          <a class="btn btn-ghost btn-sm" href="https://github.com/sheikhti1205/AI-Desk-Assistant" rel="noopener">Repository</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/sheikhti1205/AI-Desk-Assistant/blob/main/Documentation/Wiring.md" rel="noopener">Wiring</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/sheikhti1205/AI-Desk-Assistant/blob/main/Documentation/Troubleshooting.md" rel="noopener">Troubleshooting</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <p class="footer-brand">Sheikh Tawsif Bin Aftab</p>
+        <p class="footer-tag">Product-minded software developer. Web, Android, backend and embedded systems.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>Elsewhere</h3>
+          <a href="https://github.com/sheikhti1205" rel="me noopener">GitHub</a>
+          <a href="mailto:sheikhti1205@outlook.com">Email</a>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <a href="/work/">Work</a>
+          <a href="/notes/">Notes</a>
+          <a href="/resume.html">Résumé</a>
+        </div>
+        <div class="footer-col">
+          <h3>Status</h3>
+          <span style="font-size:13.5px;color:var(--text-2)">Open to internships</span>
+          <span style="font-size:13.5px;color:var(--text-2)">Chattogram, Bangladesh</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Sheikh Tawsif Bin Aftab</span>
+      <span>Hand-written HTML, CSS and JavaScript · no trackers</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
