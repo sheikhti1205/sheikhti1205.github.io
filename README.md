@@ -14,6 +14,11 @@ The site is a single static page. There is no build step and no dependencies:
 | `robots.txt`   | Allows crawlers and points to the sitemap.         |
 | `sitemap.xml`  | Single-URL sitemap for search engines.             |
 | `.nojekyll`    | Serves files as-is instead of running Jekyll.      |
+| `googlede85975afa72d0cf.html` | Google Search Console ownership file. |
+
+Keep `googlede85975afa72d0cf.html` at the repository root with its exact name and
+contents. Search Console checks it periodically, and deleting it revokes the
+site's verified ownership.
 
 ## Editing
 
