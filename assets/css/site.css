@@ -659,7 +659,7 @@ button {
 @media (prefers-reduced-motion: reduce) { .carousel-track { scroll-behavior: auto; } }
 
 @media (min-width: 900px) {
-  .carousel-track { grid-auto-columns: calc(100% - 56px); }
+  .carousel-track { grid-auto-columns: 100%; }
 }
 
 .slide { scroll-snap-align: start; min-width: 0; }
@@ -741,22 +741,22 @@ button {
 
 .plate {
   position: relative;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 16 / 10;
   border: 1px solid var(--border);
   border-radius: var(--radius-feature);
   background-color: var(--surface);
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--border) 62%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--border) 62%, transparent) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
   display: flex;
   flex-direction: column;
-  padding: clamp(16px, 2.4vw, 28px);
+  padding: clamp(16px, 2.4vw, 26px);
   overflow: hidden;
 }
 
 .plate-top,
-.plate-foot {
+.plate-caption {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -772,14 +772,14 @@ button {
   flex: 1;
   display: grid;
   place-items: center;
-  padding-block: var(--s5);
+  padding-block: var(--s3);
 }
 
 .brand-tile {
   display: grid;
   place-items: center;
-  width: clamp(96px, 22vw, 132px);
-  height: clamp(96px, 22vw, 132px);
+  width: clamp(84px, 16vw, 112px);
+  height: clamp(84px, 16vw, 112px);
   border-radius: 26%;
   background: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.08);
@@ -789,11 +789,32 @@ button {
 .brand-tile img { width: 78%; height: 78%; object-fit: contain; }
 .brand-tile svg { width: 78%; height: 78%; }
 
-.plate-foot .plate-stack { color: var(--text-2); }
+.plate-caption {
+  display: grid;
+  gap: 3px;
+  justify-items: start;
+  padding-top: var(--s3);
+  border-top: 1px solid var(--border);
+  text-transform: none;
+}
+.plate-name {
+  font-family: var(--font-sans);
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: var(--text);
+}
+.plate-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
 
 @media (max-width: 900px) {
-  .plate { aspect-ratio: 16 / 10; }
-  .plate { order: -1; }
+  .plate { aspect-ratio: 16 / 11; order: -1; }
 }
 
 .dots {
@@ -935,8 +956,8 @@ button {
 .note-row:hover { background: var(--surface); }
 .note-row:hover .note-title { color: var(--accent); }
 .note-date { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-3); }
-.note-title { font-size: clamp(17px, 2vw, 21px); font-weight: 500; letter-spacing: -0.018em; transition: color var(--t-fast) var(--ease); }
-.note-sub { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+.note-title { display: block; font-size: clamp(17px, 2vw, 21px); font-weight: 500; letter-spacing: -0.018em; transition: color var(--t-fast) var(--ease); }
+.note-sub { display: block; font-size: 13px; color: var(--text-2); margin-top: 4px; }
 .note-arrow { color: var(--text-3); }
 .note-arrow svg { width: 18px; height: 18px; }
 

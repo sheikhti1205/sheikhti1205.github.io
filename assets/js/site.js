@@ -6,6 +6,17 @@
   var root = document.documentElement;
   var THEME_KEY = "portfolio-theme";
   var THEMES = ["light", "dark", "amoled"];
+  var STATUS_LABELS = {
+    beta: "Beta",
+    live: "Live",
+    alpha: "Alpha",
+    prototype: "Prototype",
+    "in-development": "In development",
+    ongoing: "Ongoing",
+    support: "Support",
+    coursework: "Coursework",
+    archived: "Archived",
+  };
 
   /* ---------- Theme ---------- */
 
@@ -214,16 +225,25 @@
             main.className = "project-main";
             var title = document.createElement("h2");
             title.className = "project-name";
-            title.textContent = project.name;
+            title.textContent = project.displayName || project.name;
             var badge = document.createElement("span");
             badge.className = "status status--dev";
-            badge.textContent = project.language || "Public";
+            badge.textContent = STATUS_LABELS[project.status] || "Public";
             title.appendChild(badge);
             var desc = document.createElement("p");
             desc.className = "project-desc";
             desc.textContent = project.summary || "Public repository.";
             main.appendChild(title);
             main.appendChild(desc);
+            if (project.language) {
+              var tags = document.createElement("div");
+              tags.className = "project-tags";
+              var tag = document.createElement("span");
+              tag.className = "tag";
+              tag.textContent = project.language;
+              tags.appendChild(tag);
+              main.appendChild(tags);
+            }
 
             var links = document.createElement("div");
             links.className = "project-links";

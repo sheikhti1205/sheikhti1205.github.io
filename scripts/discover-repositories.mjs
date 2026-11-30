@@ -26,6 +26,44 @@ const EXCLUDED = new Set([
 
 const CATEGORIES = new Set(["web", "mobile", "desktop", "backend", "embedded", "tooling", "experiment", "other"]);
 
+/**
+ * Hand-maintained metadata for projects with a case study. A repository
+ * manifest still wins over this table, and this table wins over the GitHub
+ * description, so a scheduled regeneration cannot flatten curated copy.
+ */
+const CURATED = {
+  Norfold: {
+    displayName: "Norfold",
+    summary: "A local-first lost-and-found network for reporting, matching and recovering lost items.",
+    category: "mobile",
+    status: "beta",
+  },
+  reifold: {
+    displayName: "ReiFold",
+    summary: "A local-first Kanban workspace and command-line tool sharing one JSON workspace model.",
+    category: "tooling",
+    status: "live",
+  },
+  LNotes: {
+    displayName: "LNotes",
+    summary: "A local-first, Markdown-first notes project with a web prototype and a native Android app.",
+    category: "mobile",
+    status: "alpha",
+  },
+  MinuteMeadow: {
+    displayName: "MinuteMeadow",
+    summary: "An Android focus timer with sessions, breaks, laps and device-local history.",
+    category: "mobile",
+    status: "in-development",
+  },
+  "AI-Desk-Assistant": {
+    displayName: "AI Desk Assistant",
+    summary: "An ESP32-S3 voice assistant with a round display and a local FastAPI bridge.",
+    category: "embedded",
+    status: "prototype",
+  },
+};
+
 if (!TOKEN) {
   console.error("discover-repositories: GITHUB_TOKEN is required.");
   process.exit(1);
@@ -100,11 +138,13 @@ function isEligible(repo, manifest) {
 }
 
 function toProject(repo, manifest) {
+  const curated = CURATED[repo.name] || {};
   const topics = Array.isArray(repo.topics) ? repo.topics.slice(0, 8) : [];
-  const category = CATEGORIES.has(manifest?.category) ? manifest.category : inferCategory(repo, topics);
-  const name = clean(manifest?.displayName || repo.name, 80);
-  const summary = clean(manifest?.summary || repo.description || "Public repository.", 220);
-  const status = clean(manifest?.status || "in-development", 24);
+  const candidateCategory = manifest?.category || curated.category;
+  const category = CATEGORIES.has(candidateCategory) ? candidateCategory : inferCategory(repo, topics);
+  const name = clean(manifest?.displayName || curated.displayName || repo.name, 80);
+  const summary = clean(manifest?.summary || curated.summary || repo.description || "Public repository.", 220);
+  const status = clean(manifest?.status || curated.status || "in-development", 24);
 
   return {
     name: repo.name,

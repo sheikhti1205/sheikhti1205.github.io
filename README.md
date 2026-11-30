@@ -69,8 +69,11 @@ A repository can override its catalogue entry with an optional
 ```
 
 `hidden: true` keeps a public repository out of the catalogue. Unknown fields
-are ignored. Without a manifest, the repository name, description, topics and
-language are used.
+are ignored. Precedence is manifest, then the `CURATED` table in
+`scripts/discover-repositories.mjs` (hand-written copy for the projects with a
+case study), then the GitHub description, topics and language.
+
+Without either, the repository name, description, topics and language are used.
 
 ## Deployment
 
