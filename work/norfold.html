@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Norfold — lost and found, reunited | Sheikh Tawsif Bin Aftab</title>
-<meta name="description" content="Case study: Norfold, a local-first lost-and-found network built with React, Capacitor and Supabase, shipped as an Android beta through a gated release workflow.">
+<meta name="description" content="Case study: Norfold, a local-first lost-and-found network built with React, Capacitor and Supabase, released as an Android beta through a gated release workflow.">
 <link rel="canonical" href="https://sheikhti1205.github.io/work/norfold.html">
 <meta name="author" content="Sheikh Tawsif Bin Aftab">
 <meta property="og:type" content="article">
@@ -51,9 +51,9 @@
     <div class="case-head">
       <div>
         <h1 class="case-title"><span class="project-icon project-icon--light"><img src="/assets/img/norfold-mark-dark.png" alt="" width="56" height="56"></span> Norfold</h1>
-        <p class="case-lede">A local-first lost-and-found network for reporting, matching and recovering lost items. React and Capacitor on the client, Supabase behind it, shipped as an Android beta through a release workflow that is the only thing allowed to publish.</p>
+        <p class="case-lede">Norfold — formerly FindBack — is a local-first lost-and-found network for reporting, matching and recovering lost items. React and Capacitor on the client, Supabase behind it, released as an Android beta through a release workflow that is the only thing allowed to publish.</p>
         <div class="case-actions">
-          <a class="btn btn-primary" href="https://findbackapp.social" rel="noopener">Live site <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg></a>
+          <a class="btn btn-primary" href="https://findbackapp.social" rel="noopener">Web app <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg></a>
           <a class="btn btn-ghost" href="https://github.com/sheikhti1205/Norfold" rel="noopener">Source</a>
           <a class="btn btn-ghost" href="https://github.com/sheikhti1205/Norfold/releases" rel="noopener">Releases</a>
         </div>
@@ -63,7 +63,7 @@
         <div class="fact"><dt>Version</dt><dd>0.16.0-beta.3</dd></div>
         <div class="fact"><dt>Platforms</dt><dd>Android, web</dd></div>
         <div class="fact"><dt>Stack</dt><dd>React · TypeScript · Capacitor · Supabase</dd></div>
-        <div class="fact"><dt>Workflows</dt><dd>16</dd></div>
+        <div class="fact"><dt>Automated checks</dt><dd>unit · JVM · SQL probes</dd></div>
         <div class="fact"><dt>Updated</dt><dd>November 2026</dd></div>
       </dl>
     </div>
@@ -76,22 +76,28 @@
         <p>Norfold — formerly FindBack — is a lost-and-found network. Someone who loses an item posts a report with photos, a description, a date and a place on the map. Someone who finds one does the same. The app then does the part that matters: it suggests lost and found reports that look like each other, so nobody has to scroll through a whole feed to find the wallet that matches theirs.</p>
         <p>Recovery is the product, not the post. Reports can be commented on, shared, saved and searched; matches can be opened side by side; and when an item is back with its owner the report is marked recovered and the person who helped can be rated. Ratings come from a real recovery, not from a profile visit.</p>
         <p>It is built as a local-first application. Smart Search and match suggestions run on the device, so what someone types into search is not sent to a cloud model. Private messages, notifications and moderation sit on top of Supabase, with role checks enforced on the backend rather than by hiding a button.</p>
-        <div class="callout"><strong>Transition:</strong> the production site still runs at <code>findbackapp.social</code> while the product name moves to Norfold. No replacement domain has been purchased yet, and the repository says so plainly.</div>
+        <div class="callout"><strong>Transition:</strong> FindBack is now Norfold. The production site remains at <code>findbackapp.social</code> during the name transition, and is scheduled to retire after a future Norfold domain move.</div>
+        <h3>Where it started</h3>
+        <ol>
+          <li><strong>2026 — university course project.</strong> Norfold began as coursework: requirements, plans and an evaluation submission. That material is kept as history and is not the current product specification.</li>
+          <li><strong>2026 — product beta.</strong> The course work grew into a working lost-and-found product with accounts, reports, matching, chat and an Android build, released as a pre-public beta.</li>
+          <li><strong>November 2026 — rename.</strong> FindBack became Norfold. The source version is <code>0.16.0-beta.3</code> and <code>v0.16.0</code> is published as a pre-release; the web address has not moved yet.</li>
+        </ol>
       </div>
     </section>
 
     <section class="case-body">
       <div class="case-aside"><span class="num">02</span><h2>My role</h2></div>
       <div class="prose">
-        <p>Norfold is my project, and the work spans product and delivery rather than a single layer:</p>
+        <p>I lead Norfold's product direction and ongoing development, and I am accountable for what ships. The work is easiest to check against the repository in five areas:</p>
         <ul>
-          <li>Product development: deciding what a report is, how matching behaves, and what a recovery looks like end to end.</li>
-          <li>Android delivery: building, signing and publishing beta builds from a release workflow instead of a local export.</li>
-          <li>Backend infrastructure: Supabase schema, storage, authentication and the edge functions that sit behind privileged actions.</li>
-          <li>Feature implementation across the React client: feed, search, comments, chat, photo viewer and adaptive layouts.</li>
-          <li>Testing and versioning: automated checks in CI, version sync across artefacts, and Conventional Commits for release notes.</li>
-          <li>Development workflow: sixteen workflows covering builds, deploys, edge tests, media cleanup and release publishing.</li>
+          <li><strong>Product direction</strong> — what a report contains, what a match means, what a recovery looks like, and what the beta deliberately leaves out.</li>
+          <li><strong>Client implementation</strong> — the React and TypeScript surfaces: feed, search, reports, comments, chat, the photo viewer and the adaptive layouts.</li>
+          <li><strong>Backend integration</strong> — Supabase schema, storage, authentication flows, and the edge functions behind privileged actions.</li>
+          <li><strong>Android delivery</strong> — the Capacitor shell, signing, and publishing through the release workflow rather than a local export.</li>
+          <li><strong>Testing and release</strong> — the checks in CI, version sync across artefacts, and Conventional Commits driving the release notes.</li>
         </ul>
+        <p>That describes responsibility, not a claim that every line was written alone. The code, tests, workflows and issues are public, and the limits below are part of the same record.</p>
         <p>Some parts are deliberately not claimed: phone verification is not enabled, real SMTP delivery is still unverified, and the beta has not been exercised by two accounts on two devices. Those limits are written in the repository rather than left for a user to discover.</p>
       </div>
     </section>
@@ -164,14 +170,42 @@
     <section class="case-body">
       <div class="case-aside"><span class="num">05</span><h2>Testing and delivery</h2></div>
       <div class="prose">
-        <p>CI is where the project's standards are enforced. On every push and pull request it checks version sync and a clean tree, regenerates and verifies the brand assets, runs the brand-consistency tests, and checks commit messages across the new range. Android builds and the web build are separate workflows, and the Supabase edge functions have their own test workflow.</p>
+        <p>CI is where the project's standards are enforced. On every push and pull request it runs typecheck and lint, unit tests for the client, JVM tests for the Android shell, and Postgres probes over the migration chain. Those probes assert role checks, match-candidate queries, chat rules and the phone-verification trigger. The same run checks version sync, regenerates the brand assets from the master file, scans for secrets and dependency CVEs, and verifies the commit range. A debug APK is built and scanned; <code>release.yml</code> is the only workflow allowed to sign and publish.</p>
+        <h3>Evidence</h3>
         <ul>
-          <li><code>ci.yml</code> — version sync, brand provenance, commit conventions</li>
-          <li><code>android-builds.yml</code> — Android build pipeline</li>
-          <li><code>release.yml</code> — the only publisher; signs and publishes the beta</li>
-          <li><code>edge-tests.yml</code> — edge function tests</li>
-          <li><code>backend-deploy.yml</code>, <code>web.yml</code> — deployment paths</li>
-          <li>Media and account cleanup jobs, push dispatch, and secret sync</li>
+          <li><a href="https://github.com/sheikhti1205/Norfold/blob/main/.github/workflows/ci.yml" rel="noopener">ci.yml</a> — the main gate. It proves those checks pass; it does not run a real device or a hosted account.</li>
+          <li><a href="https://github.com/sheikhti1205/Norfold/tree/main/supabase/tests" rel="noopener">supabase/tests</a> — behavioural SQL probes and migration guards, run against a disposable Postgres rather than production.</li>
+          <li><a href="https://github.com/sheikhti1205/Norfold/blob/main/.github/workflows/release.yml" rel="noopener">release.yml</a> — the only publisher. It proves an artefact came from the workflow, not that it behaves correctly on a phone.</li>
+          <li><a href="https://github.com/sheikhti1205/Norfold/releases" rel="noopener">Releases</a> — <code>v0.16.0</code>, published as a pre-release.</li>
+        </ul>
+        <h3>What is tested, and what is not</h3>
+        <p>A feature existing in the repository is not the same as behaviour validated in the world. These are the states that actually apply to the current beta.</p>
+        <ul class="validation">
+          <li>
+            <span class="v-name">Reports, search and match suggestions</span>
+            <span class="v-state">Implemented · unit and SQL tests</span>
+            <span class="v-detail">Automated suites cover client rules and the match-candidate queries. No test drives two accounts through a recovery together.</span>
+          </li>
+          <li>
+            <span class="v-name">Roles and privileged actions</span>
+            <span class="v-state">Implemented · SQL behaviour tests</span>
+            <span class="v-detail">The migration chain is replayed against Postgres and the role checks are asserted. That is not evidence from hosted accounts or a real moderator.</span>
+          </li>
+          <li>
+            <span class="v-name">Android build</span>
+            <span class="v-state">Implemented · JVM tests and APK scan</span>
+            <span class="v-detail">CI runs JVM unit tests, scans the package and checks that client configuration is embedded. Physical Android hardware remains unproven.</span>
+          </li>
+          <li>
+            <span class="v-name">Email sign-in and delivery</span>
+            <span class="v-state">Implemented · configuration checks only</span>
+            <span class="v-detail">Templates and provider setup are checked. Real SMTP delivery has not been verified.</span>
+          </li>
+          <li>
+            <span class="v-name">Phone verification</span>
+            <span class="v-state">Tested, not enabled</span>
+            <span class="v-detail">The migration has a behavioural Postgres test. The app does not offer phone verification.</span>
+          </li>
         </ul>
         <p>The honest gap is behavioural: the repository states that two accounts using the app together, one account signed in on several devices, and physical Android hardware are still unproven. Passing CI is not the same as a tested product, and the README says so.</p>
       </div>
@@ -183,7 +217,7 @@
         <p>Norfold is a pre-public beta. The current source version is <code>0.16.0-beta.3</code> and the most recent GitHub release is <code>v0.16.0</code>, published as a pre-release. Install builds only from the releases page; there is no store listing.</p>
         <p>Next work is less about features than about proof: two-device messaging, multi-device sign-in, real email delivery and a run on physical hardware. Until those exist, the beta label is accurate.</p>
         <div class="case-actions">
-          <a class="btn btn-ghost btn-sm" href="https://findbackapp.social" rel="noopener">Live site</a>
+          <a class="btn btn-ghost btn-sm" href="https://findbackapp.social" rel="noopener">Web app</a>
           <a class="btn btn-ghost btn-sm" href="https://github.com/sheikhti1205/Norfold" rel="noopener">Repository</a>
           <a class="btn btn-ghost btn-sm" href="https://github.com/sheikhti1205/Norfold/blob/main/BRANDING.md" rel="noopener">Branding rules</a>
         </div>
@@ -221,7 +255,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Sheikh Tawsif Bin Aftab</span>
-      <span>Hand-written HTML, CSS and JavaScript · no trackers</span>
+      <span>Static HTML, CSS and JavaScript · no trackers</span>
     </div>
   </div>
 </footer>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReiFold — one workspace, browser and CLI | Sheikh Tawsif Bin Aftab</title>
-<meta name="description" content="Case study: ReiFold, a local-first Kanban workspace and CLI that share one JSON model, with a Pages deployment gated on four test suites.">
+<meta name="description" content="Case study: ReiFold, a local-first workspace with a browser prototype and CLI sharing one JSON model, with a Pages deployment gated on five test suites.">
 <link rel="canonical" href="https://sheikhti1205.github.io/work/reifold.html">
 <meta name="author" content="Sheikh Tawsif Bin Aftab">
 <meta property="og:type" content="article">
@@ -51,7 +51,7 @@
     <div class="case-head">
       <div>
         <h1 class="case-title"><span class="project-icon"><img src="/assets/icons/reifold.svg" alt="" width="56" height="56"></span> ReiFold</h1>
-        <p class="case-lede">A local-first project workspace and command-line tool that share one JSON document. Tasks, measurements, send-cost points, a release gate and activity history live in the same model, in the browser and in the terminal.</p>
+        <p class="case-lede">A local-first workspace for planning and finishing work. A browser prototype and a command-line tool share one JSON document; a native Android app is in development. The prototype has no build step and no runtime dependency.</p>
         <div class="case-actions">
           <a class="btn btn-primary" href="https://sheikhti1205.github.io/reifold/" rel="noopener">Open the app <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg></a>
           <a class="btn btn-ghost" href="https://github.com/sheikhti1205/reifold" rel="noopener">Source</a>
@@ -59,10 +59,11 @@
         </div>
       </div>
       <dl class="case-meta">
-        <div class="fact"><dt>Status</dt><dd><span class="status status--live">Live</span></dd></div>
+        <div class="fact"><dt>Status</dt><dd><span class="status status--live">Prototype live</span></dd></div>
+        <div class="fact"><dt>Android app</dt><dd>In development</dd></div>
         <div class="fact"><dt>Build step</dt><dd>None</dd></div>
         <div class="fact"><dt>Runtime deps</dt><dd>None</dd></div>
-        <div class="fact"><dt>Tests</dt><dd>4 <code>node:test</code> suites</dd></div>
+        <div class="fact"><dt>Tests</dt><dd>5 <code>node:test</code> suites</dd></div>
         <div class="fact"><dt>Hosting</dt><dd>GitHub Pages</dd></div>
         <div class="fact"><dt>Started</dt><dd>November 2026</dd></div>
       </dl>
@@ -82,13 +83,13 @@
     <section class="case-body">
       <div class="case-aside"><span class="num">02</span><h2>My role</h2></div>
       <div class="prose">
-        <p>ReiFold is my project, designed and built end to end:</p>
+        <p>ReiFold is my project. I am responsible for the workspace model, the browser prototype and the CLI; the native Android app in <code>android/</code> is in development.</p>
         <ul>
           <li>The workspace model: task schema, statuses, aliases, imports, CSV export and commands.</li>
           <li>The browser app: board, task editor, navigation, insights, activity and browser storage.</li>
           <li>The CLI: the same model exposed as a terminal interface over a workspace file.</li>
           <li>The JSON Schema for a full workspace backup, and the Supabase migration for optional cloud workspaces.</li>
-          <li>The CI workflow: syntax checks, four test suites and a test-gated Pages deployment.</li>
+          <li>The CI workflow: syntax checks, five test suites and a test-gated Pages deployment.</li>
         </ul>
       </div>
     </section>
@@ -140,7 +141,7 @@
             <li><span class="arch-node">cloud.js</span><span class="arch-note">optional Supabase</span></li>
           </ol>
         </div>
-        <p>The dashed edge is optional by design. The public app works with no backend at all; when Supabase variables exist at deploy time, the workflow injects a public URL and publishable key into the page and the cloud module becomes available. A workspace can also be exported and restored between origins, which is the documented way to move it between browsers.</p>
+        <p>The dashed edge is optional by design. The public app works with no backend at all; when Supabase variables exist at deploy time, the workflow injects a public URL and publishable key into the page and the cloud module becomes available. A workspace can also be exported and restored between origins, which is the documented way to move it between browsers. The native Android app is not part of this diagram yet; it is in development.</p>
       </div>
     </section>
 
@@ -178,20 +179,22 @@
   github-pages:
     needs: source-and-tests</code></pre>
         </div>
-        <p>Four suites cover the model, the views, the CLI and the cloud module. They are not UI tests — there is no browser automation here — but they cover the rules that are easiest to break silently: status aliases, imports, CSV export, command parsing and the backup schema.</p>
+        <p>Five suites cover the model, the views, the CLI, the cloud module and the interface copy rules. They are not UI tests — there is no browser automation here — but they cover the rules that are easiest to break silently: status aliases, imports, CSV export, command parsing, the backup schema and the copy contract.</p>
         <ul>
           <li><code>model.test.cjs</code> — workspace rules, imports, export</li>
           <li><code>views.test.cjs</code> — insights and activity calculations</li>
           <li><code>cli.test.cjs</code> — command parsing and file operations</li>
           <li><code>cloud.test.cjs</code> — optional sync behaviour</li>
+          <li><code>copy.test.cjs</code> — interface copy rules</li>
         </ul>
+        <p>The Android module has its own workflow: when anything under <code>android/</code> changes, it runs the Kotlin unit tests, lint and a debug APK build. That is build evidence for the app in development, not a finished Android release.</p>
       </div>
     </section>
 
     <section class="case-body">
       <div class="case-aside"><span class="num">06</span><h2>Status</h2></div>
       <div class="prose">
-        <p>Live and in active development. The app is deployed at <code>/reifold/</code> on this domain and the repository is public. There are no tagged releases yet; the workflow publishes the current <code>main</code> build after the tests pass.</p>
+        <p>The browser prototype is live and in active development. It is deployed at <code>/reifold/</code> on this domain and the repository is public. The native Android app in <code>android/</code> is in development. There are no tagged releases yet; the workflow publishes the current <code>main</code> build after the tests pass.</p>
         <p>Next work: a release tag for the first stable workspace format, keyboard-first board navigation, and a documented import path for the CSV exports the CLI already produces.</p>
         <div class="case-actions">
           <a class="btn btn-ghost btn-sm" href="https://sheikhti1205.github.io/reifold/" rel="noopener">Open the app</a>
@@ -232,7 +235,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Sheikh Tawsif Bin Aftab</span>
-      <span>Hand-written HTML, CSS and JavaScript · no trackers</span>
+      <span>Static HTML, CSS and JavaScript · no trackers</span>
     </div>
   </div>
 </footer>

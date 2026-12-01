@@ -63,7 +63,7 @@
         <p>The gate is the fix: a second job that is not allowed to run until the first one passes.</p>
 
         <h2>The shape of the workflow</h2>
-        <p>One workflow file, two jobs. The first checks JavaScript syntax in every source file and runs all four test suites. The second declares that it needs the first.</p>
+        <p>One workflow file, two jobs. The first checks JavaScript syntax in every source file and runs all five test suites. The second declares that it needs the first.</p>
 
         <figure class="code-block">
           <figcaption>.github/workflows/reifold-ci.yml</figcaption>
@@ -133,7 +133,7 @@ if (!html.includes(slot)) throw new Error('Slot missing.');</code></pre>
 
         <h2>What the gate does not prove</h2>
         <p>This is the part worth being precise about. The gate proves that the model parses and that the tested rules behave. It does not prove that the board renders correctly, that a drag interaction works, or that the page is accessible. There is no browser automation in the pipeline.</p>
-        <p>For a static tool of this size that is a deliberate trade: four suites and a syntax pass run in seconds, catch the failures that are hardest to notice, and never block a deploy for a reason nobody understands. If the UI grew, the next step would be a headless smoke test rather than more unit tests.</p>
+        <p>For a static tool of this size that is a deliberate trade: five suites and a syntax pass run in seconds, catch the failures that are hardest to notice, and never block a deploy for a reason nobody understands. If the UI grew, the next step would be a headless smoke test rather than more unit tests.</p>
 
         <div class="article-foot">
           <a class="text-link" href="/work/reifold.html">ReiFold case study <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"></use></svg></a>
@@ -173,7 +173,7 @@ if (!html.includes(slot)) throw new Error('Slot missing.');</code></pre>
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Sheikh Tawsif Bin Aftab</span>
-      <span>Hand-written HTML, CSS and JavaScript · no trackers</span>
+      <span>Static HTML, CSS and JavaScript · no trackers</span>
     </div>
   </div>
 </footer>

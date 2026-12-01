@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MinuteMeadow — a Flutter focus timer | Sheikh Tawsif Bin Aftab</title>
-<meta name="description" content="Case study: MinuteMeadow, a Flutter Android focus timer with sessions, breaks, laps and countdowns, device-local history and emulator-tested builds.">
+<meta name="description" content="Case study: MinuteMeadow, a Flutter Android focus timer with sessions, breaks, laps and countdowns, device-local history and an emulator integration workflow.">
 <link rel="canonical" href="https://sheikhti1205.github.io/work/minutemeadow.html">
 <meta name="author" content="Sheikh Tawsif Bin Aftab">
 <meta property="og:type" content="article">
 <meta property="og:title" content="MinuteMeadow — a Flutter focus timer">
-<meta property="og:description" content="A focus timer built in Flutter with device-local history, companion packs and two CI workflows.">
+<meta property="og:description" content="A focus timer built in Flutter with device-local history, companion packs and an emulator integration workflow.">
 <meta property="og:url" content="https://sheikhti1205.github.io/work/minutemeadow.html">
 <meta property="og:site_name" content="Sheikh Tawsif Bin Aftab">
 <meta name="twitter:card" content="summary">
@@ -62,7 +62,7 @@
         <div class="fact"><dt>Releases</dt><dd>None</dd></div>
         <div class="fact"><dt>Platform</dt><dd>Android (Flutter)</dd></div>
         <div class="fact"><dt>Storage</dt><dd>On device</dd></div>
-        <div class="fact"><dt>Workflows</dt><dd>2</dd></div>
+        <div class="fact"><dt>Checks</dt><dd>analysis · tests · emulator</dd></div>
         <div class="fact"><dt>Started</dt><dd>26 November 2026</dd></div>
       </dl>
     </div>
@@ -80,7 +80,7 @@
     <section class="case-body">
       <div class="case-aside"><span class="num">02</span><h2>My role</h2></div>
       <div class="prose">
-        <p>My project, built in Flutter for Android: the session and timer logic, the local persistence for settings and history, the companion-pack import path, and the CI that checks it. The roadmap in the repository tracks what is planned rather than claiming it is done.</p>
+        <p>MinuteMeadow is my project. I am responsible for the session and timer logic, the local persistence for settings and history, the companion-pack import path, and the CI that checks it. The roadmap in the repository tracks what is planned rather than claiming it is done.</p>
       </div>
     </section>
 
@@ -136,14 +136,14 @@
         <h3>Import instead of a store</h3>
         <p>Companion packs are files the user brings. That keeps the app free of a content backend and makes the bundled catalogue honest: it starts empty because nothing is bundled.</p>
         <h3>Test the build, including the emulator</h3>
-        <p>CI runs static analysis, unit tests, and Android and web builds. A second workflow runs the Android integration pass on an emulator — slower, but it catches the failures that analysis cannot.</p>
+        <p>CI runs static analysis, unit tests, and Android and web builds. A second, manually triggered workflow runs the Android integration pass on an emulator — slower, but it catches the failures that analysis cannot.</p>
       </div>
     </section>
 
     <section class="case-body">
       <div class="case-aside"><span class="num">05</span><h2>Status</h2></div>
       <div class="prose">
-        <p>In development. Both workflows are active, there are no releases and no licence has been selected, so there is nothing to install yet. The repository and its roadmap are the current state of the project.</p>
+        <p>In development. Both workflows exist, there are no releases and no licence has been selected, so there is nothing to install yet. The repository and its roadmap are the current state of the project.</p>
         <div class="case-actions">
           <a class="btn btn-ghost btn-sm" href="https://github.com/sheikhti1205/MinuteMeadow" rel="noopener">Repository</a>
           <a class="btn btn-ghost btn-sm" href="https://github.com/sheikhti1205/MinuteMeadow/blob/main/ROADMAP.md" rel="noopener">Roadmap</a>
@@ -182,7 +182,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Sheikh Tawsif Bin Aftab</span>
-      <span>Hand-written HTML, CSS and JavaScript · no trackers</span>
+      <span>Static HTML, CSS and JavaScript · no trackers</span>
     </div>
   </div>
 </footer>
