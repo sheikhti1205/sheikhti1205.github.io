@@ -179,34 +179,60 @@
           <li><a href="https://github.com/sheikhti1205/Norfold/releases" rel="noopener">Releases</a> — <code>v0.16.0</code>, published as a pre-release.</li>
         </ul>
         <h3>What is tested, and what is not</h3>
-        <p>A feature existing in the repository is not the same as behaviour validated in the world. These are the states that actually apply to the current beta.</p>
+        <p>A feature existing in the repository is not the same as behaviour validated in the world. The matrix below separates four different claims; a green CI run only fills the second column.</p>
         <ul class="validation">
           <li>
             <span class="v-name">Reports, search and match suggestions</span>
-            <span class="v-state">Implemented · unit and SQL tests</span>
             <span class="v-detail">Automated suites cover client rules and the match-candidate queries. No test drives two accounts through a recovery together.</span>
+            <span class="v-flags">
+              <span class="v-flag" data-v="yes">Implemented <b>Yes</b></span>
+              <span class="v-flag" data-v="yes">Automated <b>Yes</b></span>
+              <span class="v-flag" data-v="unknown">Manual <b>Not recorded</b></span>
+              <span class="v-flag" data-v="unknown">Real-world <b>No</b></span>
+            </span>
           </li>
           <li>
             <span class="v-name">Roles and privileged actions</span>
-            <span class="v-state">Implemented · SQL behaviour tests</span>
             <span class="v-detail">The migration chain is replayed against Postgres and the role checks are asserted. That is not evidence from hosted accounts or a real moderator.</span>
+            <span class="v-flags">
+              <span class="v-flag" data-v="yes">Implemented <b>Yes</b></span>
+              <span class="v-flag" data-v="yes">Automated <b>Yes</b></span>
+              <span class="v-flag" data-v="unknown">Manual <b>Not recorded</b></span>
+              <span class="v-flag" data-v="unknown">Real-world <b>No</b></span>
+            </span>
           </li>
           <li>
             <span class="v-name">Android build</span>
-            <span class="v-state">Implemented · JVM tests and APK scan</span>
             <span class="v-detail">CI runs JVM unit tests, scans the package and checks that client configuration is embedded. Physical Android hardware remains unproven.</span>
+            <span class="v-flags">
+              <span class="v-flag" data-v="yes">Implemented <b>Yes</b></span>
+              <span class="v-flag" data-v="yes">Automated <b>Yes</b></span>
+              <span class="v-flag" data-v="no">Manual <b>No</b></span>
+              <span class="v-flag" data-v="unknown">Real-world <b>No</b></span>
+            </span>
           </li>
           <li>
             <span class="v-name">Email sign-in and delivery</span>
-            <span class="v-state">Implemented · configuration checks only</span>
             <span class="v-detail">Templates and provider setup are checked. Real SMTP delivery has not been verified.</span>
+            <span class="v-flags">
+              <span class="v-flag" data-v="yes">Implemented <b>Yes</b></span>
+              <span class="v-flag" data-v="partial">Automated <b>Partial</b></span>
+              <span class="v-flag" data-v="unknown">Manual <b>Not recorded</b></span>
+              <span class="v-flag" data-v="unknown">Real-world <b>No</b></span>
+            </span>
           </li>
           <li>
             <span class="v-name">Phone verification</span>
-            <span class="v-state">Tested, not enabled</span>
             <span class="v-detail">The migration has a behavioural Postgres test. The app does not offer phone verification.</span>
+            <span class="v-flags">
+              <span class="v-flag" data-v="partial">Implemented <b>Partial</b></span>
+              <span class="v-flag" data-v="yes">Automated <b>Yes</b></span>
+              <span class="v-flag" data-v="no">Manual <b>No</b></span>
+              <span class="v-flag" data-v="unknown">Real-world <b>No</b></span>
+            </span>
           </li>
         </ul>
+        <p class="mono" style="font-size:11px;color:var(--text-3);margin-top:var(--s3)">Checked 1 December 2026 against the repository. “Not recorded” means no evidence of a manual pass was found, not that none happened.</p>
         <p>The honest gap is behavioural: the repository states that two accounts using the app together, one account signed in on several devices, and physical Android hardware are still unproven. Passing CI is not the same as a tested product, and the README says so.</p>
       </div>
     </section>
