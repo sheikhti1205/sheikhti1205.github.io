@@ -85,7 +85,7 @@
         <p>Version codes are derived from the release state rather than from commit history. That matters because history is mutable in ways a version code is not: a rebase or a squashed merge should not change what Android sees as an upgrade path.</p>
 
         <h2>Commit messages decide the release</h2>
-        <p>The project uses Conventional Commits, and the release workflow reads the range since the last tag to classify what shipped. The release notes for <code>v0.16.0</code> show the mechanics in their own entries: <code>ci: make the release workflow the only publisher</code>, <code>chore(release): sync and cross-check the version across artefacts</code>, <code>chore(android): derive versionCode from the release state, not history</code>.</p>
+        <p>The project uses Conventional Commits, and the release workflow reads the range since the last tag to classify what is being released. The release notes for <code>v0.16.0</code> show the mechanics in their own entries: <code>ci: make the release workflow the only publisher</code>, <code>chore(release): sync and cross-check the version across artefacts</code>, <code>chore(android): derive versionCode from the release state, not history</code>.</p>
         <p>CI checks the convention over the new commits, and the checker distinguishes an unresolvable range from a real violation. A single-commit fallback runs only when the range cannot resolve, so a genuine violation is never masked by a valid last commit.</p>
 
         <h2>A note is required for the version being released</h2>
@@ -113,7 +113,7 @@
 
         <h2>What this still does not prove</h2>
         <p>CI can prove that the version is consistent, the assets are canonical, the commits parse and the artefact was produced by the workflow. It cannot prove that the app works on a phone. The repository says as much: two accounts using the app together, one account on several devices, and physical Android hardware remain unverified. That is why the release is labelled a pre-public beta rather than a product.</p>
-        <p>The pipeline is not a substitute for testing on a device. It is what makes the device test meaningful, because the build under test is the build that shipped.</p>
+        <p>The pipeline is not a substitute for testing on a device. It is what makes the device test meaningful, because the build under test is the build that was released.</p>
 
         <div class="article-foot">
           <a class="text-link" href="/work/norfold.html">Norfold case study <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"></use></svg></a>
