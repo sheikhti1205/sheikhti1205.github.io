@@ -18,6 +18,7 @@ const REQUIRED_FILES = [
   "work/index.html",
   "notes/index.html",
   "resume.html",
+  "resume.pdf",
   "favicon.svg",
   "robots.txt",
   "sitemap.xml",

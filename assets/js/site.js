@@ -363,12 +363,6 @@
     });
   });
 
-  /* ---------- Print ---------- */
-
-  document.querySelectorAll("[data-print]").forEach(function (btn) {
-    btn.addEventListener("click", function () { window.print(); });
-  });
-
   /* ---------- Year ---------- */
 
   document.querySelectorAll("[data-year]").forEach(function (el) {
