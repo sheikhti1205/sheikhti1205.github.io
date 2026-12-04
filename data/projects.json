@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "owner": "sheikhti1205",
-  "generatedAt": "2026-12-03T14:57:20.871Z",
+  "generatedAt": "2026-12-03T20:58:51.903Z",
   "source": "https://api.github.com/users/sheikhti1205/repos",
   "projects": [
     {
@@ -22,7 +22,14 @@
       ],
       "htmlUrl": "https://github.com/sheikhti1205/Norfold",
       "homepage": "https://findbackapp.social",
-      "pushedAt": "2026-12-03T13:37:30Z",
+      "pushedAt": "2026-12-03T20:21:21Z",
+      "sourceVersion": "0.18.1",
+      "release": {
+        "tag": "v0.18.1",
+        "name": "Norfold v0.18.1 (pre-release)",
+        "publishedAt": "2026-12-02T05:48:09Z",
+        "prerelease": true
+      },
       "featured": false
     },
     {
@@ -31,11 +38,13 @@
       "summary": "A local-first Kanban workspace and command-line tool sharing one JSON workspace model.",
       "category": "tooling",
       "status": "live",
-      "language": "Kotlin",
+      "language": "JavaScript",
       "topics": [],
       "htmlUrl": "https://github.com/sheikhti1205/reifold",
       "homepage": null,
       "pushedAt": "2026-11-30T22:09:03Z",
+      "sourceVersion": null,
+      "release": null,
       "featured": false
     },
     {
@@ -49,6 +58,8 @@
       "htmlUrl": "https://github.com/sheikhti1205/MinuteMeadow",
       "homepage": null,
       "pushedAt": "2026-11-27T13:38:27Z",
+      "sourceVersion": null,
+      "release": null,
       "featured": false
     },
     {
@@ -71,6 +82,13 @@
       "htmlUrl": "https://github.com/sheikhti1205/LNotes",
       "homepage": null,
       "pushedAt": "2026-11-03T12:16:06Z",
+      "sourceVersion": null,
+      "release": {
+        "tag": "v0.1.0-alpha.2",
+        "name": "Notesnync Android Alpha 0.1.0 Update 2",
+        "publishedAt": "2026-07-08T16:56:05Z",
+        "prerelease": true
+      },
       "featured": false
     },
     {
@@ -90,6 +108,8 @@
       "htmlUrl": "https://github.com/sheikhti1205/CodeHolder",
       "homepage": null,
       "pushedAt": "2026-11-03T12:04:46Z",
+      "sourceVersion": null,
+      "release": null,
       "featured": false
     },
     {
@@ -103,6 +123,13 @@
       "htmlUrl": "https://github.com/sheikhti1205/FindBack-Models",
       "homepage": null,
       "pushedAt": "2026-09-24T16:27:16Z",
+      "sourceVersion": null,
+      "release": {
+        "tag": "models-2026-09-22-v1",
+        "name": "models-2026-09-22-v1",
+        "publishedAt": "2026-09-24T16:27:16Z",
+        "prerelease": false
+      },
       "featured": false
     },
     {
@@ -123,6 +150,8 @@
       "htmlUrl": "https://github.com/sheikhti1205/DBMS_Project",
       "homepage": null,
       "pushedAt": "2026-09-05T16:34:35Z",
+      "sourceVersion": null,
+      "release": null,
       "featured": false
     },
     {
@@ -142,6 +171,8 @@
       "htmlUrl": "https://github.com/sheikhti1205/AI-Desk-Assistant",
       "homepage": null,
       "pushedAt": "2026-06-16T16:05:24Z",
+      "sourceVersion": null,
+      "release": null,
       "featured": false
     }
   ]

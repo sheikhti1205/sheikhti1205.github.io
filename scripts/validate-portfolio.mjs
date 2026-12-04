@@ -11,6 +11,8 @@ const FILE = path.join(process.cwd(), "data", "projects.json");
 const CATEGORIES = new Set(["web", "mobile", "desktop", "backend", "embedded", "tooling", "experiment", "other"]);
 const FORBIDDEN_KEYS = ["token", "secret", "password", "private", "email", "key"];
 const MAX_PROJECTS = 200;
+const VERSION = /^v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/;
+const TAG = /^[0-9A-Za-z._+-]{1,80}$/;
 
 const errors = [];
 
@@ -39,7 +41,7 @@ try {
   process.exit(1);
 }
 
-if (data.schemaVersion !== 1) fail("schemaVersion must be 1");
+if (data.schemaVersion !== 2) fail("schemaVersion must be 2");
 if (!Array.isArray(data.projects)) fail("projects must be an array");
 if (Array.isArray(data.projects) && data.projects.length > MAX_PROJECTS) {
   fail(`projects must not exceed ${MAX_PROJECTS} entries`);
@@ -62,6 +64,23 @@ for (const [index, project] of (data.projects || []).entries()) {
   if (!isHttps(project.htmlUrl)) fail(`${where}.htmlUrl must be an https URL`);
   if (project.homepage !== null && project.homepage !== undefined && !isHttps(project.homepage)) {
     fail(`${where}.homepage must be https or null`);
+  }
+  if (project.sourceVersion !== null && project.sourceVersion !== undefined) {
+    if (typeof project.sourceVersion !== "string" || !VERSION.test(project.sourceVersion)) {
+      fail(`${where}.sourceVersion must be a version string or null`);
+    }
+  }
+  if (project.release !== null && project.release !== undefined) {
+    const release = project.release;
+    if (!release || typeof release !== "object") {
+      fail(`${where}.release must be an object or null`);
+    } else {
+      if (typeof release.tag !== "string" || !TAG.test(release.tag)) fail(`${where}.release.tag must be a short tag`);
+      if (typeof release.prerelease !== "boolean") fail(`${where}.release.prerelease must be a boolean`);
+      if (release.publishedAt !== null && release.publishedAt !== undefined && Number.isNaN(Date.parse(release.publishedAt))) {
+        fail(`${where}.release.publishedAt must be an ISO date or null`);
+      }
+    }
   }
   if (project.featured !== false) fail(`${where}.featured must stay false for discovered repositories`);
 }

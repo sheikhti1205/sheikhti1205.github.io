@@ -137,6 +137,47 @@ async function readManifest(repo) {
   }
 }
 
+/**
+ * Reads the version field from a package.json on the default branch. Not every
+ * project is an npm package, so a missing file is normal and returns null.
+ */
+async function readPackageVersion(repo) {
+  const branch = encodeURIComponent(repo.default_branch || "main");
+  const url = `https://raw.githubusercontent.com/${OWNER}/${repo.name}/${branch}/package.json`;
+  try {
+    const response = await fetch(url, { headers: { "User-Agent": "portfolio-sync" } });
+    if (!response.ok) return null;
+    const pkg = await response.json();
+    const version = typeof pkg?.version === "string" ? pkg.version.trim() : "";
+    return /^v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(version) ? version : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Returns the newest published release, including pre-releases. The
+ * releases/latest endpoint skips pre-releases, which is why this lists them.
+ */
+async function readLatestRelease(repo) {
+  const url = `${API}/repos/${OWNER}/${repo.name}/releases?per_page=5`;
+  try {
+    const releases = await api(url);
+    if (!Array.isArray(releases)) return null;
+    const release = releases.find((item) => item && item.draft !== true && item.tag_name);
+    if (!release) return null;
+    return {
+      tag: clean(release.tag_name, 80),
+      name: clean(release.name || release.tag_name, 120),
+      publishedAt: release.published_at || null,
+      prerelease: release.prerelease === true,
+    };
+  } catch (error) {
+    console.warn(`discover-repositories: no release for ${repo.name}: ${error.message}`);
+    return null;
+  }
+}
+
 async function listRepositories() {
   const repositories = [];
   for (let page = 1; page <= 10; page += 1) {
@@ -155,7 +196,7 @@ function isEligible(repo, manifest) {
   return true;
 }
 
-function toProject(repo, manifest) {
+function toProject(repo, manifest, live) {
   const curated = CURATED[repo.name] || {};
   const topics = Array.isArray(repo.topics) ? repo.topics.slice(0, 8) : [];
   const candidateCategory = manifest?.category || curated.category;
@@ -175,6 +216,8 @@ function toProject(repo, manifest) {
     htmlUrl: repo.html_url,
     homepage: typeof repo.homepage === "string" && repo.homepage.startsWith("https://") ? repo.homepage : null,
     pushedAt: repo.pushed_at,
+    sourceVersion: live?.sourceVersion || null,
+    release: live?.release || null,
     featured: false,
   };
 }
@@ -186,13 +229,17 @@ async function main() {
   for (const repo of repositories) {
     const manifest = await readManifest(repo);
     if (!isEligible(repo, manifest)) continue;
-    projects.push(toProject(repo, manifest));
+    const [sourceVersion, release] = await Promise.all([
+      readPackageVersion(repo),
+      readLatestRelease(repo),
+    ]);
+    projects.push(toProject(repo, manifest, { sourceVersion, release }));
   }
 
   projects.sort((a, b) => String(b.pushedAt).localeCompare(String(a.pushedAt)));
 
   const payload = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     owner: OWNER,
     generatedAt: new Date().toISOString(),
     source: `https://api.github.com/users/${OWNER}/repos`,
@@ -201,7 +248,8 @@ async function main() {
 
   await mkdir(path.dirname(OUT), { recursive: true });
   await writeFile(OUT, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
-  console.log(`discover-repositories: wrote ${projects.length} public repositories to ${path.relative(process.cwd(), OUT)}`);
+  const withVersion = projects.filter((project) => project.sourceVersion || project.release).length;
+  console.log(`discover-repositories: wrote ${projects.length} public repositories (${withVersion} with a version) to ${path.relative(process.cwd(), OUT)}`);
 }
 
 main().catch((error) => {

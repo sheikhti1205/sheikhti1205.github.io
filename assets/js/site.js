@@ -155,6 +155,21 @@
     render();
   });
 
+  /* ---------- Shared project data ---------- */
+
+  var projectsRequest = null;
+
+  function loadProjects() {
+    if (!projectsRequest) {
+      projectsRequest = window.fetch
+        ? fetch("/data/projects.json", { cache: "no-store" })
+          .then(function (response) { return response.ok ? response.json() : null; })
+          .catch(function () { return null; })
+        : Promise.resolve(null);
+    }
+    return projectsRequest;
+  }
+
   /* ---------- Project catalogue filters ---------- */
 
   var catalogue = document.querySelector("[data-catalogue]");
@@ -201,8 +216,7 @@
 
     if (window.fetch) {
       var known = rows.map(function (row) { return row.getAttribute("data-repo"); });
-      fetch("/data/projects.json", { cache: "no-store" })
-        .then(function (response) { return response.ok ? response.json() : null; })
+      loadProjects()
         .then(function (data) {
           if (!data || !Array.isArray(data.projects)) return;
           var added = 0;
@@ -265,6 +279,66 @@
         .catch(function () { /* the curated catalogue stands on its own */ });
     }
   }
+
+  /* ---------- Live project status ----------
+     Version labels come from data/projects.json, which the scheduled sync
+     rebuilds from GitHub releases and package.json. The markup keeps a plain
+     fallback so the page still reads correctly without JavaScript. */
+
+  (function () {
+    var KEYS = ["phase", "release", "source", "date", "badge", "current", "release-state"];
+    var selector = KEYS.map(function (key) { return "[data-live-" + key + "]"; }).join(",");
+    var targets = document.querySelectorAll(selector);
+    if (!targets.length) return;
+
+    function minorVersion(project) {
+      var value = project.sourceVersion || (project.release && project.release.tag) || "";
+      var match = /^v?(\d+)\.(\d+)/.exec(String(value));
+      return match ? match[1] + "." + match[2] : "";
+    }
+
+    function monthYear(iso) {
+      if (!iso) return "";
+      var date = new Date(iso);
+      if (isNaN(date.getTime())) return "";
+      return date.toLocaleString("en-GB", { month: "long", year: "numeric" });
+    }
+
+    function read(project) {
+      var release = project.release || null;
+      var phaseLabel = STATUS_LABELS[project.status] || "";
+      var phaseWord = phaseLabel.toLowerCase();
+      var minor = minorVersion(project);
+      var current = [project.displayName || project.name, minor, phaseWord === "beta" || phaseWord === "alpha" ? phaseWord : ""]
+        .filter(Boolean)
+        .join(" ");
+      return {
+        phase: phaseLabel,
+        release: release ? release.tag : "",
+        source: project.sourceVersion || "",
+        date: monthYear(release ? release.publishedAt : project.pushedAt),
+        badge: release && phaseLabel ? phaseLabel + " \u00b7 " + release.tag : phaseLabel,
+        current: current,
+        "release-state": release ? (release.prerelease ? "a pre-release" : "a release") : "",
+      };
+    }
+
+    loadProjects().then(function (data) {
+      if (!data || !Array.isArray(data.projects)) return;
+      var byName = {};
+      data.projects.forEach(function (project) {
+        if (project && project.name) byName[project.name] = project;
+      });
+      targets.forEach(function (el) {
+        KEYS.forEach(function (key) {
+          var name = el.getAttribute("data-live-" + key);
+          if (!name || !byName[name]) return;
+          var value = read(byName[name])[key];
+          if (value) el.textContent = value;
+        });
+      });
+    });
+  })();
 
   /* ---------- Copy email ---------- */
 
