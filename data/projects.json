@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "owner": "sheikhti1205",
-  "generatedAt": "2026-12-05T07:20:30.665Z",
+  "generatedAt": "2026-12-05T20:16:41.636Z",
   "source": "https://api.github.com/users/sheikhti1205/repos",
   "projects": [
     {
@@ -22,12 +22,12 @@
       ],
       "htmlUrl": "https://github.com/sheikhti1205/Norfold",
       "homepage": "https://findbackapp.social",
-      "pushedAt": "2026-12-05T07:17:12Z",
-      "sourceVersion": "0.18.1",
+      "pushedAt": "2026-12-05T20:00:28Z",
+      "sourceVersion": "0.19.2",
       "release": {
-        "tag": "v0.18.1",
-        "name": "Norfold v0.18.1 (pre-release)",
-        "publishedAt": "2026-12-02T05:48:09Z",
+        "tag": "v0.19.2",
+        "name": "Norfold v0.19.2 (pre-release)",
+        "publishedAt": "2026-12-05T20:00:16Z",
         "prerelease": true
       },
       "featured": false
