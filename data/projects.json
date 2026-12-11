@@ -1,9 +1,39 @@
 {
   "schemaVersion": 2,
   "owner": "sheikhti1205",
-  "generatedAt": "2026-12-10T22:21:56.233Z",
+  "generatedAt": "2026-12-11T14:46:45.635Z",
   "source": "https://api.github.com/users/sheikhti1205/repos",
   "projects": [
+    {
+      "name": "NorlithCleaner",
+      "displayName": "NorlithCleaner",
+      "summary": "Windows 11 memory cleaner. Shows physical memory, runs the memory-maintenance operations you pick, and makes no speed claims. WinUI 3, .NET 11, GPL-3.0.",
+      "category": "web",
+      "status": "in-development",
+      "language": "",
+      "topics": [],
+      "htmlUrl": "https://github.com/sheikhti1205/NorlithCleaner",
+      "homepage": null,
+      "pushedAt": "2026-12-11T14:42:31Z",
+      "sourceVersion": null,
+      "release": null,
+      "featured": false
+    },
+    {
+      "name": "reifold",
+      "displayName": "ReiFold",
+      "summary": "A local-first Kanban workspace and command-line tool sharing one JSON workspace model.",
+      "category": "tooling",
+      "status": "live",
+      "language": "Kotlin",
+      "topics": [],
+      "htmlUrl": "https://github.com/sheikhti1205/reifold",
+      "homepage": null,
+      "pushedAt": "2026-12-11T14:41:54Z",
+      "sourceVersion": null,
+      "release": null,
+      "featured": false
+    },
     {
       "name": "Norfold",
       "displayName": "Norfold",
@@ -22,7 +52,7 @@
       ],
       "htmlUrl": "https://github.com/sheikhti1205/Norfold",
       "homepage": "https://findbackapp.social",
-      "pushedAt": "2026-12-10T22:13:00Z",
+      "pushedAt": "2026-12-11T12:54:16Z",
       "sourceVersion": "0.22.0",
       "release": {
         "tag": "v0.22.0",
@@ -30,21 +60,6 @@
         "publishedAt": "2026-12-10T15:27:52Z",
         "prerelease": true
       },
-      "featured": false
-    },
-    {
-      "name": "reifold",
-      "displayName": "ReiFold",
-      "summary": "A local-first Kanban workspace and command-line tool sharing one JSON workspace model.",
-      "category": "tooling",
-      "status": "live",
-      "language": "Kotlin",
-      "topics": [],
-      "htmlUrl": "https://github.com/sheikhti1205/reifold",
-      "homepage": null,
-      "pushedAt": "2026-12-10T22:07:59Z",
-      "sourceVersion": null,
-      "release": null,
       "featured": false
     },
     {
