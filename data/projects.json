@@ -1,9 +1,51 @@
 {
   "schemaVersion": 2,
   "owner": "sheikhti1205",
-  "generatedAt": "2026-12-18T13:58:29.561Z",
+  "generatedAt": "2026-12-18T17:54:08.638Z",
   "source": "https://api.github.com/users/sheikhti1205/repos",
   "projects": [
+    {
+      "name": "NorlithCleaner",
+      "displayName": "Norlith Cleaner",
+      "summary": "A compact Windows 11 memory utility and successor to Windows Memory Cleaner, with a floating edge rail. Rust rewrite in progress; v1.0.0-beta.3 is the latest pre-release.",
+      "category": "desktop",
+      "status": "beta",
+      "language": "C#",
+      "topics": [
+        "csharp",
+        "dotnet",
+        "gpl-3-0",
+        "memory-cleaner",
+        "windows-11",
+        "winui3"
+      ],
+      "htmlUrl": "https://github.com/sheikhti1205/NorlithCleaner",
+      "homepage": null,
+      "pushedAt": "2026-12-18T17:34:16Z",
+      "sourceVersion": null,
+      "release": {
+        "tag": "v1.0.0-beta.3",
+        "name": "Norlith Cleaner 1.0.0-beta.3",
+        "publishedAt": "2026-12-12T13:33:50Z",
+        "prerelease": true
+      },
+      "featured": false
+    },
+    {
+      "name": "reifold",
+      "displayName": "ReiFold",
+      "summary": "A local-first Kanban workspace and command-line tool sharing one JSON workspace model.",
+      "category": "tooling",
+      "status": "live",
+      "language": "Kotlin",
+      "topics": [],
+      "htmlUrl": "https://github.com/sheikhti1205/reifold",
+      "homepage": null,
+      "pushedAt": "2026-12-12T17:48:54Z",
+      "sourceVersion": null,
+      "release": null,
+      "featured": false
+    },
     {
       "name": "Norfold",
       "displayName": "Norfold",
@@ -33,47 +75,6 @@
       "featured": false
     },
     {
-      "name": "NorlithCleaner",
-      "displayName": "Norlith Cleaner",
-      "summary": "A compact Windows 11 memory utility and successor to Windows Memory Cleaner, with a floating edge rail. Rust rewrite in progress; v1.0.0-beta.3 is the latest pre-release.",
-      "category": "desktop",
-      "status": "beta",
-      "language": "Rust",
-      "topics": [
-        "windows",
-        "rust",
-        "memory",
-        "utility",
-        "direct2d"
-      ],
-      "htmlUrl": "https://github.com/sheikhti1205/NorlithCleaner",
-      "homepage": null,
-      "pushedAt": "2026-12-18T13:06:14Z",
-      "sourceVersion": null,
-      "release": {
-        "tag": "v1.0.0-beta.3",
-        "name": "Norlith Cleaner 1.0.0-beta.3",
-        "publishedAt": "2026-12-12T13:33:50Z",
-        "prerelease": true
-      },
-      "featured": false
-    },
-    {
-      "name": "reifold",
-      "displayName": "ReiFold",
-      "summary": "A local-first Kanban workspace and command-line tool sharing one JSON workspace model.",
-      "category": "tooling",
-      "status": "live",
-      "language": "Kotlin",
-      "topics": [],
-      "htmlUrl": "https://github.com/sheikhti1205/reifold",
-      "homepage": null,
-      "pushedAt": "2026-12-12T17:48:54Z",
-      "sourceVersion": null,
-      "release": null,
-      "featured": false
-    },
-    {
       "name": "MinuteMeadow",
       "displayName": "MinuteMeadow",
       "summary": "An Android focus timer with sessions, breaks, laps and device-local history.",
@@ -94,7 +95,7 @@
       "summary": "A local-first, Markdown-first notes project with a web prototype and a native Android app.",
       "category": "mobile",
       "status": "alpha",
-      "language": "Kotlin",
+      "language": "Dart",
       "topics": [
         "android",
         "jetpack-compose",
