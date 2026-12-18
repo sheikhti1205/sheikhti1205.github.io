@@ -12,14 +12,18 @@
 <meta property="og:description" content="Product, architecture and release engineering behind a local-first lost-and-found network.">
 <meta property="og:url" content="https://sheikhti1205.github.io/work/norfold.html">
 <meta property="og:site_name" content="Sheikh Tawsif Bin Aftab">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://sheikhti1205.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sheikh Tawsif Bin Aftab, software developer">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>try{var t=localStorage.getItem("portfolio-theme");document.documentElement.setAttribute("data-theme",t==="dark"||t==="amoled"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}</script>
+<script>var t=null;try{t=localStorage.getItem("portfolio-theme");}catch(e){}var d=matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;var c=t==="dark"||t==="amoled"||t==="light"?t:"auto";var s=c==="auto"?(d?"amoled":"light"):c;r.setAttribute("data-theme",s);r.setAttribute("data-theme-choice",c);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",s==="light"?"#ffffff":s==="amoled"?"#000000":"#101216");</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -35,10 +39,31 @@
       <a class="nav-link" href="/resume.html">Résumé</a>
     </nav>
     <div class="header-tools">
-      <div class="theme-switch" role="group" aria-label="Colour theme">
-        <button class="theme-btn" type="button" data-theme-btn="light" aria-pressed="false" aria-label="Light theme" title="Light"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-sun"></use></svg></button>
-        <button class="theme-btn" type="button" data-theme-btn="dark" aria-pressed="false" aria-label="Dark theme" title="Dark"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-moon"></use></svg></button>
-        <button class="theme-btn" type="button" data-theme-btn="amoled" aria-pressed="false" aria-label="Black theme" title="Black"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-contrast"></use></svg></button>
+      <div class="theme-switch" data-theme-switch>
+        <button class="theme-trigger" type="button" data-theme-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+          <svg class="theme-icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-sun" data-theme-trigger-icon></use></svg>
+          <span data-theme-label>Auto</span>
+          <svg class="theme-chevron" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-right"></use></svg>
+        </button>
+        <div class="theme-list" id="theme-menu" role="menu" aria-label="Colour theme" hidden>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="auto">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-contrast"></use></svg>
+            <span>Auto</span>
+            <span class="theme-option-note" data-auto-note>System</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="light">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-sun"></use></svg>
+            <span>Light</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="dark">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-moon"></use></svg>
+            <span>Dark</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="amoled">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-contrast"></use></svg>
+            <span>AMOLED</span>
+          </button>
+        </div>
       </div>
       <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-menu"></use></svg></button>
     </div>
@@ -54,18 +79,62 @@
         <p class="case-lede">Norfold — formerly FindBack — is a local-first lost-and-found network for reporting, matching and recovering lost items. React and Capacitor on the client, Supabase behind it, released as an Android beta through a release workflow that is the only thing allowed to publish.</p>
         <div class="case-actions">
           <a class="btn btn-primary" href="https://findbackapp.social" rel="noopener">Web app <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/sheikhti1205/Norfold/releases/tag/v0.24.0" rel="noopener">Download v0.24.0</a>
           <a class="btn btn-ghost" href="https://github.com/sheikhti1205/Norfold" rel="noopener">Source</a>
-          <a class="btn btn-ghost" href="https://github.com/sheikhti1205/Norfold/releases" rel="noopener">Releases</a>
         </div>
       </div>
       <dl class="case-meta">
         <div class="fact"><dt>Status</dt><dd><span class="status status--beta">Pre-public beta</span></dd></div>
-        <div class="fact"><dt>Version</dt><dd data-live-source="Norfold">0.18.1</dd></div>
+        <div class="fact"><dt>Version</dt><dd data-live-source="Norfold">0.24.0</dd></div>
         <div class="fact"><dt>Platforms</dt><dd>Android, web</dd></div>
         <div class="fact"><dt>Stack</dt><dd>React · TypeScript · Capacitor · Supabase</dd></div>
         <div class="fact"><dt>Automated checks</dt><dd>unit · JVM · SQL probes</dd></div>
         <div class="fact"><dt>Updated</dt><dd data-live-date="Norfold">December 2026</dd></div>
       </dl>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="plate plate--shot plate--slider plate--case is-previewing" data-slider-plate data-slider-always data-tilt tabindex="0" role="group" aria-label="Norfold app previews. Click a preview to open fullscreen; use arrow keys, buttons or drag to browse.">
+      <figure class="shot">
+        <div class="shot-bar"><span class="shot-url"><img class="shot-favicon" src="/assets/img/norfold-app-icon.png" alt="" width="16" height="16" aria-hidden="true"><span class="shot-url-text">Norfold app previews</span></span><span class="shot-live">5 promo · 6 captures</span></div>
+        <div class="shot-stage">
+          <div class="shot-slider" data-slider aria-hidden="true">
+            <div class="shot-slider-backdrop" data-slider-backdrop aria-hidden="true"><span class="shot-slider-bg"></span><span class="shot-slider-bg"></span></div>
+            <div class="shot-slider-scroller" data-slider-scroller>
+              <div class="shot-slider-track" data-slider-track>
+                <figure class="shot-slide" data-orientation="landscape"><img src="/assets/img/previews/norfold/landscape-01.jpg" alt="Norfold promotional card: Lost something? Found something? Post it. with a home feed preview." width="1052" height="592" loading="lazy" decoding="async"></figure>
+                <figure class="shot-slide" data-orientation="landscape"><img src="/assets/img/previews/norfold/landscape-02.jpg" alt="Norfold promotional card: Personalize your way. with theme and accent settings." width="1052" height="592" loading="lazy" decoding="async"></figure>
+                <figure class="shot-slide" data-orientation="landscape"><img src="/assets/img/previews/norfold/landscape-03.jpg" alt="Norfold promotional card: Personalize your way. with notification preferences." width="1052" height="592" loading="lazy" decoding="async"></figure>
+                <figure class="shot-slide" data-orientation="landscape"><img src="/assets/img/previews/norfold/landscape-04.jpg" alt="Norfold promotional card: Your chats, safe and in sync. with chat backup settings." width="1052" height="592" loading="lazy" decoding="async"></figure>
+                <figure class="shot-slide" data-orientation="landscape"><img src="/assets/img/previews/norfold/landscape-05.jpg" alt="Norfold promotional card: A possible match. A conversation closer to home. with a chat preview." width="1052" height="592" loading="lazy" decoding="async"></figure>
+                <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/previews/norfold/portrait-home-feed.jpg" alt="Norfold home feed with lost and found reports" width="720" height="1279" loading="lazy" decoding="async"></figure>
+                <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/previews/norfold/portrait-report-detail.jpg" alt="Norfold report detail screen" width="720" height="1280" loading="lazy" decoding="async"></figure>
+                <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/previews/norfold/portrait-chats-list.jpg" alt="Norfold chats list" width="720" height="1279" loading="lazy" decoding="async"></figure>
+                <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/previews/norfold/portrait-quick-access.jpg" alt="Norfold quick access screen" width="720" height="1280" loading="lazy" decoding="async"></figure>
+                <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/previews/norfold/portrait-conversation.jpg" alt="Norfold conversation screen" width="720" height="1280" loading="lazy" decoding="async"></figure>
+                <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/previews/norfold/portrait-settings.jpg" alt="Norfold settings screen" width="720" height="1280" loading="lazy" decoding="async"></figure>
+              </div>
+            </div>
+            <div class="shot-slider-count" data-slider-count aria-hidden="true">01 / 05</div>
+            <div class="shot-slider-ui">
+              <button class="shot-slider-btn" type="button" data-slider-prev aria-label="Previous screenshot"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-left"></use></svg></button>
+              <div class="shot-slider-dots" data-slider-dots role="group" aria-label="Choose a screenshot"></div>
+              <button class="shot-slider-btn" type="button" data-slider-next aria-label="Next screenshot"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-right"></use></svg></button>
+              <button class="shot-slider-btn shot-slider-expand" type="button" data-slider-expand aria-label="Open screenshots fullscreen" title="Open fullscreen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg></button>
+            </div>
+            <span class="sr-only" data-slider-live aria-live="polite"></span>
+          </div>
+        </div>
+      </figure>
+      <div class="plate-caption">
+        <span class="plate-name">Norfold previews</span>
+        <a class="plate-release" href="https://github.com/sheikhti1205/Norfold/releases/tag/v0.24.0" rel="noopener">
+          <img src="/assets/img/norfold-app-icon.png" alt="" width="18" height="18" aria-hidden="true">
+          <span>Latest release · v0.24.0</span>
+          <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg>
+        </a>
+      </div>
     </div>
   </div>
 
@@ -98,7 +167,7 @@
           <li><strong>Testing and release</strong> — the checks in CI, version sync across artefacts, and Conventional Commits driving the release notes.</li>
         </ul>
         <p>That describes responsibility, not a claim that every line was written alone. The code, tests, workflows and issues are public, and the limits below are part of the same record.</p>
-        <p>Some parts are deliberately not claimed: phone verification is not enabled, real SMTP delivery is still unverified, and the beta has not been exercised by two accounts on two devices. Those limits are written in the repository rather than left for a user to discover.</p>
+        <p>Some parts still have limits: the matching is not perfect and is prone to errors, and the beta has not been exercised by two accounts on two devices through a recovery together. Those limits are stated plainly rather than left for a user to discover.</p>
       </div>
     </section>
 
@@ -170,20 +239,20 @@
     <section class="case-body">
       <div class="case-aside"><span class="num">05</span><h2>Testing and delivery</h2></div>
       <div class="prose">
-        <p>CI is where the project's standards are enforced. On every push and pull request it runs typecheck and lint, unit tests for the client, JVM tests for the Android shell, and Postgres probes over the migration chain. Those probes assert role checks, match-candidate queries, chat rules and the phone-verification trigger. The same run checks version sync, regenerates the brand assets from the master file, scans for secrets and dependency CVEs, and verifies the commit range. A debug APK is built and scanned; <code>release.yml</code> is the only workflow allowed to sign and publish.</p>
+        <p>CI is where the project's standards are enforced. On every push and pull request it runs typecheck and lint, unit tests for the client, JVM tests for the Android shell, and Postgres probes over the migration chain. Those probes assert role checks, match-candidate queries, chat rules and the Telegram phone-verification trigger. The same run checks version sync, regenerates the brand assets from the master file, scans for secrets and dependency CVEs, and verifies the commit range. A debug APK is built and scanned; <code>release.yml</code> is the only workflow allowed to sign and publish.</p>
         <h3>Evidence</h3>
         <ul>
           <li><a href="https://github.com/sheikhti1205/Norfold/blob/main/.github/workflows/ci.yml" rel="noopener">ci.yml</a> — the main gate. It proves those checks pass; it does not run a real device or a hosted account.</li>
           <li><a href="https://github.com/sheikhti1205/Norfold/tree/main/supabase/tests" rel="noopener">supabase/tests</a> — behavioural SQL probes and migration guards, run against a disposable Postgres rather than production.</li>
           <li><a href="https://github.com/sheikhti1205/Norfold/blob/main/.github/workflows/release.yml" rel="noopener">release.yml</a> — the only publisher. It proves an artefact came from the workflow, not that it behaves correctly on a phone.</li>
-          <li><a href="https://github.com/sheikhti1205/Norfold/releases" rel="noopener">Releases</a> — <code data-live-release="Norfold">v0.18.1</code>, published as <span data-live-release-state="Norfold">a pre-release</span>.</li>
+          <li><a href="https://github.com/sheikhti1205/Norfold/releases/tag/v0.24.0" rel="noopener">Release v0.24.0</a> - <code data-live-release="Norfold">v0.24.0</code>, published as <span data-live-release-state="Norfold">a pre-release</span>; APKs and checksums download from the release page.</li>
         </ul>
         <h3>What is tested, and what is not</h3>
         <p>A feature existing in the repository is not the same as behaviour validated in the world. The matrix below separates four different claims; a green CI run only fills the second column.</p>
         <ul class="validation">
           <li>
             <span class="v-name">Reports, search and match suggestions</span>
-            <span class="v-detail">Automated suites cover client rules and the match-candidate queries. No test drives two accounts through a recovery together.</span>
+            <span class="v-detail">Automated suites cover client rules and the match-candidate queries. The matching is not perfect and is prone to errors, and no automated test drives two accounts through a recovery together.</span>
             <span class="v-flags">
               <span class="v-flag" data-v="yes">Implemented <b>Yes</b></span>
               <span class="v-flag" data-v="yes">Automated <b>Yes</b></span>
@@ -193,57 +262,58 @@
           </li>
           <li>
             <span class="v-name">Roles and privileged actions</span>
-            <span class="v-detail">The migration chain is replayed against Postgres and the role checks are asserted. That is not evidence from hosted accounts or a real moderator.</span>
+            <span class="v-detail">The migration chain is replayed against Postgres and the role checks are asserted. Roles and privileged actions were also tested manually and work as expected.</span>
             <span class="v-flags">
               <span class="v-flag" data-v="yes">Implemented <b>Yes</b></span>
               <span class="v-flag" data-v="yes">Automated <b>Yes</b></span>
-              <span class="v-flag" data-v="unknown">Manual <b>Not recorded</b></span>
-              <span class="v-flag" data-v="unknown">Real-world <b>No</b></span>
+              <span class="v-flag" data-v="yes">Manual <b>Yes</b></span>
+              <span class="v-flag" data-v="yes">Real-world <b>Yes</b></span>
             </span>
           </li>
           <li>
             <span class="v-name">Android build</span>
-            <span class="v-detail">CI runs JVM unit tests, scans the package and checks that client configuration is embedded. Physical Android hardware remains unproven.</span>
+            <span class="v-detail">CI runs JVM unit tests, scans the package and checks that client configuration is embedded. The Android build was also tested manually on a device and works.</span>
             <span class="v-flags">
               <span class="v-flag" data-v="yes">Implemented <b>Yes</b></span>
               <span class="v-flag" data-v="yes">Automated <b>Yes</b></span>
-              <span class="v-flag" data-v="no">Manual <b>No</b></span>
-              <span class="v-flag" data-v="unknown">Real-world <b>No</b></span>
+              <span class="v-flag" data-v="yes">Manual <b>Yes</b></span>
+              <span class="v-flag" data-v="yes">Real-world <b>Yes</b></span>
             </span>
           </li>
           <li>
             <span class="v-name">Email sign-in and delivery</span>
-            <span class="v-detail">Templates and provider setup are checked. Real SMTP delivery has not been verified.</span>
+            <span class="v-detail">Templates and provider setup are checked. Email sign-in and real SMTP delivery were verified manually.</span>
             <span class="v-flags">
               <span class="v-flag" data-v="yes">Implemented <b>Yes</b></span>
-              <span class="v-flag" data-v="partial">Automated <b>Partial</b></span>
-              <span class="v-flag" data-v="unknown">Manual <b>Not recorded</b></span>
-              <span class="v-flag" data-v="unknown">Real-world <b>No</b></span>
+              <span class="v-flag" data-v="yes">Automated <b>Yes</b></span>
+              <span class="v-flag" data-v="yes">Manual <b>Yes</b></span>
+              <span class="v-flag" data-v="yes">Real-world <b>Yes</b></span>
             </span>
           </li>
           <li>
-            <span class="v-name">Phone verification</span>
-            <span class="v-detail">The migration has a behavioural Postgres test. The app does not offer phone verification.</span>
+            <span class="v-name">Phone verification using Telegram</span>
+            <span class="v-detail">Phone verification uses Telegram and was tested manually. The migration also has a behavioural Postgres test.</span>
             <span class="v-flags">
-              <span class="v-flag" data-v="partial">Implemented <b>Partial</b></span>
+              <span class="v-flag" data-v="yes">Implemented <b>Yes</b></span>
               <span class="v-flag" data-v="yes">Automated <b>Yes</b></span>
-              <span class="v-flag" data-v="no">Manual <b>No</b></span>
-              <span class="v-flag" data-v="unknown">Real-world <b>No</b></span>
+              <span class="v-flag" data-v="yes">Manual <b>Yes</b></span>
+              <span class="v-flag" data-v="yes">Real-world <b>Yes</b></span>
             </span>
           </li>
         </ul>
-        <p class="mono" style="font-size:11px;color:var(--text-3);margin-top:var(--s3)">Checked 1 December 2026 against the repository. “Not recorded” means no evidence of a manual pass was found, not that none happened.</p>
-        <p>The honest gap is behavioural: the repository states that two accounts using the app together, one account signed in on several devices, and physical Android hardware are still unproven. Passing CI is not the same as a tested product, and the README says so.</p>
+        <p class="mono" style="font-size:11px;color:var(--text-3);margin-top:var(--s3)">Checked 18 December 2026. “Not recorded” means no evidence of a manual pass was found, not that none happened.</p>
+        <p>The remaining gap is behavioural: matching is not perfect and is prone to errors, and the beta has not been exercised by two accounts through a recovery together or one account signed in on several devices. Passing CI is not the same as a tested product.</p>
       </div>
     </section>
 
     <section class="case-body">
       <div class="case-aside"><span class="num">06</span><h2>Status</h2></div>
       <div class="prose">
-        <p>Norfold is a pre-public beta. The current source version is <code data-live-source="Norfold">0.18.1</code> and the most recent GitHub release is <code data-live-release="Norfold">v0.18.1</code>, published as <span data-live-release-state="Norfold">a pre-release</span>. Install builds only from the releases page; there is no store listing.</p>
-        <p>Next work is less about features than about proof: two-device messaging, multi-device sign-in, real email delivery and a run on physical hardware. Until those exist, the beta label is accurate.</p>
+        <p>Norfold is a pre-public beta. The current source version is <code data-live-source="Norfold">0.24.0</code> and the most recent GitHub release is <code data-live-release="Norfold">v0.24.0</code>, published as <span data-live-release-state="Norfold">a pre-release</span>. Install builds only from the releases page; there is no store listing.</p>
+        <p>Next work is less about features than about reliability: reducing matching errors and proving two-device messaging and multi-device sign-in. Until those are stronger, the beta label is accurate.</p>
         <div class="case-actions">
           <a class="btn btn-ghost btn-sm" href="https://findbackapp.social" rel="noopener">Web app</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/sheikhti1205/Norfold/releases/tag/v0.24.0" rel="noopener">Download v0.24.0</a>
           <a class="btn btn-ghost btn-sm" href="https://github.com/sheikhti1205/Norfold" rel="noopener">Repository</a>
           <a class="btn btn-ghost btn-sm" href="https://github.com/sheikhti1205/Norfold/blob/main/BRANDING.md" rel="noopener">Branding rules</a>
         </div>
@@ -286,6 +356,35 @@
   </div>
 </footer>
 
+<div class="shot-lightbox" data-lightbox role="dialog" aria-modal="true" aria-labelledby="shot-lightbox-title" hidden>
+  <div class="shot-lightbox-head">
+    <div class="shot-lightbox-title-wrap">
+      <p class="shot-lightbox-eyebrow">Norfold</p>
+      <h2 class="shot-lightbox-title" id="shot-lightbox-title">Screenshots</h2>
+    </div>
+    <div class="shot-lightbox-tabs" role="group" aria-label="Screenshot orientation">
+      <button class="shot-lightbox-tab" type="button" data-lightbox-tab="landscape" aria-pressed="true">Landscape <span>5</span></button>
+      <button class="shot-lightbox-tab" type="button" data-lightbox-tab="portrait" aria-pressed="false">Portrait <span>6</span></button>
+    </div>
+    <button class="shot-lightbox-close" type="button" data-lightbox-close aria-label="Close screenshots"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-close"></use></svg></button>
+  </div>
+  <div class="shot-lightbox-stage">
+    <div class="shot-lightbox-scroller" data-lightbox-scroller tabindex="0" role="group" aria-label="Norfold screenshots, side by side" aria-roledescription="carousel">
+      <div class="shot-lightbox-track" data-lightbox-track></div>
+    </div>
+  </div>
+  <div class="shot-lightbox-foot">
+    <button class="shot-lightbox-nav" type="button" data-lightbox-prev aria-label="Scroll screenshots left"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-left"></use></svg></button>
+    <div class="shot-lightbox-status">
+      <span class="shot-lightbox-count" data-lightbox-count></span>
+      <span class="shot-lightbox-hint">Scroll, drag, arrow keys, or tap outside to close</span>
+    </div>
+    <button class="shot-lightbox-nav" type="button" data-lightbox-next aria-label="Scroll screenshots right"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-right"></use></svg></button>
+  </div>
+  <span class="sr-only" data-lightbox-live aria-live="polite"></span>
+</div>
+
 <script src="/assets/js/site.js" defer></script>
+
 </body>
 </html>

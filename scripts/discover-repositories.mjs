@@ -5,6 +5,8 @@
  *
  * Design rules:
  * - Build-time only. No token ever reaches the browser.
+ * - Only repositories in PUBLIC are ever written. Everything else is treated as
+ *   private and never reaches data/projects.json or the browser.
  * - Private, forked, archived, disabled and empty repositories are excluded.
  * - A repository may opt out or override metadata with .portfolio/portfolio.json.
  * - On any API failure the existing data file is left untouched and the job fails.
@@ -18,10 +20,14 @@ const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 const API = "https://api.github.com";
 const OUT = path.join(process.cwd(), "data", "projects.json");
 
-const EXCLUDED = new Set([
-  OWNER,                    // profile README repository
-  `${OWNER}.github.io`,     // this portfolio
-  ".github",
+const PUBLIC = new Set([
+  "Norfold",
+  "NorlithCleaner",
+  "reifold",
+  "MinuteMeadow",
+  "AI-Desk-Assistant",
+  "DBMS_Project",
+  "LNotes",
 ]);
 
 const CATEGORIES = new Set(["web", "mobile", "desktop", "backend", "embedded", "tooling", "experiment", "other"]);
@@ -34,7 +40,7 @@ const CATEGORIES = new Set(["web", "mobile", "desktop", "backend", "embedded", "
 const CURATED = {
   Norfold: {
     displayName: "Norfold",
-    summary: "A local-first lost-and-found network for reporting, matching and recovering lost items.",
+    summary: "A lost-and-found network (formerly FindBack) for reporting, matching and recovering lost items. Smart Search and match suggestions run on device.",
     category: "mobile",
     status: "beta",
   },
@@ -62,17 +68,11 @@ const CURATED = {
     category: "embedded",
     status: "prototype",
   },
-  CodeHolder: {
-    displayName: "CodeHolder",
-    summary: "Programming exercises, coursework, solved problems and small experiments.",
-    category: "other",
-    status: "ongoing",
-  },
-  "FindBack-Models": {
-    displayName: "FindBack Models",
-    summary: "Model distribution and integrity metadata for the FindBack/Norfold product lineage.",
-    category: "other",
-    status: "support",
+  NorlithCleaner: {
+    displayName: "Norlith Cleaner",
+    summary: "A compact Windows 11 memory utility and successor to Windows Memory Cleaner, with a floating edge rail. Rust rewrite in progress; v1.0.0-beta.3 is the latest pre-release.",
+    category: "desktop",
+    status: "beta",
   },
   DBMS_Project: {
     displayName: "DBMS Project",
@@ -191,7 +191,7 @@ async function listRepositories() {
 function isEligible(repo, manifest) {
   if (repo.private || repo.fork || repo.archived || repo.disabled) return false;
   if (!repo.size || repo.size <= 0) return false;
-  if (EXCLUDED.has(repo.name)) return false;
+  if (!PUBLIC.has(repo.name)) return false;
   if (manifest && manifest.hidden === true) return false;
   return true;
 }
@@ -227,6 +227,9 @@ async function main() {
   const projects = [];
 
   for (const repo of repositories) {
+    // Check the allowlist before any per-repository API call.
+    if (!PUBLIC.has(repo.name)) continue;
+    if (repo.private || repo.fork || repo.archived || repo.disabled || !repo.size) continue;
     const manifest = await readManifest(repo);
     if (!isEligible(repo, manifest)) continue;
     const [sourceVersion, release] = await Promise.all([

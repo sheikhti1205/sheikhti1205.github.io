@@ -12,14 +12,18 @@
 <meta property="og:description" content="Education, selected projects, technical capabilities and availability.">
 <meta property="og:url" content="https://sheikhti1205.github.io/resume.html">
 <meta property="og:site_name" content="Sheikh Tawsif Bin Aftab">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://sheikhti1205.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sheikh Tawsif Bin Aftab, software developer">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>try{var t=localStorage.getItem("portfolio-theme");document.documentElement.setAttribute("data-theme",t==="dark"||t==="amoled"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}</script>
+<script>var t=null;try{t=localStorage.getItem("portfolio-theme");}catch(e){}var d=matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;var c=t==="dark"||t==="amoled"||t==="light"?t:"auto";var s=c==="auto"?(d?"amoled":"light"):c;r.setAttribute("data-theme",s);r.setAttribute("data-theme-choice",c);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",s==="light"?"#ffffff":s==="amoled"?"#000000":"#101216");</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -35,10 +39,31 @@
       <a class="nav-link" href="/resume.html" aria-current="page">Résumé</a>
     </nav>
     <div class="header-tools">
-      <div class="theme-switch" role="group" aria-label="Colour theme">
-        <button class="theme-btn" type="button" data-theme-btn="light" aria-pressed="false" aria-label="Light theme" title="Light"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-sun"></use></svg></button>
-        <button class="theme-btn" type="button" data-theme-btn="dark" aria-pressed="false" aria-label="Dark theme" title="Dark"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-moon"></use></svg></button>
-        <button class="theme-btn" type="button" data-theme-btn="amoled" aria-pressed="false" aria-label="Black theme" title="Black"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-contrast"></use></svg></button>
+      <div class="theme-switch" data-theme-switch>
+        <button class="theme-trigger" type="button" data-theme-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+          <svg class="theme-icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-sun" data-theme-trigger-icon></use></svg>
+          <span data-theme-label>Auto</span>
+          <svg class="theme-chevron" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-right"></use></svg>
+        </button>
+        <div class="theme-list" id="theme-menu" role="menu" aria-label="Colour theme" hidden>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="auto">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-contrast"></use></svg>
+            <span>Auto</span>
+            <span class="theme-option-note" data-auto-note>System</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="light">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-sun"></use></svg>
+            <span>Light</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="dark">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-moon"></use></svg>
+            <span>Dark</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="amoled">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-contrast"></use></svg>
+            <span>AMOLED</span>
+          </button>
+        </div>
       </div>
       <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-menu"></use></svg></button>
     </div>
@@ -104,7 +129,7 @@
               <span>React · TypeScript · Capacitor · Supabase</span>
             </div>
             <ul>
-              <li>Local-first Android and web product for reporting, matching and recovering lost items; pre-public beta, latest pre-release <span data-live-release="Norfold">v0.18.1</span>.</li>
+              <li>Local-first Android and web product for reporting, matching and recovering lost items; pre-public beta, latest pre-release <span data-live-release="Norfold">v0.24.0</span>.</li>
               <li>Leads product direction, client implementation, Supabase integration, Android delivery and the release workflow.</li>
               <li>CI runs typecheck, lint, unit and JVM tests, Postgres behaviour probes, secret and dependency scans, and gates a single-publisher release.</li>
             </ul>
@@ -168,14 +193,6 @@
       </section>
 
       <section class="resume-section">
-        <h2>Open source</h2>
-        <div class="resume-block">
-          <p><strong>ToolNeuron PR #126</strong> — proposed fixes to server model roles, retrieval and image tasks across five files (131 additions). Closed without merge.</p>
-          <p style="margin-top:6px">External issues filed on <strong>MorpheApp/morphe-manager</strong> and <strong>RookieEnough/Orion-Data</strong>.</p>
-        </div>
-      </section>
-
-      <section class="resume-section">
         <h2>Availability</h2>
         <div class="resume-block">
           <p>Open to software engineering internships, junior and early-career roles, and product development collaboration.</p>
@@ -225,5 +242,6 @@
 </footer>
 
 <script src="/assets/js/site.js" defer></script>
+
 </body>
 </html>

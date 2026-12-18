@@ -1,55 +1,13 @@
 {
   "schemaVersion": 2,
   "owner": "sheikhti1205",
-  "generatedAt": "2026-12-18T12:26:55.210Z",
+  "generatedAt": "2026-12-18T13:58:29.561Z",
   "source": "https://api.github.com/users/sheikhti1205/repos",
   "projects": [
     {
-      "name": "NorlithCleaner",
-      "displayName": "NorlithCleaner",
-      "summary": "Windows 11 memory cleaner. Shows physical memory, runs the memory-maintenance operations you pick, and makes no speed claims. WinUI 3, .NET 11, GPL-3.0.",
-      "category": "web",
-      "status": "in-development",
-      "language": "C#",
-      "topics": [
-        "csharp",
-        "dotnet",
-        "gpl-3-0",
-        "memory-cleaner",
-        "windows-11",
-        "winui3"
-      ],
-      "htmlUrl": "https://github.com/sheikhti1205/NorlithCleaner",
-      "homepage": null,
-      "pushedAt": "2026-12-18T11:30:29Z",
-      "sourceVersion": null,
-      "release": {
-        "tag": "v1.0.0-beta.3",
-        "name": "Norlith Cleaner 1.0.0-beta.3",
-        "publishedAt": "2026-12-12T13:33:50Z",
-        "prerelease": true
-      },
-      "featured": false
-    },
-    {
-      "name": "reifold",
-      "displayName": "ReiFold",
-      "summary": "A local-first Kanban workspace and command-line tool sharing one JSON workspace model.",
-      "category": "tooling",
-      "status": "live",
-      "language": "Kotlin",
-      "topics": [],
-      "htmlUrl": "https://github.com/sheikhti1205/reifold",
-      "homepage": null,
-      "pushedAt": "2026-12-12T17:48:54Z",
-      "sourceVersion": null,
-      "release": null,
-      "featured": false
-    },
-    {
       "name": "Norfold",
       "displayName": "Norfold",
-      "summary": "A local-first lost-and-found network for reporting, matching and recovering lost items.",
+      "summary": "A lost-and-found network (formerly FindBack) for reporting, matching and recovering lost items. Smart Search and match suggestions run on device.",
       "category": "mobile",
       "status": "beta",
       "language": "TypeScript",
@@ -75,6 +33,47 @@
       "featured": false
     },
     {
+      "name": "NorlithCleaner",
+      "displayName": "Norlith Cleaner",
+      "summary": "A compact Windows 11 memory utility and successor to Windows Memory Cleaner, with a floating edge rail. Rust rewrite in progress; v1.0.0-beta.3 is the latest pre-release.",
+      "category": "desktop",
+      "status": "beta",
+      "language": "Rust",
+      "topics": [
+        "windows",
+        "rust",
+        "memory",
+        "utility",
+        "direct2d"
+      ],
+      "htmlUrl": "https://github.com/sheikhti1205/NorlithCleaner",
+      "homepage": null,
+      "pushedAt": "2026-12-18T13:06:14Z",
+      "sourceVersion": null,
+      "release": {
+        "tag": "v1.0.0-beta.3",
+        "name": "Norlith Cleaner 1.0.0-beta.3",
+        "publishedAt": "2026-12-12T13:33:50Z",
+        "prerelease": true
+      },
+      "featured": false
+    },
+    {
+      "name": "reifold",
+      "displayName": "ReiFold",
+      "summary": "A local-first Kanban workspace and command-line tool sharing one JSON workspace model.",
+      "category": "tooling",
+      "status": "live",
+      "language": "Kotlin",
+      "topics": [],
+      "htmlUrl": "https://github.com/sheikhti1205/reifold",
+      "homepage": null,
+      "pushedAt": "2026-12-12T17:48:54Z",
+      "sourceVersion": null,
+      "release": null,
+      "featured": false
+    },
+    {
       "name": "MinuteMeadow",
       "displayName": "MinuteMeadow",
       "summary": "An Android focus timer with sessions, breaks, laps and device-local history.",
@@ -95,7 +94,7 @@
       "summary": "A local-first, Markdown-first notes project with a web prototype and a native Android app.",
       "category": "mobile",
       "status": "alpha",
-      "language": "Dart",
+      "language": "Kotlin",
       "topics": [
         "android",
         "jetpack-compose",
@@ -115,47 +114,6 @@
         "name": "Notesnync Android Alpha 0.1.0 Update 2",
         "publishedAt": "2026-07-08T16:56:05Z",
         "prerelease": true
-      },
-      "featured": false
-    },
-    {
-      "name": "CodeHolder",
-      "displayName": "CodeHolder",
-      "summary": "Programming exercises, coursework, solved problems and small experiments.",
-      "category": "other",
-      "status": "ongoing",
-      "language": "TeX",
-      "topics": [
-        "algorithms",
-        "coursework",
-        "data-structures",
-        "programming-exercises",
-        "sql"
-      ],
-      "htmlUrl": "https://github.com/sheikhti1205/CodeHolder",
-      "homepage": null,
-      "pushedAt": "2026-11-03T12:04:46Z",
-      "sourceVersion": null,
-      "release": null,
-      "featured": false
-    },
-    {
-      "name": "FindBack-Models",
-      "displayName": "FindBack Models",
-      "summary": "Model distribution and integrity metadata for the FindBack/Norfold product lineage.",
-      "category": "other",
-      "status": "support",
-      "language": "Shell",
-      "topics": [],
-      "htmlUrl": "https://github.com/sheikhti1205/FindBack-Models",
-      "homepage": null,
-      "pushedAt": "2026-09-24T16:27:16Z",
-      "sourceVersion": null,
-      "release": {
-        "tag": "models-2026-09-22-v1",
-        "name": "models-2026-09-22-v1",
-        "publishedAt": "2026-09-24T16:27:16Z",
-        "prerelease": false
       },
       "featured": false
     },

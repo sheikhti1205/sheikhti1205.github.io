@@ -27,6 +27,7 @@ const REQUIRED_FILES = [
   "assets/css/site.css",
   "assets/js/site.js",
   "assets/icons/sprite.svg",
+  "assets/img/og-card.png",
   "data/projects.json",
 ];
 
@@ -96,6 +97,21 @@ for (const file of htmlFiles) {
     errors.push(`${relative}: missing meta description`);
   }
   if (!/class="skip-link"/i.test(html) && !relative.startsWith("404")) errors.push(`${relative}: missing skip link`);
+
+  if (!relative.startsWith("404")) {
+    if (!/<meta name="twitter:card" content="summary_large_image"/i.test(html)) {
+      errors.push(`${relative}: missing summary_large_image card`);
+    }
+    const ogImage = /<meta property="og:image" content="([^"]+)"/i.exec(html);
+    if (!ogImage) {
+      errors.push(`${relative}: missing og:image`);
+    } else if (!ogImage[1].startsWith(`${SITE}/`)) {
+      errors.push(`${relative}: og:image is outside ${SITE}: ${ogImage[1]}`);
+    } else {
+      const target = toRepoPath(ogImage[1].slice(SITE.length));
+      if (!target || !await exists(target)) errors.push(`${relative}: og:image does not resolve: ${ogImage[1]}`);
+    }
+  }
 
   const attributes = html.matchAll(/\s(?:href|src)="([^"]+)"/g);
   for (const match of attributes) {

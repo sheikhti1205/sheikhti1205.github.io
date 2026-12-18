@@ -12,14 +12,18 @@
 <meta property="og:description" content="I build software products that solve practical problems: web, Android, backend and embedded work, with the tests and release workflow to match.">
 <meta property="og:url" content="https://sheikhti1205.github.io/">
 <meta property="og:site_name" content="Sheikh Tawsif Bin Aftab">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://sheikhti1205.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sheikh Tawsif Bin Aftab, software developer">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>try{var t=localStorage.getItem("portfolio-theme");document.documentElement.setAttribute("data-theme",t==="dark"||t==="amoled"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}</script>
+<script>var t=null;try{t=localStorage.getItem("portfolio-theme");}catch(e){}var d=matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;var c=t==="dark"||t==="amoled"||t==="light"?t:"auto";var s=c==="auto"?(d?"amoled":"light"):c;r.setAttribute("data-theme",s);r.setAttribute("data-theme-choice",c);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",s==="light"?"#ffffff":s==="amoled"?"#000000":"#101216");</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Sheikh Tawsif Bin Aftab","url":"https://sheikhti1205.github.io/","jobTitle":"Software Developer","description":"Software developer building web, Android, backend and embedded products.","email":"mailto:sheikhti1205@outlook.com","alumniOf":{"@type":"CollegeOrUniversity","name":"University of Chittagong"},"sameAs":["https://github.com/sheikhti1205","https://www.linkedin.com/in/sheikh-tawsif-bin-aftab-6204853bb/"]}
 </script>
@@ -38,10 +42,31 @@
       <a class="nav-link" href="/resume.html">Résumé</a>
     </nav>
     <div class="header-tools">
-      <div class="theme-switch" role="group" aria-label="Colour theme">
-        <button class="theme-btn" type="button" data-theme-btn="light" aria-pressed="false" aria-label="Light theme" title="Light"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-sun"></use></svg></button>
-        <button class="theme-btn" type="button" data-theme-btn="dark" aria-pressed="false" aria-label="Dark theme" title="Dark"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-moon"></use></svg></button>
-        <button class="theme-btn" type="button" data-theme-btn="amoled" aria-pressed="false" aria-label="Black theme" title="Black"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-contrast"></use></svg></button>
+      <div class="theme-switch" data-theme-switch>
+        <button class="theme-trigger" type="button" data-theme-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+          <svg class="theme-icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-sun" data-theme-trigger-icon></use></svg>
+          <span data-theme-label>Auto</span>
+          <svg class="theme-chevron" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-right"></use></svg>
+        </button>
+        <div class="theme-list" id="theme-menu" role="menu" aria-label="Colour theme" hidden>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="auto">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-contrast"></use></svg>
+            <span>Auto</span>
+            <span class="theme-option-note" data-auto-note>System</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="light">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-sun"></use></svg>
+            <span>Light</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="dark">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-moon"></use></svg>
+            <span>Dark</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="amoled">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-contrast"></use></svg>
+            <span>AMOLED</span>
+          </button>
+        </div>
       </div>
       <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-menu"></use></svg></button>
     </div>
@@ -61,10 +86,8 @@
           <a class="btn btn-ghost" href="/resume.html">Résumé</a>
         </div>
         <div class="hero-foot">
-          <span><strong>Currently</strong> building <span data-live-current="Norfold">Norfold 0.18 beta</span></span>
-          <span class="dot-sep" aria-hidden="true"></span>
-          <span><strong>Open to</strong> internships and early-career roles</span>
-          <span class="dot-sep" aria-hidden="true"></span>
+          <span><strong>Currently</strong> building <span data-live-current="Norfold">Norfold 0.24 beta</span></span>
+          <span class="hero-foot-open"><strong>Open to</strong> internships and early-career roles</span>
           <span><strong>Based in</strong> Chattogram, Bangladesh</span>
         </div>
       </div>
@@ -81,7 +104,7 @@
           <div class="id-row"><dt class="id-k">Focus</dt><dd class="id-v">Web · Android · Backend</dd></div>
           <div class="id-row"><dt class="id-k">Also</dt><dd class="id-v">Embedded · AI · Testing</dd></div>
           <div class="id-row"><dt class="id-k">Studying</dt><dd class="id-v">B.Sc. CSE, University of Chittagong</dd></div>
-          <div class="id-row"><dt class="id-k">Public work</dt><dd class="id-v">5 projects · 2 deployed</dd></div>
+          <div class="id-row"><dt class="id-k">Public work</dt><dd class="id-v">5 case studies · 2 deployed</dd></div>
         </dl>
         <div class="id-links">
           <a class="profile-link" href="https://github.com/sheikhti1205" rel="me noopener">
@@ -133,22 +156,128 @@
               <div class="slide-body">
                 <p class="slide-index"><span class="bar" aria-hidden="true"></span> 01 / Product</p>
                 <h3 class="slide-title"><a href="/work/norfold.html">Norfold</a></h3>
-                <p class="slide-desc">A local-first lost-and-found network for reporting, matching and recovering lost items. React and Capacitor on the client, Supabase behind it, released as an Android beta through a gated release workflow.</p>
+                <p class="slide-desc">Norfold (formerly FindBack) is a lost-and-found network for reporting, matching and recovering lost items. Smart Search and match suggestions run on device; shared reports and messages use Supabase. The production web app remains at findbackapp.social during the name transition.</p>
                 <dl class="spec">
                   <div class="spec-row"><dt class="spec-k">Stack</dt><dd class="spec-v">React · TypeScript · Capacitor · Supabase</dd></div>
-                  <div class="spec-row"><dt class="spec-k">Status</dt><dd class="spec-v"><span class="status status--beta" data-live-badge="Norfold">Beta · v0.18.1</span></dd></div>
+                  <div class="spec-row"><dt class="spec-k">Status</dt><dd class="spec-v"><span class="status status--beta" data-live-badge="Norfold">Beta · v0.24.0</span></dd></div>
                   <div class="spec-row"><dt class="spec-k">Evidence</dt><dd class="spec-v">unit + JVM tests · SQL probes · release gate</dd></div>
                 </dl>
                 <p class="slide-links">
                   <a class="text-link" href="/work/norfold.html">Case study <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"></use></svg></a>
                   <a class="text-link" href="https://findbackapp.social" rel="noopener">Web app <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg></a>
+                  <a class="text-link" href="https://github.com/sheikhti1205/Norfold/releases/tag/v0.24.0" rel="noopener">Download v0.24.0 <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg></a>
                   <a class="text-link" href="https://github.com/sheikhti1205/Norfold" rel="noopener">Source <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg></a>
                 </p>
               </div>
-              <div class="plate">
-                <div class="plate-top"><span>Android · Web</span><span>Beta</span></div>
-                <div class="plate-mark"><span class="brand-tile"><img src="/assets/img/norfold-mark-dark.png" alt="" width="112" height="112"></span></div>
-                <div class="plate-caption"><span class="plate-name">Norfold</span><span class="plate-sub">Lost and found, reunited</span></div>
+              <div class="plate plate--shot plate--slider" data-slider-plate data-tilt tabindex="0" role="group" aria-label="Norfold app logo with the latest release. Hover, tap or focus for screenshots. Click a screenshot to open fullscreen; use arrow keys, buttons or drag to browse.">
+                <figure class="shot">
+                  <div class="shot-bar"><span class="shot-url"><img class="shot-favicon" src="/assets/img/norfold-app-icon.png" alt="" width="16" height="16" aria-hidden="true"><span class="shot-url-text">github.com/sheikhti1205/Norfold/releases</span></span><span class="shot-live">Latest release</span></div>
+                  <div class="shot-stage">
+                    <div class="shot-rest" data-slider-rest aria-hidden="true">
+                      <div class="shot-logo" data-logo-anim><svg xmlns="http://www.w3.org/2000/svg" viewBox="36 35 1554 440" width="1554" height="440" aria-hidden="true" focusable="false">
+  <style>
+    /* Ink colour: set --nf-ink when the SVG is inlined in HTML */
+    .nf { fill: var(--nf-ink, #161616); }
+
+    /* 1. Emblem assembles in the centre */
+    .nf-logo { transform: translateX(557px);
+      animation: nf-glide 850ms cubic-bezier(.65,0,.25,1) 1400ms forwards; }
+    @keyframes nf-glide { to { transform: translateX(0); } }
+    .nf-piece { transform-box: view-box; transform-origin: 256px 255px; opacity: 0;
+      animation: nf-fold 900ms cubic-bezier(.2,.9,.25,1.12) forwards; }
+    .nf-left   { animation-delay: 0ms;   --r: -70deg; --x: -26px; --y: 10px; }
+    .nf-top    { animation-delay: 140ms; --r: 70deg;  --x: 22px;  --y: -22px; }
+    .nf-bottom { animation-delay: 280ms; --r: -70deg; --x: 0px;   --y: 30px; }
+    @keyframes nf-fold {
+      0%   { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(.6); }
+      45%  { opacity: 1; }
+      100% { opacity: 1; transform: none; }
+    }
+    .nf-leaf-grow { transform-box: view-box; transform-origin: 246px 341px; transform: scale(0);
+      animation: nf-grow 700ms cubic-bezier(.3,1.5,.5,1) 850ms forwards; }
+    .nf-leaf-sway { transform-box: view-box; transform-origin: 246px 341px;
+      animation: nf-sway 5s ease-in-out 3s infinite; }
+    @keyframes nf-grow { to { transform: scale(1); } }
+    @keyframes nf-sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-4deg); } }
+    .nf-eye-pop { transform-box: fill-box; transform-origin: center; transform: scale(0);
+      animation: nf-pop 450ms cubic-bezier(.3,1.8,.5,1) 1150ms forwards; }
+    .nf-eye-blink { transform-box: fill-box; transform-origin: center;
+      animation: nf-blink 4.5s ease-in-out 3.4s infinite; }
+    @keyframes nf-pop { to { transform: scale(1); } }
+    @keyframes nf-blink { 0%, 90%, 100% { transform: scaleY(1); } 93% { transform: scaleY(.08); } 96% { transform: scaleY(1); } }
+
+    /* 2. Once the emblem has settled, the word swipes out from its edge */
+    .nf-word { opacity: 0; transform: translateX(-430px);
+      animation: nf-swipe 1100ms cubic-bezier(.16,1,.3,1) 2150ms forwards; }
+    @keyframes nf-swipe {
+      0%   { opacity: 0; }
+      35%  { opacity: 1; }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nf-logo, .nf-piece, .nf-leaf-grow, .nf-leaf-sway, .nf-eye-pop, .nf-eye-blink, .nf-word {
+        animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  <defs>
+    <clipPath id="nfl-reveal"><rect x="472" y="35" width="1554" height="440"/></clipPath>
+  </defs>
+  <g class="nf">
+    <g clip-path="url(#nfl-reveal)">
+      <path class="nf-word" d="M722.83 148.72L766.63 148.72L766.63 362L722.68 362L636.99 219.03L636.99 362L593.04 362L593.04 148.72L636.99 148.72L722.83 291.83L722.83 148.72ZM790.84 284.36L790.84 284.36L790.84 281.29Q790.84 263.86 795.82 249.13Q800.80 234.41 810.32 223.57Q819.84 212.73 833.76 206.65Q847.67 200.57 865.69 200.57L865.69 200.57Q883.71 200.57 897.77 206.65Q911.83 212.73 921.43 223.57Q931.02 234.41 936.00 249.13Q940.98 263.86 940.98 281.29L940.98 281.29L940.98 284.36Q940.98 301.65 936.00 316.37Q931.02 331.09 921.43 342.00Q911.83 352.92 897.92 358.92Q884.00 364.93 865.98 364.93L865.98 364.93Q847.97 364.93 833.98 358.92Q819.99 352.92 810.39 342.00Q800.80 331.09 795.82 316.37Q790.84 301.65 790.84 284.36ZM833.03 281.29L833.03 281.29L833.03 284.36Q833.03 294.32 834.78 302.97Q836.54 311.61 840.42 318.13Q844.30 324.65 850.60 328.31Q856.90 331.97 865.98 331.97L865.98 331.97Q874.77 331.97 881.07 328.31Q887.37 324.65 891.18 318.13Q894.99 311.61 896.82 302.97Q898.65 294.32 898.65 284.36L898.65 284.36L898.65 281.29Q898.65 271.62 896.82 263.05Q894.99 254.48 891.11 247.82Q887.22 241.15 880.93 237.34Q874.63 233.53 865.69 233.53L865.69 233.53Q856.76 233.53 850.53 237.34Q844.30 241.15 840.42 247.82Q836.54 254.48 834.78 263.05Q833.03 271.62 833.03 281.29ZM1002.11 203.50L1004.60 238.07L1004.60 362L962.41 362L962.41 203.50L1002.11 203.50ZM1052.35 202.48L1052.35 202.48L1051.62 241.59Q1048.54 241.15 1044.22 240.78Q1039.90 240.42 1036.39 240.42L1036.39 240.42Q1027.45 240.42 1020.93 242.69Q1014.41 244.96 1010.09 249.35Q1005.77 253.75 1003.65 260.05Q1001.52 266.35 1001.23 274.40L1001.23 274.40L992.73 271.77Q992.73 256.38 995.81 243.42Q998.89 230.46 1004.82 220.79Q1010.75 211.12 1019.39 205.85Q1028.04 200.57 1039.17 200.57L1039.17 200.57Q1042.69 200.57 1046.35 201.09Q1050.01 201.60 1052.35 202.48ZM1124.17 189.44L1124.17 362L1081.69 362L1081.69 189.44Q1081.69 171.42 1088.80 159.05Q1095.90 146.67 1108.86 140.30Q1121.83 133.92 1139.70 133.92L1139.70 133.92Q1145.56 133.92 1150.98 134.73Q1156.40 135.54 1161.53 136.71L1161.53 136.71L1161.09 168.49Q1158.30 167.76 1155.23 167.47Q1152.15 167.18 1148.05 167.18L1148.05 167.18Q1140.43 167.18 1135.08 169.74Q1129.74 172.30 1126.96 177.28Q1124.17 182.26 1124.17 189.44L1124.17 189.44ZM1058.11 203.50L1155.81 203.50L1155.81 233.39L1058.11 233.39L1058.11 203.50ZM1166.55 284.36L1166.55 284.36L1166.55 281.29Q1166.55 263.86 1171.53 249.13Q1176.51 234.41 1186.03 223.57Q1195.55 212.73 1209.47 206.65Q1223.38 200.57 1241.40 200.57L1241.40 200.57Q1259.42 200.57 1273.48 206.65Q1287.54 212.73 1297.14 223.57Q1306.73 234.41 1311.71 249.13Q1316.69 263.86 1316.69 281.29L1316.69 281.29L1316.69 284.36Q1316.69 301.65 1311.71 316.37Q1306.73 331.09 1297.14 342.00Q1287.54 352.92 1273.63 358.92Q1259.71 364.93 1241.69 364.93L1241.69 364.93Q1223.68 364.93 1209.69 358.92Q1195.70 352.92 1186.10 342.00Q1176.51 331.09 1171.53 316.37Q1166.55 301.65 1166.55 284.36ZM1208.73 281.29L1208.73 281.29L1208.73 284.36Q1208.73 294.32 1210.49 302.97Q1212.25 311.61 1216.13 318.13Q1220.01 324.65 1226.31 328.31Q1232.61 331.97 1241.69 331.97L1241.69 331.97Q1250.48 331.97 1256.78 328.31Q1263.08 324.65 1266.89 318.13Q1270.70 311.61 1272.53 302.97Q1274.36 294.32 1274.36 284.36L1274.36 284.36L1274.36 281.29Q1274.36 271.62 1272.53 263.05Q1270.70 254.48 1266.82 247.82Q1262.93 241.15 1256.63 237.34Q1250.34 233.53 1241.40 233.53L1241.40 233.53Q1232.46 233.53 1226.24 237.34Q1220.01 241.15 1216.13 247.82Q1212.25 254.48 1210.49 263.05Q1208.73 271.62 1208.73 281.29ZM1340.32 137L1382.65 137L1382.65 362L1340.32 362L1340.32 137ZM1510.87 362L1506.62 327.43L1506.62 137L1549.10 137L1549.10 362L1510.87 362ZM1406.42 284.66L1406.42 284.66L1406.42 281.58Q1406.42 263.42 1410.53 248.55Q1414.63 233.68 1422.54 222.99Q1430.45 212.29 1442.02 206.43Q1453.59 200.57 1468.39 200.57L1468.39 200.57Q1482.30 200.57 1492.78 206.43Q1503.25 212.29 1510.65 223.06Q1518.04 233.83 1522.59 248.40Q1527.13 262.98 1529.18 280.26L1529.18 280.26L1529.18 287Q1527.13 303.55 1522.59 317.76Q1518.04 331.97 1510.65 342.59Q1503.25 353.21 1492.70 359.07Q1482.16 364.93 1468.09 364.93L1468.09 364.93Q1453.30 364.93 1441.80 358.92Q1430.30 352.92 1422.46 342.08Q1414.63 331.24 1410.53 316.59Q1406.42 301.94 1406.42 284.66ZM1448.61 281.58L1448.61 281.58L1448.61 284.66Q1448.61 294.47 1450.15 302.97Q1451.69 311.46 1455.28 317.98Q1458.87 324.50 1464.65 328.09Q1470.44 331.68 1478.79 331.68L1478.79 331.68Q1489.63 331.68 1496.66 326.77Q1503.69 321.86 1507.42 313.22Q1511.16 304.58 1511.75 293.30L1511.75 293.30L1511.75 274.11Q1511.31 264.88 1509.18 257.48Q1507.06 250.09 1503.03 244.81Q1499.00 239.54 1493.07 236.61Q1487.14 233.68 1479.08 233.68L1479.08 233.68Q1470.88 233.68 1465.02 237.42Q1459.16 241.15 1455.57 247.60Q1451.98 254.04 1450.30 262.76Q1448.61 271.47 1448.61 281.58Z"/>
+    </g>
+    <g class="nf-logo">
+      <path class="nf-piece nf-left" d="M 139.500 107.479 C 138.950 107.655, 135.125 108.575, 131 109.522 C 121.139 111.787, 111.660 116.424, 99.919 124.726 C 82.286 137.193, 73.764 146.115, 66.917 159.277 C 58.100 176.224, 58.077 176.429, 58.036 238 C 57.994 300.119, 58.127 301.378, 66.496 318 C 74.428 333.757, 87.963 349.240, 100.220 356.579 C 103.674 358.647, 108.750 361.767, 111.500 363.511 C 139.020 380.963, 145.197 383.462, 159 382.726 C 171.506 382.060, 180.693 378.606, 203 366.187 C 213.725 360.215, 224.679 353.970, 227.342 352.309 L 232.184 349.287 222.342 346.113 C 180.698 332.683, 145.310 308.052, 131.667 283 C 120.864 263.162, 118.020 246.124, 118.008 201.157 L 118 170.815 122.944 175.260 C 130.735 182.264, 144.848 191.505, 156.905 197.497 C 162.996 200.524, 168.181 203, 168.426 203 C 169.512 203, 201.036 218.535, 208.376 222.687 C 221.800 230.280, 235.123 239.462, 242.452 246.170 C 263.153 265.118, 276 293.600, 276 320.549 C 276 331.699, 275.542 331.742, 291.815 319.079 C 298.893 313.571, 309.882 297.967, 314.649 286.654 C 319.870 274.262, 321.848 263.747, 321.731 249 C 321.631 236.427, 321.205 233.463, 317.782 221.500 C 312.659 203.597, 295.735 182.847, 277.385 171.971 C 269.105 167.063, 230.965 145.021, 226.500 142.563 C 224.606 141.520, 210.994 133.539, 190.105 121.223 C 177.884 114.018, 169.024 110.354, 159.343 108.501 C 152.301 107.154, 142.145 106.630, 139.500 107.479 Z"/>
+      <path class="nf-piece nf-top" d="M 241 43.948 C 230.329 45.955, 222.767 49.199, 206 58.961 C 199.675 62.644, 188.650 68.949, 181.500 72.973 C 169.891 79.506, 156.989 87.102, 157.007 87.392 C 157.011 87.451, 159.573 87.627, 162.702 87.782 C 171.145 88.200, 182.086 90.700, 189.760 93.966 C 197.493 97.256, 199.723 98.497, 232 117.470 C 244.925 125.068, 256.859 132.054, 258.521 132.996 C 261.678 134.785, 269.602 139.481, 304.500 160.243 C 336.649 179.370, 342.870 182.165, 365.056 187.446 C 386.249 192.491, 401.208 198.781, 414.802 208.360 C 423.695 214.628, 437.411 228.554, 440.814 234.772 L 443.128 239 435.136 239 C 428.916 239, 425.374 239.627, 419.157 241.827 C 399.984 248.611, 386.307 261.133, 367.131 289.457 C 355.706 306.332, 343.721 319.247, 333.250 325.967 C 330.363 327.821, 328 329.488, 328 329.672 C 328 329.856, 331.262 329.959, 335.250 329.900 C 352.790 329.642, 364.039 337.050, 370.097 352.848 C 373.207 360.957, 373.218 379.184, 370.119 390.500 C 366.846 402.457, 359.246 417.577, 353.097 424.369 L 350.500 427.238 352.934 426.493 C 354.273 426.084, 358.697 423.780, 362.767 421.374 C 366.836 418.968, 370.466 416.999, 370.833 416.997 C 371.200 416.996, 373.975 415.507, 377 413.689 C 380.025 411.871, 385.875 408.556, 390 406.324 C 423.656 388.107, 429.617 383.328, 441.541 365 C 447.301 356.147, 451.617 343.440, 452.969 331.361 C 454.355 318.972, 454.294 199.041, 452.895 187 C 449.585 158.499, 434.774 136.417, 408.129 120.257 C 405.175 118.466, 402.613 117, 402.435 117 C 402.063 117, 381.205 104.776, 376 101.507 C 374.075 100.298, 364.625 94.670, 355 89 C 345.375 83.330, 330.300 74.420, 321.500 69.200 C 312.700 63.980, 303.925 58.822, 302 57.738 C 300.075 56.653, 297.375 54.997, 296 54.058 C 292.506 51.670, 285.547 48.566, 277.955 46.006 C 270.763 43.582, 249.302 42.387, 241 43.948 Z"/>
+      <path class="nf-piece nf-bottom" d="M 315.500 336.190 C 309.450 339.505, 300.675 344.259, 296 346.754 C 291.325 349.248, 284.496 353.024, 280.826 355.145 C 277.155 357.265, 273.858 359, 273.500 359 C 273.142 359, 269.689 360.845, 265.828 363.101 C 261.966 365.356, 253.563 370.017, 247.153 373.459 C 240.744 376.901, 227.081 384.267, 216.791 389.829 C 179.917 409.759, 169.773 414.025, 155.701 415.521 C 147.593 416.383, 145.571 414.490, 173.491 432.170 C 230.139 468.040, 230.052 468, 251.747 468 C 266.171 468, 275.530 465.421, 287.866 458.046 C 309.010 445.406, 320.930 429.049, 325.795 406 C 326.433 402.982, 327.221 349.827, 326.800 338.331 L 326.500 330.162 315.500 336.190 Z"/>
+      <g class="nf-leaf-grow"><g class="nf-leaf-sway"><path d="M 156 243.928 C 156 247.600, 158.172 261.523, 159.522 266.500 C 162.087 275.962, 162.817 277.828, 167.489 286.873 C 177.676 306.598, 194.701 319.967, 225.500 332.428 C 230.450 334.431, 235.400 336.484, 236.500 336.990 C 239.512 338.376, 246.183 341, 246.694 341 C 247.707 341, 245.668 328.943, 243.316 321.025 C 237.048 299.922, 224.867 283.453, 205.755 270.242 C 196.180 263.623, 159.142 242, 157.380 242 C 156.621 242, 156 242.867, 156 243.928 Z"/></g></g>
+      <g class="nf-eye-pop"><g class="nf-eye-blink"><path d="M 362.237 216.997 C 355.412 221.158, 354.256 229.997, 359.838 235.345 C 368.916 244.042, 382.535 236.819, 380.286 224.500 C 378.836 216.554, 369.398 212.631, 362.237 216.997 Z"/></g></g>
+    </g>
+  </g>
+</svg></div>
+                      <div class="shot-rest-cta">
+                        <span class="shot-rest-kicker">Latest release</span>
+                        <span class="shot-rest-title">Download Norfold v0.24.0</span>
+                        <span class="shot-rest-meta">Android APK · GitHub Releases</span>
+                      </div>
+                    </div>
+                    <div class="shot-slider" data-slider aria-hidden="true">
+                      <div class="shot-slider-backdrop" data-slider-backdrop aria-hidden="true"><span class="shot-slider-bg"></span><span class="shot-slider-bg"></span></div>
+                      <div class="shot-slider-scroller" data-slider-scroller>
+                        <div class="shot-slider-track" data-slider-track>
+                          <figure class="shot-slide" data-orientation="landscape"><img src="/assets/img/previews/norfold/landscape-01.jpg" alt="Norfold promotional card: Lost something? Found something? Post it. with a home feed preview." width="1052" height="592" loading="lazy" decoding="async"></figure>
+                          <figure class="shot-slide" data-orientation="landscape"><img src="/assets/img/previews/norfold/landscape-02.jpg" alt="Norfold promotional card: Personalize your way. with theme and accent settings." width="1052" height="592" loading="lazy" decoding="async"></figure>
+                          <figure class="shot-slide" data-orientation="landscape"><img src="/assets/img/previews/norfold/landscape-03.jpg" alt="Norfold promotional card: Personalize your way. with notification preferences." width="1052" height="592" loading="lazy" decoding="async"></figure>
+                          <figure class="shot-slide" data-orientation="landscape"><img src="/assets/img/previews/norfold/landscape-04.jpg" alt="Norfold promotional card: Your chats, safe and in sync. with chat backup settings." width="1052" height="592" loading="lazy" decoding="async"></figure>
+                          <figure class="shot-slide" data-orientation="landscape"><img src="/assets/img/previews/norfold/landscape-05.jpg" alt="Norfold promotional card: A possible match. A conversation closer to home. with a chat preview." width="1052" height="592" loading="lazy" decoding="async"></figure>
+                          <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/previews/norfold/portrait-home-feed.jpg" alt="Norfold home feed with lost and found reports" width="720" height="1279" loading="lazy" decoding="async"></figure>
+                          <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/previews/norfold/portrait-report-detail.jpg" alt="Norfold report detail screen" width="720" height="1280" loading="lazy" decoding="async"></figure>
+                          <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/previews/norfold/portrait-chats-list.jpg" alt="Norfold chats list" width="720" height="1279" loading="lazy" decoding="async"></figure>
+                          <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/previews/norfold/portrait-quick-access.jpg" alt="Norfold quick access screen" width="720" height="1280" loading="lazy" decoding="async"></figure>
+                          <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/previews/norfold/portrait-conversation.jpg" alt="Norfold conversation screen" width="720" height="1280" loading="lazy" decoding="async"></figure>
+                          <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/previews/norfold/portrait-settings.jpg" alt="Norfold settings screen" width="720" height="1280" loading="lazy" decoding="async"></figure>
+                        </div>
+                      </div>
+                      <div class="shot-slider-count" data-slider-count aria-hidden="true">01 / 05</div>
+                      <div class="shot-slider-ui">
+                        <button class="shot-slider-btn" type="button" data-slider-prev aria-label="Previous screenshot"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-left"></use></svg></button>
+                        <div class="shot-slider-dots" data-slider-dots role="group" aria-label="Choose a screenshot"></div>
+                        <button class="shot-slider-btn" type="button" data-slider-next aria-label="Next screenshot"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-right"></use></svg></button>
+                        <button class="shot-slider-btn shot-slider-expand" type="button" data-slider-expand aria-label="Open screenshots fullscreen" title="Open fullscreen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg></button>
+                      </div>
+                      <span class="sr-only" data-slider-live aria-live="polite"></span>
+                    </div>
+                  </div>
+                </figure>
+                <div class="plate-caption">
+                  <span class="plate-name">Norfold</span>
+                  <a class="plate-release" href="https://github.com/sheikhti1205/Norfold/releases/tag/v0.24.0" rel="noopener">
+                    <img src="/assets/img/norfold-app-icon.png" alt="" width="18" height="18" aria-hidden="true">
+                    <span>Latest release · v0.24.0</span>
+                    <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg>
+                  </a>
+                </div>
               </div>
             </div>
           </article>
@@ -170,10 +299,12 @@
                   <a class="text-link" href="https://github.com/sheikhti1205/reifold" rel="noopener">Source <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg></a>
                 </p>
               </div>
-              <div class="plate">
-                <div class="plate-top"><span>Web · CLI</span><span>Prototype</span></div>
-                <div class="plate-mark"><span class="brand-tile"><img src="/assets/icons/reifold.svg" alt="" width="112" height="112"></span></div>
-                <div class="plate-caption"><span class="plate-name">ReiFold</span><span class="plate-sub">One workspace, two interfaces</span></div>
+              <div class="plate plate--shot" data-tilt>
+                <figure class="shot">
+                  <div class="shot-bar"><span class="shot-url">sheikhti1205.github.io/reifold/</span><span class="shot-live">Prototype live</span></div>
+                  <img src="/assets/img/reifold-live.png" alt="ReiFold browser prototype showing a Kanban board with In Progress and To Do lanes." width="1440" height="900" loading="lazy">
+                </figure>
+                <div class="plate-caption"><span class="plate-name">ReiFold</span><span class="plate-sub">Live browser prototype · December 2026</span></div>
               </div>
             </div>
           </article>
@@ -316,9 +447,9 @@
             <a href="https://github.com/sheikhti1205/MinuteMeadow/actions" rel="noopener">actions</a>
           </div>
           <div class="artifact">
-            <span class="artifact-repo">ToolNeuron</span>
-            <span class="artifact-what">External PR #126: 131 additions across 5 files, closed without merge</span>
-            <a href="https://github.com/Siddhesh2377/ToolNeuron/pull/126" rel="noopener">PR #126</a>
+            <span class="artifact-repo">Norlith Cleaner</span>
+            <span class="artifact-what">Every build runs all eight memory operations and captures the window and rail</span>
+            <a href="https://github.com/sheikhti1205/NorlithCleaner/actions" rel="noopener">actions</a>
           </div>
         </div>
       </div>
@@ -339,7 +470,6 @@
           <p>I'm an undergraduate in Computer Science and Engineering at the <strong>University of Chittagong</strong>. Most of what I know comes from finishing things: a lost-and-found network released as an Android beta, a workspace tool that runs in a browser and a terminal, and a notes app with a web prototype and a native build.</p>
           <p>I care about whether software holds up after the demo. That shows up as tests around the parts that are easy to break, releases that come from the pipeline, and a preference for boring, readable code over clever code.</p>
           <p>Outside the browser I build embedded devices. My AI Desk Assistant is an ESP32-S3 voice assistant with a round display and a local bridge server — a reminder that latency, power and audio quality are engineering problems too.</p>
-          <p>I've also worked inside someone else's codebase: <a href="https://github.com/Siddhesh2377/ToolNeuron/pull/126" rel="noopener">ToolNeuron PR #126</a> proposed fixes to server model roles, retrieval and image tasks across five files. It was closed without merge, which is its own kind of lesson in maintainer expectations.</p>
         </div>
         <dl class="facts">
           <div class="fact"><dt>Education</dt><dd>University of Chittagong</dd></div>
@@ -454,5 +584,34 @@
 </footer>
 
 <script src="/assets/js/site.js" defer></script>
+
+<div class="shot-lightbox" data-lightbox role="dialog" aria-modal="true" aria-labelledby="shot-lightbox-title" hidden>
+  <div class="shot-lightbox-head">
+    <div class="shot-lightbox-title-wrap">
+      <p class="shot-lightbox-eyebrow">Norfold</p>
+      <h2 class="shot-lightbox-title" id="shot-lightbox-title">Screenshots</h2>
+    </div>
+    <div class="shot-lightbox-tabs" role="group" aria-label="Screenshot orientation">
+      <button class="shot-lightbox-tab" type="button" data-lightbox-tab="landscape" aria-pressed="true">Landscape <span>5</span></button>
+      <button class="shot-lightbox-tab" type="button" data-lightbox-tab="portrait" aria-pressed="false">Portrait <span>6</span></button>
+    </div>
+    <button class="shot-lightbox-close" type="button" data-lightbox-close aria-label="Close screenshots"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-close"></use></svg></button>
+  </div>
+  <div class="shot-lightbox-stage">
+    <div class="shot-lightbox-scroller" data-lightbox-scroller tabindex="0" role="group" aria-label="Norfold screenshots, side by side" aria-roledescription="carousel">
+      <div class="shot-lightbox-track" data-lightbox-track></div>
+    </div>
+  </div>
+  <div class="shot-lightbox-foot">
+    <button class="shot-lightbox-nav" type="button" data-lightbox-prev aria-label="Scroll screenshots left"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-left"></use></svg></button>
+    <div class="shot-lightbox-status">
+      <span class="shot-lightbox-count" data-lightbox-count></span>
+      <span class="shot-lightbox-hint">Scroll, drag, arrow keys, or tap outside to close</span>
+    </div>
+    <button class="shot-lightbox-nav" type="button" data-lightbox-next aria-label="Scroll screenshots right"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-right"></use></svg></button>
+  </div>
+  <span class="sr-only" data-lightbox-live aria-live="polite"></span>
+</div>
+
 </body>
 </html>

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>try{var t=localStorage.getItem("portfolio-theme");document.documentElement.setAttribute("data-theme",t==="dark"||t==="amoled"||t==="light"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));}catch(e){}</script>
+<script>var t=null;try{t=localStorage.getItem("portfolio-theme");}catch(e){}var d=matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;var c=t==="dark"||t==="amoled"||t==="light"?t:"auto";var s=c==="auto"?(d?"amoled":"light"):c;r.setAttribute("data-theme",s);r.setAttribute("data-theme-choice",c);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",s==="light"?"#ffffff":s==="amoled"?"#000000":"#101216");</script>
 </head>
 <body>
 <main id="main" class="wrap" style="min-height:70vh;display:grid;align-content:center;padding-block:var(--s11)">
@@ -24,5 +24,6 @@
   </div>
 </main>
 <script src="/assets/js/site.js" defer></script>
+
 </body>
 </html>
