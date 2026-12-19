@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBMS Project — 730,324 rows, one schema you can check | Sheikh Tawsif Bin Aftab</title>
+<meta name="description" content="Case study: how a four-person team turned Bangladesh environmental sources into a 21-table relational database, with a live schema map, data-quality ledger and poster series.">
+<link rel="canonical" href="https://sheikhti1205.github.io/work/dbms.html">
+<meta name="author" content="Sheikh Tawsif Bin Aftab">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DBMS Project — 730,324 rows, one schema you can check">
+<meta property="og:description" content="An interactive schema map, data-quality ledger and poster series for a four-person database course project.">
+<meta property="og:url" content="https://sheikhti1205.github.io/work/dbms.html">
+<meta property="og:site_name" content="Sheikh Tawsif Bin Aftab">
+<meta property="og:image" content="https://sheikhti1205.github.io/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sheikh Tawsif Bin Aftab, software developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/dbms.css">
+<link rel="stylesheet" href="/assets/css/posters.css">
+<script>var t=null;try{t=localStorage.getItem("portfolio-theme");}catch(e){}var d=matchMedia("(prefers-color-scheme: dark)").matches;var r=document.documentElement;var c=t==="dark"||t==="amoled"||t==="light"?t:"auto";var s=c==="auto"?(d?"amoled":"light"):c;r.setAttribute("data-theme",s);r.setAttribute("data-theme-choice",c);r.classList.add("js");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",s==="light"?"#ffffff":s==="amoled"?"#000000":"#101216");</script>
+</head>
+<body id="top">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="sr-only" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="i-contrast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l11 7-11 7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">Sheikh Tawsif <span class="brand-role">Software Developer</span></a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a class="nav-link" href="/work/" aria-current="page">Work</a>
+      <a class="nav-link" href="/notes/">Notes</a>
+      <a class="nav-link" href="/#about">About</a>
+      <a class="nav-link" href="/#contact">Contact</a>
+      <a class="nav-link" href="/resume.html">Résumé</a>
+    </nav>
+    <div class="header-tools">
+      <div class="theme-switch" data-theme-switch>
+        <button class="theme-trigger" type="button" data-theme-trigger aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+          <svg class="theme-icon" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-sun" data-theme-trigger-icon></use></svg>
+          <span data-theme-label>Auto</span>
+          <svg class="theme-chevron" aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-right"></use></svg>
+        </button>
+        <div class="theme-list" id="theme-menu" role="menu" aria-label="Colour theme" hidden>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="auto">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-contrast"></use></svg>
+            <span>Auto</span>
+            <span class="theme-option-note" data-auto-note>System</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="light">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-sun"></use></svg>
+            <span>Light</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="dark">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-moon"></use></svg>
+            <span>Dark</span>
+          </button>
+          <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-option="amoled">
+            <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-contrast"></use></svg>
+            <span>AMOLED</span>
+          </button>
+        </div>
+      </div>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-menu"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap dbms-toc-wrap">
+  <nav class="dbms-toc" aria-label="On this page">
+    <a class="chip" href="#problem">Sources</a>
+    <a class="chip" href="#schema">Schema map</a>
+    <a class="chip" href="#ledger">Ledger</a>
+    <a class="chip" href="#posters">Posters</a>
+    <a class="chip" href="#team">Team</a>
+    <a class="chip" href="#limits">Limits</a>
+  </nav>
+</div>
+
+<main id="main">
+
+  <!-- ================= Hero ================= -->
+  <div class="wrap hero">
+    <a class="crumb" href="/work/"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-left"></use></svg> All work</a>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">ByteForge · Group 07 · Database Systems Lab</span>
+        <h1><span class="hero-number">730,324</span> rows. <span class="accent">One schema</span> you can check.</h1>
+        <p class="hero-lede">How a four-person student team turned scattered climate, water, forest and industry publications from four organisations into one relational database — and kept every exclusion on the record.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#schema">Explore the schema map <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          <a class="btn btn-ghost" href="#posters">Poster series</a>
+          <a class="btn btn-ghost" href="https://github.com/sheikhti1205/DBMS_Project" rel="noopener">Repository <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        </div>
+        <p class="hero-credit">A four-person group project. Case study and interactive map by <strong>Sheikh Tawsif Bin Aftab</strong>; shared work is credited to the whole team below.</p>
+      </div>
+      <aside class="hero-card" aria-label="Project snapshot">
+        <div class="hero-card-head">
+          <span class="mono">Project snapshot</span>
+          <span class="status status--live">Database verified</span>
+        </div>
+        <dl class="fact-list">
+          <div><dt>Course</dt><dd>Database Systems Lab · CSE, University of Chittagong</dd></div>
+          <div><dt>Team</dt><dd>ByteForge · Group 07 (4 members)</dd></div>
+          <div><dt>Timeline</dt><dd>April–August 2026</dd></div>
+          <div><dt>Artifact</dt><dd><code>schema/environment.db</code> · 730,324 rows</dd></div>
+          <div><dt>Engines</dt><dd>SQLite · MySQL/MariaDB clone</dd></div>
+          <div><dt>Methods</dt><dd>Python · SQL · LaTeX · Excalidraw</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <dl class="hero-scale" aria-label="The delivered database at a glance">
+      <div class="scale-row scale-row--xl">
+        <dt>Rows loaded in SQLite<small>Delivered in <code>schema/environment.db</code>, across 21 tables and covering 1948–2024</small></dt>
+        <dd>730,324</dd>
+      </div>
+      <div class="scale-row scale-row--lg">
+        <dt>Foreign-key constraints<small>Enforced across the schema with 0 violations</small></dt>
+        <dd>28</dd>
+      </div>
+      <div class="scale-row scale-row--md">
+        <dt>Query views<small>Monthly climate and wind summaries beside the tables</small></dt>
+        <dd>2</dd>
+      </div>
+      <div class="scale-tail">
+        <span><b>21</b> tables</span>
+        <span><b>4</b> source organisations</span>
+        <span><b>0</b> FK violations</span>
+      </div>
+    </dl>
+  </div>
+
+  <!-- ================= 01 Problem ================= -->
+  <div class="wrap">
+    <section class="case-body reveal" id="problem">
+      <div class="case-aside"><span class="num">01</span><h2>Making sense of scattered data</h2></div>
+      <div class="prose">
+        <p>Environmental data about Bangladesh does not arrive as one tidy dataset. It comes as daily readings, monthly summaries, fiscal-year totals, station registers and district labels — kept in different formats by different publishers.</p>
+        <p>We narrowed the wider collection to the files that could honestly share one relational model. Four source organisations reached the implemented database: <strong>BBS</strong>, <strong>BMD</strong>, <strong>BRRI</strong> and <strong>BWDB</strong>. Other publishers were reviewed too, and each excluded file has a recorded reason rather than vanishing from the trail.</p>
+        <p>The four are not copies of the same feed. BBS, BMD and BRRI contribute observations at different grains; BWDB supplies the river-reference register that connects water-quality stations to rivers.</p>
+
+        <h3>From 75 collected files to 730,324 loaded rows</h3>
+        <ol class="funnel">
+          <li><span class="funnel-num">01</span><span class="funnel-label">Collected source or data files<small>Reviewed across publishers, not all loaded</small></span><span class="funnel-value">75</span></li>
+          <li><span class="funnel-num">02</span><span class="funnel-label">Structured files selected for processing<small>Chosen for usable records and traceable keys</small></span><span class="funnel-value">9</span></li>
+          <li><span class="funnel-num">03</span><span class="funnel-label">Active source blocks extracted<small>B01–B62 across the selected files</small></span><span class="funnel-value">62</span></li>
+          <li><span class="funnel-num">04</span><span class="funnel-label">Values read from sources<small>Numeric values across BBS, BMD and BRRI</small></span><span class="funnel-value">3,448,470</span></li>
+          <li><span class="funnel-num">05</span><span class="funnel-label">Rows offered before resolution<small>Before monthly aggregation and conflict resolution</small></span><span class="funnel-value">791,701</span></li>
+          <li class="is-final"><span class="funnel-num">06</span><span class="funnel-label">Rows loaded in SQLite<small>Delivered in <code>schema/environment.db</code></small></span><span class="funnel-value">730,324</span></li>
+        </ol>
+
+        <p>The scale hides the messier part: where sources overlapped, they disagreed <strong>39,591 times</strong>. Those conflicts shaped the loaded rows — <a href="#ledger">see how they were settled</a>.</p>
+
+        <h3>What each source brings</h3>
+        <div class="source-grid">
+          <div class="source-card">
+            <div class="source-card-head"><strong>BRRI</strong><span class="mono">Daily observations</span></div>
+            <p>Daily temperature, rainfall, humidity and sunshine readings — the largest share of values read and the main reason monthly aggregation matters.</p>
+          </div>
+          <div class="source-card">
+            <div class="source-card-head"><strong>BBS</strong><span class="mono">Climate &amp; statistics</span></div>
+            <p>Climate, water-quality, forest and industry statistics, including the water-quality parameter records that sit under the river register.</p>
+          </div>
+          <div class="source-card">
+            <div class="source-card-head"><strong>BMD</strong><span class="mono">Temperature</span></div>
+            <p>Temperature records used in the final database. Its two sunshine blocks could not be loaded because the source gives no usable station identity; sunshine is populated from BBS and BRRI.</p>
+          </div>
+          <div class="source-card">
+            <div class="source-card-head"><strong>BWDB</strong><span class="mono">River register</span></div>
+            <p>A river-reference register connecting monitoring stations to river names. It is reference data, not another stream of climate measurements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 02 Schema map ================= -->
+  <section class="section" id="schema">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-index">02 · Schema map</div>
+          <h2 class="section-title">One schema, drawn as a map you can use.</h2>
+        </div>
+        <p class="section-note"><strong>Hover a table to light up its relationship diamonds and connector lines, click one to pin its columns and relationships, or press Play and let the tour walk every table in turn.</strong> Pick a domain chip to open that category's tables and pin one directly.</p>
+      </div>
+
+      <div class="erd-workbench reveal" id="erd-workbench">
+        <div class="erd-filter-panels" data-filter-panels></div>
+        <div class="erd-toolbar">
+          <div class="erd-filters" role="group" aria-label="Browse tables by schema domain">
+            <button class="chip is-active" type="button" data-group="all" aria-haspopup="true" aria-expanded="false" aria-pressed="true">All <span class="chip-count">21</span></button>
+            <button class="chip" type="button" data-group="time" aria-haspopup="true" aria-expanded="false" aria-pressed="false"><span class="dot"></span>Time keys <span class="chip-count">4</span></button>
+            <button class="chip" type="button" data-group="climate" aria-haspopup="true" aria-expanded="false" aria-pressed="false"><span class="dot"></span>Climate <span class="chip-count">8</span></button>
+            <button class="chip" type="button" data-group="water" aria-haspopup="true" aria-expanded="false" aria-pressed="false"><span class="dot"></span>Water <span class="chip-count">3</span></button>
+            <button class="chip" type="button" data-group="land" aria-haspopup="true" aria-expanded="false" aria-pressed="false"><span class="dot"></span>Land, forest &amp; industry <span class="chip-count">6</span></button>
+          </div>
+          <div class="erd-tools">
+            <div class="erd-map-controls" role="group" aria-label="Map zoom and export">
+              <button class="icon-btn" type="button" data-zoom="out" aria-label="Zoom out" title="Zoom out">-</button>
+              <span class="zoom-readout mono" data-zoom-readout aria-live="off">100%</span>
+              <button class="icon-btn" type="button" data-zoom="in" aria-label="Zoom in" title="Zoom in">+</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-fit>Fit map</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-compare-toggle aria-pressed="false">Compare export</button>
+            </div>
+            <div class="erd-tour" data-tour>
+              <div class="erd-tour-copy sr-only" aria-live="polite">
+                <span class="erd-tour-step" data-tour-step>Tour · 1 / 23</span>
+                <strong data-tour-title>One map, 21 tables</strong>
+                <p data-tour-body>Press Play to walk every table: the map zooms in, lights up the diagram's own relation diamonds and connector lines, and opens its detail card.</p>
+              </div>
+              <div class="erd-tour-controls" role="group" aria-label="Map tour">
+                <button class="btn btn-ghost btn-sm" type="button" data-tour-prev disabled>Prev</button>
+                <button class="btn btn-primary btn-sm" type="button" data-tour-play><svg aria-hidden="true"><use href="#i-play"></use></svg><span data-tour-play-label>Play tour</span></button>
+                <button class="btn btn-ghost btn-sm" type="button" data-tour-next>Next</button>
+              </div>
+              <div class="erd-tour-progress" aria-hidden="true"><span data-tour-progress></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="erd-stage-col">
+          <div class="erd-stage" data-erd-stage tabindex="0" role="region" aria-label="Interactive entity-relationship diagram. Drag the background to pan, hold Control or Command and scroll to zoom; on touch, drag to pan and pinch to zoom. Hover a table for a summary, click or press Enter to pin or close its columns and relationships, or play the tour to visit all 21 tables.">
+            <svg class="erd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4200 3405" role="group" aria-label="Interactive relational schema map for the Bangladesh Environmental Data Integration Model"><defs><marker id="erd-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="erd-arrowhead" /></marker></defs><g class="scene" transform="translate(27 18) scale(1.949245 1.963927) translate(771.46 1046.26)"><g class="erd-back" aria-hidden="true"><path class="erd-line" d="M 215.18 -334.39 L 118.38 -332.59" data-rel="rel-2" pathLength="1" /><path class="erd-line" d="M 387.03 -359.62 L 388.73 -432.63" data-rel="rel-5" pathLength="1" /><polygon class="erd-diamond" data-rel="rel-1" points="520.76,-330.50 577.61,-292.31 520.76,-254.12 463.91,-292.31" /><path class="erd-line" d="M 387.82 -480.09 L 387.82 -519.65" data-rel="rel-5" pathLength="1" /><path class="erd-line" d="M 387.03 -520.44 L 528.14 -520.44" data-rel="rel-5" pathLength="1" /><path class="erd-line" d="M 238.07 -413.09 L 238.04 -364.14" data-rel="rel-7" pathLength="1" /><polygon class="erd-diamond" data-rel="rel-2" points="72.44,-366.05 122.30,-334.29 72.44,-302.53 22.58,-334.29" /><path class="erd-line" d="M 236.42 -463.05 L 235.52 -518.51" data-rel="rel-7" pathLength="1" /><path class="erd-line" d="M 235.29 -521.22 L 94.18 -521.22" data-rel="rel-7" pathLength="1" /><path class="erd-line" d="M 216.76 -316.26 L 402.80 -316.26" /><path class="erd-line" d="M 617.92 -290.48 L 777.91 -289.20" /><path class="erd-line" d="M -336.20 -381.17 L -169.45 -379.84" /><path class="erd-line" d="M 309.78 -362.77 L 309.78 -519.65" data-rel="rel-8" pathLength="1" /><path class="erd-line" d="M 309.31 -574.41 L 308.99 -640.26" data-rel="rel-8" pathLength="1" /><path class="erd-line" d="M -82.28 -556.07 L 90.98 -554.69" /><polygon class="erd-diamond" data-rel="rel-3" points="804.51,-379.57 883.83,-346.11 804.51,-312.65 725.19,-346.11" /><path class="erd-line" d="M 28.35 -334.39 L -169.51 -332.82" data-rel="rel-2" pathLength="1" /><path class="erd-line" d="M 221.04 -786.86 L 395.42 -785.48" /><path class="erd-line" d="M -126.98 -274.87 L 44.51 -273.51" /><path class="erd-line" d="M 176.56 -266.99 L 214.40 -267.78" data-rel="rel-4" pathLength="1" /><polygon class="erd-diamond" data-rel="rel-4" points="127.29,-299.02 182.07,-269.02 127.29,-239.02 72.50,-269.02" /><path class="erd-line" d="M 78.02 -268.57 L 47.27 -268.57" data-rel="rel-4" pathLength="1" /><path class="erd-line" d="M 102.57 -83.94 L 223.82 -82.97" /><path class="erd-line" d="M 880.87 -346.19 L 1035.66 -348.80" data-rel="rel-3" pathLength="1" /><path class="erd-line" d="M 1039.68 -375.20 L 1238.34 -373.62" /><path class="erd-line" d="M 406.35 -293.80 L 467.05 -292.22" data-rel="rel-1" pathLength="1" /><polygon class="erd-diamond" data-rel="rel-5" points="389.96,-480.46 449.87,-456.03 389.96,-431.59 330.05,-456.03" /><path class="erd-line" d="M 575.25 -290.64 L 611.31 -290.64" data-rel="rel-1" pathLength="1" /><path class="erd-line" d="M 527.98 -588.68 L 681.73 -587.46" /><path class="erd-line" d="M 322.79 -224.82 L 322.79 -181.46" data-rel="rel-6" pathLength="1" /><path class="erd-line" d="M 323.58 -180.67 L 370.87 -181.46" data-rel="rel-6" pathLength="1" /><polygon class="erd-diamond" data-rel="rel-6" points="424.10,-201.26 484.54,-182.27 424.10,-163.27 363.66,-182.27" /><path class="erd-line" d="M 401.52 -114.69 L 556.78 -113.46" /><polygon class="erd-diamond" data-rel="rel-7" points="236.59,-467.00 282.13,-438.29 236.59,-409.58 191.05,-438.29" /><polygon class="erd-diamond" data-rel="rel-8" points="312.77,-575.39 383.34,-547.26 312.77,-519.13 242.20,-547.26" /><polygon class="erd-diamond" data-rel="rel-9" points="302.84,-72.39 359.35,-48.64 302.84,-24.89 246.32,-48.64" /><path class="erd-line" d="M 680.79 -149.73 L 684.07 28.82" data-rel="rel-11" pathLength="1" /><polygon class="erd-diamond" data-rel="rel-10" points="-700.31,4.58 -629.16,35.59 -700.31,66.60 -771.46,35.59" /><path class="erd-line" d="M 614.92 -620.68 L 610.24 -1053.37" data-rel="rel-10" pathLength="1" /><path class="erd-line" d="M -236.42 -239.45 L -233.53 -112.42" data-rel="rel-13" pathLength="1" /><path class="erd-line" d="M -86.73 -520.79 L -399.47 -519.11" data-rel="rel-12" pathLength="1" /><path class="erd-line" d="M -395.47 -518.11 L -390.63 -41.22" data-rel="rel-12" pathLength="1" /><path class="erd-line" d="M -615.98 -713.98 L 217.52 -712.66" data-rel="rel-14" pathLength="1" /><path class="erd-line" d="M -616.13 -714.36 L -602.20 114.89" data-rel="rel-14" pathLength="1" /><path class="erd-line" d="M -602.16 173.63 L -599.16 334.25" data-rel="rel-14" pathLength="1" /><path class="erd-line" d="M -709.86 -1043.62 L 610.26 -1054.30" data-rel="rel-10" pathLength="1" /><path class="erd-line" d="M -713.26 -1046.26 L -698.58 6.64" data-rel="rel-10" pathLength="1" /><path class="erd-line" d="M -700.68 65.47 L -696.18 377.28" data-rel="rel-10" pathLength="1" /><polygon class="erd-diamond" data-rel="rel-11" points="682.85,28.34 755.17,55.34 682.85,82.34 610.53,55.34" /><polygon class="erd-diamond" data-rel="rel-12" points="-394.40,-42.02 -314.98,-15.32 -394.40,11.37 -473.82,-15.32" /><polygon class="erd-diamond" data-rel="rel-13" points="-234.91,-112.44 -163.67,-81.50 -234.91,-50.57 -306.15,-81.50" /><polygon class="erd-diamond" data-rel="rel-14" points="-600.74,113.06 -532.90,143.69 -600.74,174.33 -668.57,143.69" /><polygon class="erd-diamond" data-rel="rel-15" points="175.65,-223.84 224.48,-187.02 175.65,-150.21 126.81,-187.02" /><path class="erd-line" d="M 478.91 -179.45 L 479.89 -145.31" data-rel="rel-6" pathLength="1" /><path class="erd-line" d="M 309.39 -213.27 L 322.07 -225.96" /><path class="erd-line" d="M 338.61 -214.54 L 323.97 -227.22" /><path class="erd-line" d="M 386.95 -360.45 L 399.63 -373.14" /><path class="erd-line" d="M 385.00 -360.27 L 370.36 -372.95" /><path class="erd-line" d="M 238.14 -362.87 L 250.83 -375.55" /><path class="erd-line" d="M 236.24 -361.61 L 221.61 -374.29" /><path class="erd-line" d="M 406.29 -280.59 L 418.97 -293.27" /><path class="erd-line" d="M 419.60 -296.19 L 404.96 -308.88" /><path class="erd-line" d="M 86.45 -81.15 L 100.24 -94.94" /><path class="erd-line" d="M 101.68 -64.19 L 85.77 -77.98" /><path class="erd-line" d="M 202.54 -335.19 L 215.23 -347.88" /><path class="erd-line" d="M 217.68 -319.65 L 203.05 -332.34" /><path class="erd-line" d="M 312.13 -364.34 L 324.82 -377.02" /><path class="erd-line" d="M 310.18 -364.18 L 295.55 -376.86" /><path class="erd-line" d="M 1038.04 -251.77 L 922.26 -249.72" data-rel="rel-16" pathLength="1" /><polygon class="erd-diamond" data-rel="rel-16" points="879.23,-276.36 927.38,-249.72 879.23,-223.09 831.07,-249.72" /><path class="erd-line" d="M 880.25 -224.11 L 880.25 -149.31" data-rel="rel-16" pathLength="1" /><path class="erd-line" d="M 794.20 -116.21 L 957.90 -114.91" /><polygon class="erd-diamond" data-rel="rel-17" points="821.53,59.75 875.25,84.79 821.53,109.83 767.81,84.79" /><path class="erd-line" d="M 821.53 22.42 L 822.44 60.66" data-rel="rel-17" pathLength="1" /><path class="erd-line" d="M 733.87 -344.70 L 405.24 -340.31" data-rel="rel-3" pathLength="1" /><path class="erd-line" d="M 1023.52 -350.81 L 1036.20 -363.49" /><path class="erd-line" d="M 1038.05 -335.22 L 1023.41 -347.91" /><path class="erd-line" d="M 1024.05 -254.47 L 1036.73 -267.15" /><path class="erd-line" d="M 1038.58 -238.89 L 1023.94 -251.57" /><path class="erd-line" d="M 460.82 273.84 L 563.85 272.39" /><path class="erd-line" d="M -639.45 360.93 L -519.73 361.88" /><path class="erd-line" d="M -172.40 -80.90 L 102.52 -80.90" data-rel="rel-13" pathLength="1" /><path class="erd-line" d="M 355.63 -48.51 L 398.23 -48.51" data-rel="rel-9" pathLength="1" /><path class="erd-line" d="M 251.01 -48.51 L 223.45 -48.51" data-rel="rel-9" pathLength="1" /><path class="erd-line" d="M 203.53 -268.31 L 213.94 -278.72" /><path class="erd-line" d="M 215.95 -255.56 L 203.95 -265.97" /><path class="erd-line" d="M 42.11 -224.63 L 177.99 -222.11" data-rel="rel-15" pathLength="1" /><path class="erd-line" d="M 176.73 -152.92 L 176.73 -113.92" data-rel="rel-15" pathLength="1" /><path class="erd-line" d="M 179.00 -112.08 L 192.79 -125.87" /><path class="erd-line" d="M 176.88 -111.70 L 160.98 -125.49" /><path class="erd-line" d="M 204.21 15.45 L 205.77 58.29" data-rel="rel-11" pathLength="1" /><path class="erd-line" d="M 615.47 54.40 L 206.55 59.85" data-rel="rel-11" pathLength="1" /><path class="erd-line" d="M 101.79 -16.48 L -319.60 -15.70" data-rel="rel-12" pathLength="1" /><path class="erd-line" d="M -695.81 378.81 L -641.29 377.25" data-rel="rel-10" pathLength="1" /><polygon class="erd-diamond" data-rel="rel-18" points="-177.45,344.54 -102.67,367.52 -177.45,390.49 -252.22,367.52" /><path class="erd-line" d="M 129.05 15.84 L 131.39 365.57" data-rel="rel-18" pathLength="1" /><path class="erd-line" d="M 132.16 365.57 L -107.74 367.13" data-rel="rel-18" pathLength="1" /><path class="erd-line" d="M -247.16 368.68 L -520.56 369.46" data-rel="rel-18" pathLength="1" /><path class="erd-line" d="M 175.00 17.40 L 177.41 273.19" data-rel="rel-19" pathLength="1" /><path class="erd-line" d="M 275.59 272.38 L 175.89 273.16" data-rel="rel-19" pathLength="1" /><path class="erd-line" d="M 87.07 -18.93 L 99.76 -31.61" /><path class="erd-line" d="M 99.72 -3.35 L 85.08 -16.03" /><path class="erd-line" d="M 224.21 -38.39 L 233.90 -48.07" data-rel="rel-9" pathLength="1" /><path class="erd-line" d="M 233.30 -50.23 L 222.12 -59.92" data-rel="rel-9" pathLength="1" /><path class="erd-line" d="M 191.33 27.71 L 204.01 15.02" /><path class="erd-line" d="M 220.51 26.02 L 205.87 13.34" /><path class="erd-line" d="M 114.74 27.71 L 127.43 15.02" /><path class="erd-line" d="M 143.92 26.02 L 129.29 13.34" /><path class="erd-line" d="M -598.60 332.84 L -585.92 320.16" /><path class="erd-line" d="M -600.55 332.84 L -615.19 320.16" /><path class="erd-line" d="M -653.89 376.61 L -641.21 363.93" /><path class="erd-line" d="M -639.24 392.19 L -653.88 379.51" /><path class="erd-line" d="M 383.44 274.04 L 459.30 273.24" data-rel="rel-19" pathLength="1" /><path class="erd-line" d="M 446.59 271.99 L 459.59 258.99" /><path class="erd-line" d="M 460.53 288.00 L 445.53 274.99" /><polygon class="erd-diamond" data-rel="rel-19" points="329.72,250.53 387.75,272.73 329.72,294.93 271.69,272.73" /><polygon class="erd-diamond" data-rel="rel-20" points="324.50,316.50 376.95,330.11 324.50,343.72 272.06,330.11" /><path class="erd-line" d="M 324.22 343.72 L 323.47 424.40" data-rel="rel-20" pathLength="1" /><path class="erd-line" d="M 277.89 451.72 L 380.93 450.27" /><path class="erd-line" d="M -69.55 450.65 L 33.49 449.20" /><path class="erd-line" d="M -382.90 454.63 L -279.87 453.18" /><polygon class="erd-diamond" data-rel="rel-21" points="151.91,463.81 201.87,477.65 151.91,491.48 101.94,477.65" /><polygon class="erd-diamond" data-rel="rel-22" points="-160.59,470.90 -103.68,482.48 -160.59,494.06 -217.51,482.48" /><path class="erd-line" d="M 372.48 330.15 L 460.48 329.47" data-rel="rel-20" pathLength="1" marker-end="url(#erd-arrow)" /><path class="erd-line" d="M 106.22 478.30 L 31.95 478.42" data-rel="rel-21" pathLength="1" marker-end="url(#erd-arrow)" /><path class="erd-line" d="M -213.18 482.98 L -282.70 483.80" data-rel="rel-22" pathLength="1" marker-end="url(#erd-arrow)" /><path class="erd-line" d="M -106.60 482.82 L -69.81 483.21" data-rel="rel-22" pathLength="1" /><path class="erd-line" d="M 198.85 477.53 L 275.94 479.10" data-rel="rel-21" pathLength="1" /><path class="erd-line" d="M 774.57 273.23 L 877.60 271.78" /><polygon class="erd-diamond" data-rel="rel-23" points="644.71,290.88 689.89,303.20 644.71,315.52 599.52,303.20" /><path class="erd-line" d="M 604.43 303.86 L 561.48 302.08" data-rel="rel-23" pathLength="1" marker-end="url(#erd-arrow)" /><path class="erd-line" d="M 685.79 303.89 L 774.11 304.57" data-rel="rel-23" pathLength="1" /><path class="erd-line" d="M 949.84 306.80 L 877.23 306.75" data-rel="rel-25" pathLength="1" marker-end="url(#erd-arrow)" /><path class="erd-line" d="M 1075.08 306.02 L 1171.45 305.54" data-rel="rel-25" pathLength="1" /><polygon class="erd-diamond" data-rel="rel-24" points="826.50,432.91 870.89,444.36 826.50,455.81 782.11,444.36" /><path class="erd-line" d="M 829.01 456.09 L 827.90 525.32" data-rel="rel-24" pathLength="1" /><polygon class="erd-diamond" data-rel="rel-25" points="1012.39,288.96 1081.17,306.69 1012.39,324.43 943.62,306.69" /><path class="erd-line" d="M 1171.05 282.25 L 1357.06 282.25" /><path class="erd-line" d="M 770.63 554.52 L 908.12 554.52" /><path class="erd-line" d="M 827.83 436.40 L 828.39 355.49" data-rel="rel-24" pathLength="1" marker-end="url(#erd-arrow)" /><path class="erd-line" d="M 824.45 193.44 L 825.14 248.90" data-rel="rel-17" pathLength="1" marker-end="url(#erd-arrow)" /><path class="erd-line" d="M 824.00 193.09 L 822.33 107.92" data-rel="rel-17" pathLength="1" /><path class="erd-line" d="M 1222.72 240.17 L 1222.02 176.99" data-rel="rel-26" pathLength="1" /><polygon class="erd-diamond" data-rel="rel-26" points="1223.07,130.65 1285.91,154.87 1223.07,179.09 1160.23,154.87" /><path class="erd-line" d="M 1222.72 130.65 L 1222.72 107.48" data-rel="rel-26" pathLength="1" /><path class="erd-line" d="M 1175.68 48.50 L 1287.31 47.10" /><path class="erd-line" d="M 908.18 589.11 L 971.37 589.11" data-rel="rel-27" pathLength="1" /><polygon class="erd-diamond" data-rel="rel-27" points="1029.29,570.16 1090.73,587.36 1029.29,604.56 967.86,587.36" /><path class="erd-line" d="M 1087.22 588.41 L 1136.36 588.41" data-rel="rel-27" pathLength="1" /><path class="erd-line" d="M 1138.47 568.75 L 1235.36 568.75" /><path class="erd-line" d="M 1204.24 118.96 L 1222.16 108.21" /><path class="erd-line" d="M 1225.02 107.49 L 1239.36 117.52" /><path class="erd-line" d="M 1126.84 574.05 L 1136.87 589.10" /><path class="erd-line" d="M 1125.40 602.00 L 1139.02 587.67" /></g><g class="erd-tables"><g class="table table--climate" data-table="Sunshine_Record" tabindex="0" role="button" aria-label="Sunshine_Record, 533,140 rows. Select to inspect columns and relationships." style="--i:0"><rect class="table-box" x="219.78" y="-822.92" width="175.38" height="183.90" rx="14" ry="14" /><text class="t-title" x="226.98" y="-797.09" font-size="17.56" xml:space="preserve"><tspan x="226.98" dy="0.00">Sunshine Record</tspan></text><text class="t-body" x="226.19" y="-771.96" font-size="14.09" xml:space="preserve"><tspan x="226.19" dy="0.00">Station PK,</tspan><tspan x="226.19" dy="17.62">FK → Station.Station,</tspan><tspan x="226.19" dy="17.62">Year PK,</tspan><tspan x="226.19" dy="17.62">FK → Time.Year,</tspan><tspan x="226.19" dy="17.62">Month PK,</tspan><tspan x="226.19" dy="17.62">FK → Time.Month,</tspan><tspan x="226.19" dy="17.62">Day PK,</tspan><tspan x="226.19" dy="17.62">Sunshine_Hours</tspan></text></g><g class="table table--climate" data-table="Radiation_Record" tabindex="0" role="button" aria-label="Radiation_Record, 62,931 rows. Select to inspect columns and relationships." style="--i:1"><rect class="table-box" x="528.45" y="-619.88" width="163.73" height="171.69" rx="14" ry="14" /><text class="t-title" x="535.92" y="-601.05" font-size="15.48" xml:space="preserve"><tspan x="535.92" dy="0.00">Radiation Record</tspan></text><text class="t-body" x="536.93" y="-581.83" font-size="12.43" xml:space="preserve"><tspan x="536.93" dy="0.00">Station PK,</tspan><tspan x="536.93" dy="15.53">FK → Station.Station,</tspan><tspan x="536.93" dy="15.53">Year PK,</tspan><tspan x="536.93" dy="15.53">FK → Time.Year,</tspan><tspan x="536.93" dy="15.53">Month PK,</tspan><tspan x="536.93" dy="15.53">FK → Time.Month,</tspan><tspan x="536.93" dy="15.53">Day PK,</tspan><tspan x="536.93" dy="15.53">Sample_No PK,</tspan><tspan x="536.93" dy="15.53">Radiation</tspan></text></g><g class="table table--climate" data-table="Temperature_Record" tabindex="0" role="button" aria-label="Temperature_Record, 42,295 rows. Select to inspect columns and relationships." style="--i:2"><rect class="table-box" x="-83.54" y="-587.72" width="174.25" height="182.72" rx="14" ry="14" /><text class="t-title" x="-83.25" y="-562.41" font-size="17.44" xml:space="preserve"><tspan x="-83.25" dy="0.00">Temperature Record</tspan></text><text class="t-body" x="-77.15" y="-540.89" font-size="15.84" xml:space="preserve"><tspan x="-77.15" dy="0.00">Station PK, FK </tspan><tspan x="-77.15" dy="19.80">Year PK,</tspan><tspan x="-77.15" dy="19.80">FK → Time.Year,</tspan><tspan x="-77.15" dy="19.80">Month PK,</tspan><tspan x="-77.15" dy="19.80">FK → Time.Month,</tspan><tspan x="-77.15" dy="19.80">Type PK,</tspan><tspan x="-77.15" dy="19.80">Temp</tspan></text></g><g class="table table--land" data-table="District" tabindex="0" role="button" aria-label="District, 35 rows. Select to inspect columns and relationships." style="--i:3"><rect class="table-box" x="1038.25" y="-416.28" width="199.79" height="209.50" rx="14" ry="14" /><text class="t-title" x="1061.65" y="-382.68" font-size="28.00" xml:space="preserve"><tspan x="1061.65" dy="0.00">District</tspan></text><text class="t-body" x="1045.71" y="-341.29" font-size="20.92" xml:space="preserve"><tspan x="1045.71" dy="0.00">District Name PK,</tspan></text></g><g class="table table--climate" data-table="Wind_Record" tabindex="0" role="button" aria-label="Wind_Record, 9,443 rows. Select to inspect columns and relationships." style="--i:4"><rect class="table-box" x="-337.41" y="-415.65" width="167.70" height="175.85" rx="14" ry="14" /><text class="t-title" x="-312.65" y="-394.92" font-size="16.79" xml:space="preserve"><tspan x="-312.65" dy="0.00">Wind Record</tspan></text><text class="t-body" x="-333.17" y="-372.93" font-size="12.14" xml:space="preserve"><tspan x="-333.17" dy="0.00">Station PK,</tspan><tspan x="-333.17" dy="15.18">FK → Station.Station,</tspan><tspan x="-333.17" dy="15.18">Year PK,</tspan><tspan x="-333.17" dy="15.18">FK → Time.Year,</tspan><tspan x="-333.17" dy="15.18">Month PK,</tspan><tspan x="-333.17" dy="15.18">FK → Time.Month,</tspan><tspan x="-333.17" dy="15.18">Type PK,</tspan><tspan x="-333.17" dy="15.18">Wind_Speed,</tspan><tspan x="-333.17" dy="15.18">Direction</tspan></text></g><g class="table table--climate" data-table="Station" tabindex="0" role="button" aria-label="Station, 56 rows. Select to inspect columns and relationships." style="--i:5"><rect class="table-box" x="214.54" y="-362.86" width="190.33" height="137.76" rx="14" ry="14" /><text class="t-title" x="257.41" y="-331.79" font-size="28.00" xml:space="preserve"><tspan x="257.41" dy="0.00">Station</tspan></text><text class="t-body" x="225.83" y="-291.47" font-size="20.00" xml:space="preserve"><tspan x="225.83" dy="0.00">station name(pk)</tspan></text></g><g class="table table--climate" data-table="Humidity_Record" tabindex="0" role="button" aria-label="Humidity_Record, 25,350 rows. Select to inspect columns and relationships." style="--i:6"><rect class="table-box" x="616.76" y="-321.27" width="162.19" height="170.07" rx="14" ry="14" /><text class="t-title" x="630.34" y="-303.47" font-size="16.24" xml:space="preserve"><tspan x="630.34" dy="0.00">Humidity Record</tspan></text><text class="t-body" x="620.10" y="-279.31" font-size="13.69" xml:space="preserve"><tspan x="620.10" dy="0.00">Station PK,</tspan><tspan x="620.10" dy="17.12">FK → Station.Station,</tspan><tspan x="620.10" dy="17.12">Year PK,</tspan><tspan x="620.10" dy="17.12">FK → Time.Year,</tspan><tspan x="620.10" dy="17.12">Month PK,</tspan><tspan x="620.10" dy="17.12">FK → Time.Month,</tspan><tspan x="620.10" dy="17.12">Humidity</tspan></text></g><g class="table table--climate" data-table="Rainfall_Record" tabindex="0" role="button" aria-label="Rainfall_Record, 25,453 rows. Select to inspect columns and relationships." style="--i:7"><rect class="table-box" x="-128.53" y="-310.33" width="172.46" height="180.84" rx="14" ry="14" /><text class="t-title" x="-111.92" y="-286.63" font-size="17.26" xml:space="preserve"><tspan x="-111.92" dy="0.00">Rainfall Record</tspan></text><text class="t-body" x="-125.88" y="-263.01" font-size="16.03" xml:space="preserve"><tspan x="-125.88" dy="0.00">Station PK,</tspan><tspan x="-125.88" dy="20.03">FK → Station.Station,</tspan><tspan x="-125.88" dy="20.03">Year PK,</tspan><tspan x="-125.88" dy="20.03">FK → Time.Year,</tspan><tspan x="-125.88" dy="20.03">Month PK,</tspan><tspan x="-125.88" dy="20.03">FK → Time.Month,</tspan><tspan x="-125.88" dy="20.03">Rainfall</tspan></text></g><g class="table table--land" data-table="Forest_Area_Record" tabindex="0" role="button" aria-label="Forest_Area_Record, 175 rows. Select to inspect columns and relationships." style="--i:8"><rect class="table-box" x="793.01" y="-150.07" width="164.64" height="172.64" rx="14" ry="14" /><text class="t-title" x="798.62" y="-126.19" font-size="13.19" xml:space="preserve"><tspan x="798.62" dy="0.00">Forest Area Record</tspan></text><text class="t-body" x="795.80" y="-109.54" font-size="9.09" xml:space="preserve"><tspan x="795.80" dy="0.00">DistrictName PK,</tspan><tspan x="795.80" dy="11.36">FK → District.Name</tspan><tspan x="795.80" dy="11.36">FiscalYear PK,</tspan><tspan x="795.80" dy="11.36">FK → Time.FiscalYear</tspan><tspan x="795.80" dy="11.36">Protected_area</tspan><tspan x="795.80" dy="11.36">Unclassed_state_forest_fd_acre</tspan><tspan x="795.80" dy="11.36">Unclassed_state_forest_admin_acre</tspan><tspan x="795.80" dy="11.36">Reserved_forest_section_20_acre</tspan><tspan x="795.80" dy="11.36">Reserved_forest_section_4_6_acre</tspan><tspan x="795.80" dy="11.36">Acquired_vested_forest</tspan><tspan x="795.80" dy="11.36">Total_forest_fd_acre</tspan><tspan x="795.80" dy="11.36">Total_forest_land</tspan></text></g><g class="table table--climate" data-table="Climatic_Event_Record" tabindex="0" role="button" aria-label="Climatic_Event_Record, 4,006 rows. Select to inspect columns and relationships." style="--i:9"><rect class="table-box" x="400.11" y="-146.81" width="156.15" height="163.74" rx="14" ry="14" /><text class="t-title" x="402.69" y="-124.59" font-size="13.79" xml:space="preserve"><tspan x="402.69" dy="0.00">Climatic Event Record</tspan></text><text class="t-body" x="404.26" y="-101.97" font-size="12.78" xml:space="preserve"><tspan x="404.26" dy="0.00">Station PK,</tspan><tspan x="404.26" dy="15.98">FK → Station.Station,</tspan><tspan x="404.26" dy="15.98">Year PK,FK → Time.Year,</tspan><tspan x="404.26" dy="15.98">Month PK,</tspan><tspan x="404.26" dy="15.98">FK → Time.Month,</tspan><tspan x="404.26" dy="15.98">Thunderstorm,</tspan><tspan x="404.26" dy="15.98">Lightning</tspan></text></g><g class="table table--time" data-table="Month_Time" tabindex="0" role="button" aria-label="Month_Time, 924 rows. Select to inspect columns and relationships." style="--i:10"><rect class="table-box" x="101.47" y="-112.81" width="121.94" height="127.86" rx="14" ry="14" /><text class="t-title" x="113.09" y="-95.28" font-size="17.03" xml:space="preserve"><tspan x="113.09" dy="0.00">Month_Time</tspan></text><text class="t-body" x="108.56" y="-58.57" font-size="15.24" xml:space="preserve"><tspan x="108.56" dy="0.00">Year PK, FK</tspan><tspan x="108.56" dy="19.05">Month PK</tspan></text></g><g class="table table--land" data-table="Industry_Type" tabindex="0" role="button" aria-label="Industry_Type, 1 rows. Select to inspect columns and relationships." style="--i:11"><rect class="table-box" x="1174.28" y="28.85" width="113.04" height="77.23" rx="14" ry="14" /><text class="t-title" x="1183.40" y="42.30" font-size="13.19" xml:space="preserve"><tspan x="1183.40" dy="0.00">Industry_Type</tspan></text><text class="t-body" x="1179.30" y="66.60" font-size="13.64" xml:space="preserve"><tspan x="1179.30" dy="0.00">Industry_Name</tspan><tspan x="1179.30" dy="17.05"> PK</tspan></text></g><g class="table table--land" data-table="Industry_Usage" tabindex="0" role="button" aria-label="Industry_Usage, 3 rows. Select to inspect columns and relationships." style="--i:12"><rect class="table-box" x="1171.88" y="242.68" width="184.35" height="193.31" rx="14" ry="14" /><text class="t-title" x="1191.13" y="263.30" font-size="16.00" xml:space="preserve"><tspan x="1191.13" dy="0.00">Industry_Usage</tspan></text><text class="t-body" x="1176.31" y="292.33" font-size="9.81" xml:space="preserve"><tspan x="1176.31" dy="0.00">Start_year PK,</tspan><tspan x="1176.31" dy="12.26">FK → Fiscal_Year.Start_year</tspan><tspan x="1176.31" dy="12.26">End_year PK,</tspan><tspan x="1176.31" dy="12.26">FK → Fiscal_Year.End_year</tspan><tspan x="1176.31" dy="12.26">Industry_Name PK,</tspan><tspan x="1176.31" dy="12.26">FK → Industrial_Type.Industry_Name</tspan><tspan x="1176.31" dy="12.26">Quantity</tspan><tspan x="1176.31" dy="12.26">Percentage</tspan></text></g><g class="table table--time" data-table="Fiscal_Year" tabindex="0" role="button" aria-label="Fiscal_Year, 6 rows. Select to inspect columns and relationships." style="--i:13"><rect class="table-box" x="773.62" y="246.81" width="103.64" height="108.67" rx="14" ry="14" /><text class="t-title" x="783.69" y="267.52" font-size="16.00" xml:space="preserve"><tspan x="783.69" dy="0.00">Fiscal Year</tspan></text><text class="t-body" x="780.82" y="284.38" font-size="13.15" xml:space="preserve"><tspan x="780.82" dy="0.00">Start year PK</tspan><tspan x="780.82" dy="16.44">FK-&gt;Year.Year</tspan><tspan x="780.82" dy="16.44">End year PK</tspan><tspan x="780.82" dy="16.44">FK-&gt;Year.Year</tspan></text></g><g class="table table--time" data-table="Year_Time" tabindex="0" role="button" aria-label="Year_Time, 77 rows. Select to inspect columns and relationships." style="--i:14"><rect class="table-box" x="459.87" y="247.42" width="103.64" height="108.67" rx="14" ry="14" /><text class="t-title" x="467.73" y="269.73" font-size="17.15" xml:space="preserve"><tspan x="467.73" dy="0.00">Year_Time</tspan></text><text class="t-body" x="469.34" y="298.02" font-size="12.25" xml:space="preserve"><tspan x="469.34" dy="0.00">Year PK </tspan></text></g><g class="table table--time" data-table="Day_Time" tabindex="0" role="button" aria-label="Day_Time, 23,348 rows. Select to inspect columns and relationships." style="--i:15"><rect class="table-box" x="-641.20" y="334.84" width="120.41" height="126.26" rx="14" ry="14" /><text class="t-title" x="-630.41" y="350.90" font-size="19.92" xml:space="preserve"><tspan x="-630.41" dy="0.00">Day_Time</tspan></text><text class="t-body" x="-634.14" y="379.00" font-size="13.74" xml:space="preserve"><tspan x="-634.14" dy="0.00">Year PK, FK</tspan><tspan x="-634.14" dy="17.17">Month PK, FK</tspan><tspan x="-634.14" dy="17.17">Day PK</tspan></text></g><g class="table table--water" data-table="River_Station" tabindex="0" role="button" aria-label="River_Station, 321 rows. Select to inspect columns and relationships." style="--i:16"><rect class="table-box" x="-70.49" y="424.23" width="103.64" height="108.67" rx="14" ry="14" /><text class="t-title" x="-66.52" y="444.25" font-size="14.45" xml:space="preserve"><tspan x="-66.52" dy="0.00">River_station</tspan></text><text class="t-body" x="-66.57" y="458.16" font-size="9.39" xml:space="preserve"><tspan x="-66.57" dy="0.00">WQ_Station_Name PK</tspan><tspan x="-66.57" dy="11.74">River_Name </tspan><tspan x="-66.57" dy="11.74">FK-&gt;River.River name</tspan></text></g><g class="table table--water" data-table="Water_Quality" tabindex="0" role="button" aria-label="Water_Quality, 2,327 rows. Select to inspect columns and relationships." style="--i:17"><rect class="table-box" x="276.95" y="425.29" width="103.64" height="108.67" rx="14" ry="14" /><text class="t-title" x="284.43" y="442.67" font-size="13.38" xml:space="preserve"><tspan x="284.43" dy="0.00">Water_Quality</tspan></text><text class="t-body" x="282.89" y="457.66" font-size="9.20" xml:space="preserve"><tspan x="282.89" dy="0.00">WQ_Station_Name PK</tspan><tspan x="282.89" dy="11.50">FK-&gt;River_station.</tspan><tspan x="282.89" dy="11.50">WQ_staion_Name,</tspan><tspan x="282.89" dy="11.50">Year PK</tspan><tspan x="282.89" dy="11.50">FK-&gt;Year.Year,</tspan><tspan x="282.89" dy="11.50">Parameter_Type PK</tspan><tspan x="282.89" dy="11.50">Value</tspan></text></g><g class="table table--water" data-table="River" tabindex="0" role="button" aria-label="River, 417 rows. Select to inspect columns and relationships." style="--i:18"><rect class="table-box" x="-383.85" y="428.21" width="103.64" height="108.67" rx="14" ry="14" /><text class="t-title" x="-370.46" y="449.44" font-size="16.00" xml:space="preserve"><tspan x="-370.46" dy="0.00">River</tspan></text><text class="t-body" x="-382.03" y="476.00" font-size="13.30" xml:space="preserve"><tspan x="-382.03" dy="0.00">River Name PK</tspan></text></g><g class="table table--land" data-table="Type_Of_Establishments" tabindex="0" role="button" aria-label="Type_Of_Establishments, 12 rows. Select to inspect columns and relationships." style="--i:19"><rect class="table-box" x="771.24" y="525.28" width="136.26" height="142.88" rx="14" ry="14" /><text class="t-title" x="778.25" y="542.47" font-size="10.23" xml:space="preserve"><tspan x="778.25" dy="0.00">Type of Establishments</tspan></text><text class="t-body" x="781.47" y="571.90" font-size="8.56" xml:space="preserve"><tspan x="781.47" dy="0.00">Start_year PK,</tspan><tspan x="781.47" dy="10.69">FK → Fiscal_Year.Start_year</tspan><tspan x="781.47" dy="10.69">End_year PK,</tspan><tspan x="781.47" dy="10.69">FK → Fiscal_Year.End_year</tspan><tspan x="781.47" dy="10.69">Size_Name PK,</tspan><tspan x="781.47" dy="10.69">FK → Size_Name.Size,</tspan><tspan x="781.47" dy="10.69">Quantity</tspan><tspan x="781.47" dy="10.69">Percentage</tspan></text></g><g class="table table--land" data-table="Size" tabindex="0" role="button" aria-label="Size, 4 rows. Select to inspect columns and relationships." style="--i:20"><rect class="table-box" x="1137.77" y="551.20" width="98.99" height="75.12" rx="14" ry="14" /><text class="t-title" x="1165.85" y="562.04" font-size="16.00" xml:space="preserve"><tspan x="1165.85" dy="0.00">size</tspan></text><text class="t-body" x="1139.87" y="599.76" font-size="13.19" xml:space="preserve"><tspan x="1139.87" dy="0.00">Size_Name PK</tspan></text></g></g><g class="erd-labels" aria-hidden="true"><text class="t-rel" data-rel="rel-14" x="170.62" y="-726.59" font-size="16.00" xml:space="preserve"><tspan x="170.62" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-10" x="580.02" y="-641.99" font-size="16.00" xml:space="preserve"><tspan x="580.02" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-8" x="278.42" y="-625.12" font-size="16.00" xml:space="preserve"><tspan x="278.42" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-8" x="290.32" y="-560.40" font-size="11.83" xml:space="preserve"><tspan x="290.32" dy="0.00">Station</tspan><tspan x="290.32" dy="14.79">Monitors</tspan><tspan x="290.32" dy="14.79">sunshine</tspan></text><text class="t-rel" data-rel="rel-5" x="496.96" y="-539.27" font-size="16.00" xml:space="preserve"><tspan x="496.96" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-12" x="-116.22" y="-533.41" font-size="16.00" xml:space="preserve"><tspan x="-116.22" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-5" x="369.79" y="-466.64" font-size="9.45" xml:space="preserve"><tspan x="369.79" dy="0.00">Station</tspan><tspan x="369.79" dy="11.81">Monitors</tspan><tspan x="369.79" dy="11.81">Radiation</tspan></text><text class="t-rel" data-rel="rel-7" x="215.42" y="-450.18" font-size="8.63" xml:space="preserve"><tspan x="215.42" dy="0.00">Station</tspan><tspan x="215.42" dy="10.79">Monitors</tspan><tspan x="215.42" dy="10.79">Temperature</tspan></text><text class="t-rel" data-rel="rel-8" x="285.03" y="-393.01" font-size="16.00" xml:space="preserve"><tspan x="285.03" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-7" x="208.13" y="-386.25" font-size="16.00" xml:space="preserve"><tspan x="208.13" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-3" x="987.15" y="-378.57" font-size="20.00" xml:space="preserve"><tspan x="987.15" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-5" x="368.92" y="-379.98" font-size="16.00" xml:space="preserve"><tspan x="368.92" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-3" x="415.83" y="-351.01" font-size="20.00" xml:space="preserve"><tspan x="415.83" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-2" x="-145.49" y="-347.07" font-size="16.00" xml:space="preserve"><tspan x="-145.49" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-2" x="180.09" y="-346.25" font-size="16.00" xml:space="preserve"><tspan x="180.09" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-2" x="51.11" y="-347.22" font-size="10.65" xml:space="preserve"><tspan x="51.11" dy="0.00">Station</tspan><tspan x="51.11" dy="13.31">Monitors</tspan><tspan x="51.11" dy="13.31">Wind</tspan></text><text class="t-rel" data-rel="rel-3" x="756.96" y="-342.57" font-size="15.72" xml:space="preserve"><tspan x="756.96" dy="0.00">Has station</tspan></text><text class="t-rel" data-rel="rel-1" x="494.80" y="-305.83" font-size="12.29" xml:space="preserve"><tspan x="494.80" dy="0.00">Station</tspan><tspan x="494.80" dy="15.36">Monitors</tspan><tspan x="494.80" dy="15.36">Humidity</tspan></text><text class="t-rel" data-rel="rel-4" x="180.65" y="-281.85" font-size="16.00" xml:space="preserve"><tspan x="180.65" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-4" x="58.44" y="-280.64" font-size="16.00" xml:space="preserve"><tspan x="58.44" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-4" x="104.99" y="-279.55" font-size="11.19" xml:space="preserve"><tspan x="104.99" dy="0.00">Station</tspan><tspan x="104.99" dy="13.99">Monitors</tspan><tspan x="104.99" dy="13.99">Rainfall</tspan></text><text class="t-rel" data-rel="rel-16" x="999.76" y="-269.13" font-size="20.89" xml:space="preserve"><tspan x="999.76" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-1" x="587.85" y="-271.15" font-size="16.00" xml:space="preserve"><tspan x="587.85" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-1" x="432.34" y="-265.42" font-size="16.00" xml:space="preserve"><tspan x="432.34" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-16" x="852.92" y="-256.08" font-size="10.23" xml:space="preserve"><tspan x="852.92" dy="0.00">Has Forest</tspan><tspan x="852.92" dy="12.78">Area Record</tspan></text><text class="t-rel" data-rel="rel-13" x="-208.90" y="-224.14" font-size="16.00" xml:space="preserve"><tspan x="-208.90" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-6" x="339.01" y="-201.05" font-size="16.00" xml:space="preserve"><tspan x="339.01" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-15" x="148.66" y="-198.28" font-size="13.24" xml:space="preserve"><tspan x="148.66" dy="0.00">Time</tspan><tspan x="148.66" dy="16.56">Associates</tspan><tspan x="148.66" dy="16.56">Rainfall</tspan></text><text class="t-rel" data-rel="rel-15" x="58.44" y="-193.83" font-size="16.00" xml:space="preserve"><tspan x="58.44" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-6" x="409.69" y="-192.25" font-size="8.79" xml:space="preserve"><tspan x="409.69" dy="0.00">Station</tspan><tspan x="409.69" dy="10.99">Monitors</tspan><tspan x="409.69" dy="10.99">climate</tspan></text><text class="t-rel" data-rel="rel-16" x="897.96" y="-168.84" font-size="16.00" xml:space="preserve"><tspan x="897.96" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-6" x="509.65" y="-154.87" font-size="16.00" xml:space="preserve"><tspan x="509.65" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-15" x="143.12" y="-130.93" font-size="16.00" xml:space="preserve"><tspan x="143.12" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-11" x="709.16" y="-123.65" font-size="16.00" xml:space="preserve"><tspan x="709.16" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-13" x="68.89" y="-100.73" font-size="16.00" xml:space="preserve"><tspan x="68.89" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-13" x="-257.21" y="-95.39" font-size="12.83" xml:space="preserve"><tspan x="-257.21" dy="0.00">Time</tspan><tspan x="-257.21" dy="16.03">Associates</tspan><tspan x="-257.21" dy="16.03">Wind</tspan></text><text class="t-rel" data-rel="rel-9" x="240.86" y="-66.88" font-size="16.00" xml:space="preserve"><tspan x="240.86" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-9" x="374.50" y="-63.75" font-size="16.00" xml:space="preserve"><tspan x="374.50" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-9" x="282.71" y="-58.19" font-size="9.50" xml:space="preserve"><tspan x="282.71" dy="0.00">Time</tspan><tspan x="282.71" dy="11.87">Associates</tspan><tspan x="282.71" dy="11.87">Climate</tspan></text><text class="t-rel" data-rel="rel-12" x="71.20" y="-28.04" font-size="16.00" xml:space="preserve"><tspan x="71.20" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-12" x="-424.47" y="-25.83" font-size="10.28" xml:space="preserve"><tspan x="-424.47" dy="0.00">Time</tspan><tspan x="-424.47" dy="12.85">Associates</tspan><tspan x="-424.47" dy="12.85">Temperature</tspan></text><text class="t-rel" data-rel="rel-10" x="-727.58" y="23.07" font-size="12.02" xml:space="preserve"><tspan x="-727.58" dy="0.00">Time</tspan><tspan x="-727.58" dy="15.03">Associates</tspan><tspan x="-727.58" dy="15.03">Radiation</tspan></text><text class="t-rel" data-rel="rel-19" x="151.73" y="37.02" font-size="16.00" xml:space="preserve"><tspan x="151.73" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-11" x="186.83" y="39.99" font-size="16.00" xml:space="preserve"><tspan x="186.83" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-18" x="107.26" y="40.74" font-size="16.00" xml:space="preserve"><tspan x="107.26" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-11" x="661.71" y="41.49" font-size="10.49" xml:space="preserve"><tspan x="661.71" dy="0.00">Time</tspan><tspan x="661.71" dy="13.11">Associates</tspan><tspan x="661.71" dy="13.11">Humidity</tspan></text><text class="t-rel" data-rel="rel-17" x="841.51" y="46.94" font-size="16.00" xml:space="preserve"><tspan x="841.51" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-17" x="788.75" y="81.48" font-size="8.72" xml:space="preserve"><tspan x="788.75" dy="0.00">Time Associates </tspan><tspan x="788.75" dy="10.90">Forest Area</tspan></text><text class="t-rel" data-rel="rel-26" x="1183.46" y="120.61" font-size="16.00" xml:space="preserve"><tspan x="1183.46" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-14" x="-629.93" y="133.22" font-size="12.29" xml:space="preserve"><tspan x="-629.93" dy="0.00">Time</tspan><tspan x="-629.93" dy="15.36">Associates</tspan><tspan x="-629.93" dy="15.36">Sunshine</tspan></text><text class="t-rel" data-rel="rel-26" x="1179.16" y="158.27" font-size="16.00" xml:space="preserve"><tspan x="1179.16" dy="0.00">Tracked by</tspan></text><text class="t-rel" data-rel="rel-26" x="1201.37" y="223.13" font-size="16.00" xml:space="preserve"><tspan x="1201.37" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-17" x="838.96" y="226.68" font-size="16.00" xml:space="preserve"><tspan x="838.96" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-19" x="423.89" y="251.50" font-size="16.40" xml:space="preserve"><tspan x="423.89" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-19" x="301.04" y="267.83" font-size="11.84" xml:space="preserve"><tspan x="301.04" dy="0.00">has month</tspan><tspan x="301.04" dy="14.79">time</tspan></text><text class="t-rel" data-rel="rel-23" x="578.24" y="278.87" font-size="16.00" xml:space="preserve"><tspan x="578.24" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-25" x="889.27" y="288.89" font-size="16.00" xml:space="preserve"><tspan x="889.27" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-25" x="1141.44" y="293.69" font-size="16.00" xml:space="preserve"><tspan x="1141.44" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-23" x="753.71" y="294.49" font-size="16.00" xml:space="preserve"><tspan x="753.71" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-23" x="624.88" y="305.76" font-size="16.00" xml:space="preserve"><tspan x="624.88" dy="0.00">Forms</tspan></text><text class="t-rel" data-rel="rel-25" x="967.86" y="307.18" font-size="16.00" xml:space="preserve"><tspan x="967.86" dy="0.00">measures </tspan></text><text class="t-rel" data-rel="rel-20" x="431.27" y="311.35" font-size="16.00" xml:space="preserve"><tspan x="431.27" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-14" x="-580.92" y="312.14" font-size="16.00" xml:space="preserve"><tspan x="-580.92" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-20" x="298.69" y="327.20" font-size="6.17" xml:space="preserve"><tspan x="298.69" dy="0.00">Time Associates</tspan><tspan x="298.69" dy="7.72">water quality</tspan></text><text class="t-rel" data-rel="rel-10" x="-669.40" y="364.94" font-size="16.00" xml:space="preserve"><tspan x="-669.40" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-24" x="791.97" y="371.72" font-size="16.00" xml:space="preserve"><tspan x="791.97" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-18" x="-233.60" y="372.37" font-size="16.00" xml:space="preserve"><tspan x="-233.60" dy="0.00">has day time</tspan></text><text class="t-rel" data-rel="rel-20" x="329.80" y="413.57" font-size="16.00" xml:space="preserve"><tspan x="329.80" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-24" x="793.49" y="446.38" font-size="13.62" xml:space="preserve"><tspan x="793.49" dy="0.00">Quantifies</tspan></text><text class="t-rel" data-rel="rel-21" x="55.11" y="452.41" font-size="16.00" xml:space="preserve"><tspan x="55.11" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-22" x="-267.91" y="457.18" font-size="16.00" xml:space="preserve"><tspan x="-267.91" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-21" x="258.24" y="466.72" font-size="16.00" xml:space="preserve"><tspan x="258.24" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-22" x="-93.05" y="472.17" font-size="16.00" xml:space="preserve"><tspan x="-93.05" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-21" x="123.74" y="474.71" font-size="7.66" xml:space="preserve"><tspan x="123.74" dy="0.00">Station Monitors</tspan><tspan x="123.74" dy="9.58">water quality</tspan></text><text class="t-rel" data-rel="rel-22" x="-195.39" y="483.98" font-size="8.65" xml:space="preserve"><tspan x="-195.39" dy="0.00">River has station</tspan></text><text class="t-rel" data-rel="rel-24" x="809.44" y="507.86" font-size="16.00" xml:space="preserve"><tspan x="809.44" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-27" x="1110.52" y="561.40" font-size="16.00" xml:space="preserve"><tspan x="1110.52" dy="0.00">1</tspan></text><text class="t-rel" data-rel="rel-27" x="926.13" y="576.10" font-size="16.00" xml:space="preserve"><tspan x="926.13" dy="0.00">N</tspan></text><text class="t-rel" data-rel="rel-27" x="993.53" y="587.11" font-size="9.49" xml:space="preserve"><tspan x="993.53" dy="0.00">Categorized by</tspan></text></g></g></svg>
+            <div class="erd-export-layer" data-export-layer aria-hidden="true">
+              <img src="/assets/erd-original.png" alt="" width="4200" height="3405" draggable="false">
+            </div>
+            <div class="erd-split-handle" data-split-handle aria-hidden="true"></div>
+            <div class="erd-pop" data-erd-pop role="dialog" aria-label="Table details" hidden></div>
+            <div class="erd-hover" data-erd-hover aria-hidden="true" hidden></div>
+            <div class="erd-stage-hint mono"><span class="hint-mouse">Drag to pan · Hover a table · Click to pin details</span><span class="hint-touch">Drag to pan · Pinch or +/− to zoom · Tap a table</span></div>
+          </div>
+          <div class="erd-compare" data-compare-panel hidden>
+            <label for="erd-split">Compare with exported PNG</label>
+            <input id="erd-split" type="range" min="0" max="100" value="50" step="1" data-compare-range>
+            <output for="erd-split" data-compare-out>50% live SVG · 50% PNG</output>
+            <span class="erd-compare-hint">Drag the divider on the map or use the slider. Double-click it to reset to 50/50.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="schema-notes reveal">
+        <div class="schema-note">
+          <span class="mono">Station hub</span>
+          <strong>56 stations · 16 mapped</strong>
+          <p>35 districts exist, but 40 of the 56 climate stations have no published district mapping and stay null rather than guessed.</p>
+        </div>
+        <div class="schema-note">
+          <span class="mono">Two time grains</span>
+          <strong>5 monthly + 2 daily</strong>
+          <p>Temperature, humidity, rainfall, wind and climatic events join <code>Month_Time</code>. Sunshine and radiation keep day grain through <code>Day_Time</code>.</p>
+        </div>
+        <div class="schema-note">
+          <span class="mono">Two views, not entities</span>
+          <strong>Monthly_Climate_Summary · Monthly_Wind_Summary</strong>
+          <p>Query conveniences sit beside the 21 tables. They are not counted among the ERD entities or the 28 foreign-key constraints.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 Ledger ================= -->
+  <div class="wrap">
+    <section class="case-body reveal" id="ledger">
+      <div class="case-aside"><span class="num">03</span><h2>Disagreements &amp; rules</h2></div>
+      <div class="prose prose--wide">
+        <p>Where two sources measured the same thing, they sometimes disagreed. <strong>39,591 competing values</strong> — 2,446 rounding differences and 37,145 substantive disagreements — lost and stayed out of the loaded rows. Each one was kept in a conflict register with the rule that settled it.</p>
+        <p>The normalization ladder is usually drawn clean. Here is the same ladder with its receipts: each stage from raw source blocks to the 21 loaded tables records what changed and why.</p>
+
+        <ol class="nf-chain" aria-label="Normalization chain">
+          <li class="nf-step">
+            <span class="nf-tag">0NF</span>
+            <strong>Source tables &amp; registers</strong>
+            <p>62 active blocks; 3,448,470 values read.</p>
+          </li>
+          <li class="nf-step">
+            <span class="nf-tag">1NF</span>
+            <strong>Atomic values</strong>
+            <p>Repeating groups split; one value per cell.</p>
+          </li>
+          <li class="nf-step">
+            <span class="nf-tag">2NF</span>
+            <strong>Partial dependencies removed</strong>
+            <p>Non-key fields depend on the whole key.</p>
+          </li>
+          <li class="nf-step">
+            <span class="nf-tag">3NF</span>
+            <strong>Transitive dependencies removed</strong>
+            <p>Non-key fields depend only on keys.</p>
+          </li>
+          <li class="nf-step is-final">
+            <span class="nf-tag">BCNF</span>
+            <strong>Every determinant is a candidate key</strong>
+            <p>21 tables loaded into SQLite.</p>
+          </li>
+        </ol>
+
+        <h3>Left out, not lost</h3>
+        <div class="ledger-grid">
+          <div class="ledger-card is-displaced">
+            <span class="ledger-kicker">01 / Displaced values</span>
+            <span class="ledger-value">39,591</span>
+            <strong>competing source values not loaded</strong>
+            <p>2,446 rounding differences and 37,145 substantive disagreements. Each is kept in the conflict register.</p>
+          </div>
+          <div class="ledger-card is-quarantine">
+            <span class="ledger-kicker">02 / Quarantine</span>
+            <span class="ledger-value">56</span>
+            <strong>rows or values set aside</strong>
+            <p>Recorded with a reason instead of being forced into the schema or “fixed” by guesswork.</p>
+          </div>
+          <div class="ledger-card is-unmapped">
+            <span class="ledger-kicker">03 / Unmapped</span>
+            <span class="ledger-value">40</span>
+            <strong>stations without a published district mapping</strong>
+            <p>Left null rather than guessed: 16 of the 56 climate stations have a supported district.</p>
+          </div>
+        </div>
+
+        <h3>How a disagreement gets settled</h3>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <span class="mono">Precedence when weather values disagree</span>
+            <div class="precedence" aria-label="BMD, then BRRI, then BBS">
+              <b>BMD</b><i>→</i><b>BRRI</b><i>→</i><b>BBS</b>
+            </div>
+            <p class="terminal-note" style="margin-top:10px">Equal-authority conflicts fall back to the newest stated coverage and then the later source occurrence. Every displaced value stays on record.</p>
+          </div>
+          <div class="rule-card">
+            <span class="mono">Monthly derivation rules</span>
+            <div class="rule-list">
+              <span><b>Daily max temperature</b> <em>→ monthly maximum</em></span>
+              <span><b>Daily min temperature</b> <em>→ monthly minimum</em></span>
+              <span><b>Daily rainfall</b> <em>→ summed by month</em></span>
+              <span><b>Daily humidity</b> <em>→ averaged by month</em></span>
+              <span><b>Daily sunshine</b> <em>→ stays daily</em></span>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top:var(--s4);font-size:13px;color:var(--text-3)">Source-cell accounting: 3,717,305 cells read across the selected files, with 268,835 missing or unusable (about 7.2%). The report records 132,743 quality-problem occurrences across 50 classes in <code>normalization/DATA_QUALITY_LOG.md</code>.</p>
+
+        <div class="terminal" aria-label="Database verification command and output">
+          <div class="terminal-head">
+            <span><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>Documented check · README.md</span>
+            <span>SQLite · read-only</span>
+          </div>
+          <div class="terminal-body">
+            <p class="t-cmd">$ python -B -m schema.scripts.setup.verify_database</p>
+            <p class="t-ok">Database check passed.</p>
+            <p class="t-out">Checked 21 tables, 28 relationships, 2 views, and 730,324 rows.</p>
+          </div>
+        </div>
+        <p class="terminal-note">We re-ran this read-only check from the repository root on 19 December 2026 and got exactly this output. The same command is documented in the project README.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 04 Posters ================= -->
+  <section class="section" id="posters">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-index">04 · Poster series</div>
+          <h2 class="section-title">Seven posters, with the footnotes attached.</h2>
+        </div>
+        <p class="section-note">We made a seven-sheet explainer series for the project, rebuilt here as live HTML so each sheet follows the page theme instead of sitting in a fixed image. Each caption notes where a poster compresses the story, so the graphics can stay bold while the numbers stay honest.</p>
+      </div>
+
+      <div class="poster-top reveal">
+        <span class="poster-hint"><span class="hint-mouse">Click a poster to enlarge · scroll or swipe the strip</span><span class="hint-touch">Tap a poster to enlarge · swipe the strip</span></span>
+        <div class="poster-nav" aria-label="Poster carousel controls">
+          <button type="button" data-poster-prev aria-label="Scroll posters left"><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
+          <span class="count" data-poster-count aria-live="off">01–03 / 07</span>
+          <button type="button" data-poster-next aria-label="Scroll posters right"><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+        </div>
+      </div>
+
+      <div class="poster-viewport" data-poster-viewport tabindex="0" aria-label="Poster gallery, horizontally scrollable">
+        <div class="poster-track" data-poster-track>
+          <article class="poster-slide" data-poster-slide data-title="The headline: 730,324 rows, one schema" data-caption="730,324 rows, one schema. The art crops the story to 8 of 21 tables; the verified database still has all 21 tables, 28 foreign-key constraints, 2 views and 0 FK violations." data-note="<strong>Checks out.</strong> 730,324 rows, 21 tables, 28 relationships, 2 views and 0 FK violations all match the delivered SQLite database. The fragment is deliberately 8 tables and 10 of the 28 foreign keys.">
+            <div class="poster-open" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open poster 1: the headline">
+              <div class="poster-frame"><div class="poster-canvas" aria-hidden="true"><section class="slide s1" data-slide="1">
+  <div class="masthead">
+    <div>ByteForge / Group 07</div>
+    <div class="mid">DBMS_Project / Field Schema</div>
+    <div class="right">Sheet 01 / 07</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">Bangladesh environmental data · 1948—2024</div>
+    <div class="number">730,324</div>
+    <div class="hero-bottom">
+      <h1 class="hero-title">rows. <span class="lime">ONE SCHEMA.</span></h1>
+      <p class="hero-lead">Four agencies. Four definitions of one observation. One relational model, checked and loaded.</p>
+    </div>
+  </div>
+
+  <div class="diagram panel">
+    <div class="panel-head">
+      <span>Schema fragment <b>·</b> redrawn from the project ERD and schema.sql</span>
+      <span><b>8 of 21 tables · 10 of 28 foreign keys</b></span>
+    </div>
+
+    <svg class="psvg" viewBox="0 0 944 716" role="img" aria-label="Partial entity relationship diagram: District to Station; Station to Temperature, Rainfall, Humidity and Wind records; those records to Month_Time; Month_Time to Year_Time.">
+      <defs>
+        
+      </defs>
+
+      <path class="edge" d="M198 82 H370"/>
+      <text class="lbl" x="284" y="74" text-anchor="middle">District_Name</text>
+      <text class="cardinality" x="208" y="76" text-anchor="middle">1</text>
+      <path class="foot" d="M358 75 L370 82 M358 82 H370 M358 89 L370 82"/>
+      <text class="cardinality" x="348" y="76" text-anchor="middle">N</text>
+
+      <path class="edge-strong" d="M472 130 V214"/>
+      <path class="edge" d="M112 214 H832"/>
+      <path class="edge" d="M112 214 V294 M352 214 V294 M592 214 V294 M832 214 V294"/>
+      <circle class="dot" cx="472" cy="214" r="2.6"/>
+      <circle class="dot" cx="112" cy="214" r="2.4"/>
+      <circle class="dot" cx="352" cy="214" r="2.4"/>
+      <circle class="dot" cx="592" cy="214" r="2.4"/>
+      <circle class="dot" cx="832" cy="214" r="2.4"/>
+      <text class="lbl" x="232" y="206" text-anchor="middle">Station_Name</text>
+      <text class="cardinality" x="486" y="148">1</text>
+      <g class="foot">
+        <path d="M105 306 L112 294 L119 306 M112 294 V306"/>
+        <path d="M345 306 L352 294 L359 306 M352 294 V306"/>
+        <path d="M585 306 L592 294 L599 306 M592 294 V306"/>
+        <path d="M825 306 L832 294 L839 306 M832 294 V306"/>
+      </g>
+      <text class="cardinality" x="124" y="302">N</text>
+      <text class="cardinality" x="364" y="302">N</text>
+      <text class="cardinality" x="604" y="302">N</text>
+      <text class="cardinality" x="844" y="302">N</text>
+
+      <g class="erd">
+        <rect class="card" x="8" y="50" width="190" height="64" rx="2"/>
+        <rect class="card-head" x="8.5" y="50.5" width="189" height="29" rx="1"/>
+        <line x1="8" y1="79.5" x2="198" y2="79.5" stroke="var(--p-cyan)" stroke-width="1"/>
+        <text class="th" x="20" y="70">District</text>
+        <text class="field" x="20" y="101">District_Name</text>
+        <text class="key" x="186" y="101" text-anchor="end">PK</text>
+      </g>
+
+      <g class="erd">
+        <rect class="card-hub" x="370" y="38" width="204" height="92" rx="2"/>
+        <rect class="card-hub-head" x="370" y="38" width="204" height="32" rx="1"/>
+        <line x1="370" y1="70" x2="574" y2="70" stroke="var(--p-hub-ink)" stroke-width="1" opacity=".55"/>
+        <text class="th-dark" x="384" y="60">Station</text>
+        <text class="field-dark" x="384" y="92">Station_Name</text>
+        <text class="key-dark" x="560" y="92" text-anchor="end">PK</text>
+        <text class="field-dark" x="384" y="115">District_Name</text>
+        <text class="key-dark" x="560" y="115" text-anchor="end">FK</text>
+      </g>
+
+      <g class="erd">
+        <rect class="card" x="4" y="306" width="216" height="158" rx="2"/>
+        <rect class="card-head" x="4.5" y="306.5" width="215" height="34" rx="1"/>
+        <line x1="4" y1="340.5" x2="220" y2="340.5" stroke="var(--p-cyan)" stroke-width="1"/>
+        <text class="th" x="16" y="329" font-size="13.5">Temperature_Record</text>
+        <text class="field" x="16" y="361">Station_Name</text><text class="key" x="208" y="361" text-anchor="end">PK,FK</text>
+        <text class="field" x="16" y="383">Year, Month</text><text class="key" x="208" y="383" text-anchor="end">PK,FK</text>
+        <text class="field" x="16" y="405">Type</text><text class="key" x="208" y="405" text-anchor="end">PK</text>
+        <text class="field" x="16" y="427">Temp</text><text class="val" x="208" y="427" text-anchor="end">REAL</text>
+      </g>
+
+      <g class="erd">
+        <rect class="card" x="244" y="306" width="216" height="158" rx="2"/>
+        <rect class="card-head" x="244.5" y="306.5" width="215" height="34" rx="1"/>
+        <line x1="244" y1="340.5" x2="460" y2="340.5" stroke="var(--p-cyan)" stroke-width="1"/>
+        <text class="th" x="256" y="329" font-size="14.5">Rainfall_Record</text>
+        <text class="field" x="256" y="361">Station_Name</text><text class="key" x="448" y="361" text-anchor="end">PK,FK</text>
+        <text class="field" x="256" y="383">Year, Month</text><text class="key" x="448" y="383" text-anchor="end">PK,FK</text>
+        <text class="field" x="256" y="405">Rainfall</text><text class="val" x="448" y="405" text-anchor="end">REAL</text>
+      </g>
+
+      <g class="erd">
+        <rect class="card" x="484" y="306" width="216" height="158" rx="2"/>
+        <rect class="card-head" x="484.5" y="306.5" width="215" height="34" rx="1"/>
+        <line x1="484" y1="340.5" x2="700" y2="340.5" stroke="var(--p-cyan)" stroke-width="1"/>
+        <text class="th" x="496" y="329" font-size="14.5">Humidity_Record</text>
+        <text class="field" x="496" y="361">Station_Name</text><text class="key" x="688" y="361" text-anchor="end">PK,FK</text>
+        <text class="field" x="496" y="383">Year, Month</text><text class="key" x="688" y="383" text-anchor="end">PK,FK</text>
+        <text class="field" x="496" y="405">Humidity</text><text class="val" x="688" y="405" text-anchor="end">REAL</text>
+      </g>
+
+      <g class="erd">
+        <rect class="card" x="724" y="306" width="216" height="158" rx="2"/>
+        <rect class="card-head" x="724.5" y="306.5" width="215" height="34" rx="1"/>
+        <line x1="724" y1="340.5" x2="940" y2="340.5" stroke="var(--p-cyan)" stroke-width="1"/>
+        <text class="th" x="736" y="329" font-size="14.5">Wind_Record</text>
+        <text class="field" x="736" y="361">Station_Name</text><text class="key" x="928" y="361" text-anchor="end">PK,FK</text>
+        <text class="field" x="736" y="383">Year, Month</text><text class="key" x="928" y="383" text-anchor="end">PK,FK</text>
+        <text class="field" x="736" y="405">Type</text><text class="key" x="928" y="405" text-anchor="end">PK</text>
+        <text class="field" x="736" y="427">Wind_Speed</text><text class="val" x="928" y="427" text-anchor="end">REAL</text>
+        <text class="field" x="736" y="448">Direction</text><text class="val" x="928" y="448" text-anchor="end">TEXT</text>
+      </g>
+
+      <g class="foot">
+        <path d="M105 464 L112 476 L119 464 M112 464 V476"/>
+        <path d="M345 464 L352 476 L359 464 M352 464 V476"/>
+        <path d="M585 464 L592 476 L599 464 M592 464 V476"/>
+        <path d="M825 464 L832 476 L839 464 M832 464 V476"/>
+      </g>
+      <text class="cardinality" x="124" y="490">N</text>
+      <text class="cardinality" x="364" y="490">N</text>
+      <text class="cardinality" x="604" y="490">N</text>
+      <text class="cardinality" x="844" y="490">N</text>
+      <path class="edge" d="M112 476 V548 M352 476 V548 M592 476 V548 M832 476 V548"/>
+      <path class="edge" d="M112 548 H832"/>
+      <path class="edge-strong" d="M472 548 V610"/>
+      <circle class="dot" cx="112" cy="548" r="2.4"/>
+      <circle class="dot" cx="352" cy="548" r="2.4"/>
+      <circle class="dot" cx="472" cy="548" r="2.6"/>
+      <circle class="dot" cx="592" cy="548" r="2.4"/>
+      <circle class="dot" cx="832" cy="548" r="2.4"/>
+      <text class="lbl" x="706" y="540" text-anchor="middle">Year, Month</text>
+      <text class="cardinality" x="486" y="594">1</text>
+
+      <g class="erd">
+        <rect class="card" x="342" y="610" width="260" height="84" rx="2"/>
+        <rect class="card-head" x="342.5" y="610.5" width="259" height="32" rx="1"/>
+        <line x1="342" y1="642.5" x2="602" y2="642.5" stroke="var(--p-cyan)" stroke-width="1"/>
+        <text class="th" x="356" y="632" font-size="15.5">Month_Time</text>
+        <text class="field" x="356" y="665">Year</text><text class="key" x="590" y="665" text-anchor="end">PK,FK</text>
+        <text class="field" x="356" y="687">Month</text><text class="key" x="590" y="687" text-anchor="end">PK</text>
+      </g>
+
+      <path class="edge" d="M602 655 H714"/>
+      <text class="lbl" x="658" y="647" text-anchor="middle">Year</text>
+      <path class="foot" d="M613 648 L602 655 M613 655 H602 M613 662 L602 655"/>
+      <text class="cardinality" x="618" y="676" text-anchor="middle">N</text>
+      <text class="cardinality" x="700" y="647" text-anchor="middle">1</text>
+
+      <g class="erd">
+        <rect class="card" x="714" y="618" width="190" height="68" rx="2"/>
+        <rect class="card-head" x="714.5" y="618.5" width="189" height="30" rx="1"/>
+        <line x1="714" y1="648.5" x2="904" y2="648.5" stroke="var(--p-cyan)" stroke-width="1"/>
+        <text class="th" x="726" y="639">Year_Time</text>
+        <text class="field" x="726" y="671">Year</text>
+        <text class="key" x="892" y="671" text-anchor="end">PK</text>
+      </g>
+
+      <g class="erd">
+        <line x1="4" y1="614" x2="4" y2="700" stroke="var(--p-lime)" stroke-width="2"/>
+        <text class="note-h" x="16" y="622">READING THE FRAGMENT</text>
+        <text class="note" x="16" y="646">Each record points to one Station</text>
+        <text class="note" x="16" y="665">and one Month_Time. Month_Time</text>
+        <text class="note" x="16" y="684">points to Year_Time. Station points</text>
+        <text class="note" x="16" y="703">to District through District_Name.</text>
+      </g>
+    </svg>
+
+    <div class="key">
+      <div class="legend">
+        <span><b>1 ──&lt; N</b> one-to-many</span>
+        <span><b>PK</b> primary key</span>
+        <span><b>FK</b> foreign key</span>
+      </div>
+      <span>Station is the hub · time keys stay in their own tables</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>21</b><span>tables</span></div>
+    <div class="stat"><b>28</b><span>foreign keys</span></div>
+    <div class="stat"><b>2</b><span>views</span></div>
+    <div class="stat"><b>0</b><span>FK violations</span></div>
+  </div>
+
+  <div class="team">Sheikh Tawsif Bin Aftab · Sanjida Mahi · Syed Mehraz Monwar · Safwan Ahmed Rayed</div>
+  <div class="foot"><span>ByteForge · University of Chittagong</span><span>Scale 1:1 · August 2026 · Swipe →</span></div>
+</section></div></div>
+              <span class="poster-zoom">Open poster</span>
+            </div>
+            <div class="poster-cap">
+              <div class="poster-cap-top"><span class="poster-index">01 / 07</span></div>
+              <h3>The headline</h3>
+              <p>730,324 rows, one schema. The art crops the story to 8 of 21 tables; the evidence runs the full schema.</p>
+            </div>
+          </article>
+
+          <article class="poster-slide" data-poster-slide data-title="Source register and row funnel" data-caption="62 active blocks and the row funnel: 3,448,470 values read → 791,701 rows offered → 730,324 rows loaded. Other publishers’ files were reviewed too; each excluded file has a recorded reason." data-note="<strong>Correction.</strong> “Four agencies” are four source organisations. BWDB supplies a river-reference register, not a fourth stream of measurements, so “four definitions of one observation” overstates the symmetry. The counts — 62 blocks, 3,448,470 / 791,701 / 730,324 — are verified.">
+            <div class="poster-open" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open poster 2: source register and row funnel">
+              <div class="poster-frame"><div class="poster-canvas" aria-hidden="true"><section class="slide s2" data-slide="2">
+  <div class="masthead">
+    <div>01 · The problem</div>
+    <div class="mid">DBMS_Project / Source Register</div>
+    <div class="right">Sheet 02 / 07</div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Source register · 1948—2024</div>
+      <h2>Four agencies.<br>Four definitions of<br><span class="lime">one observation.</span></h2>
+    </div>
+    <div class="metric"><b>62</b><span>active source blocks read</span></div>
+  </div>
+
+  <div class="sources">
+    <div class="src panel"><div class="no">01</div><b>BRRI</b><span>Daily temperature, rainfall, humidity and sunshine observations.</span></div>
+    <div class="src panel"><div class="no">02</div><b>BBS</b><span>Climate, water-quality, forest and industry statistics.</span></div>
+    <div class="src panel"><div class="no">03</div><b>BMD</b><span>Temperature records, plus a sunshine publication.</span></div>
+    <div class="src panel"><div class="no">04</div><b>BWDB</b><span>River reference register connecting stations to rivers.</span></div>
+  </div>
+
+  <div class="flow panel">
+    <div class="panel-head"><span>Row funnel</span><span><b>source values → rows loaded</b></span></div>
+    <div class="flow-steps">
+      <div class="flow-step"><span class="flow-idx">01</span><span class="flow-name">values read</span><b>3,448,470</b></div>
+      <div class="flow-step"><span class="flow-idx">02</span><span class="flow-name">rows offered</span><b>791,701</b></div>
+      <div class="flow-step last"><span class="flow-idx">03</span><span class="flow-name">rows loaded</span><b>730,324</b></div>
+    </div>
+  </div>
+
+  <p class="note">Daily readings, monthly tables, fiscal-year totals, station names and district labels all had to meet in one schema. Other publishers' files were reviewed too; each excluded file has a recorded reason.</p>
+  <div class="foot"><span>3,448,470 source values read · 62 active source blocks</span><span>02 / 07</span></div>
+</section></div></div>
+              <span class="poster-zoom">Open poster</span>
+            </div>
+            <div class="poster-cap">
+              <div class="poster-cap-top"><span class="poster-index">02 / 07</span></div>
+              <h3>Source register &amp; funnel</h3>
+              <p>62 active blocks; 3,448,470 values read, 791,701 rows offered, 730,324 loaded.</p>
+              <p class="poster-fix"><b>Fix:</b> four source organisations, not four “definitions”; BWDB is a river register.</p>
+            </div>
+          </article>
+
+          <article class="poster-slide" data-poster-slide data-title="Normalization receipt: from raw sheets to BCNF" data-caption="From raw sheets to BCNF with a receipt at every stage. The two safety valves stay on record: 39,591 displaced source values and 56 quarantined rows or values." data-note="<strong>Precision.</strong> The 39,591 displaced values split into 2,446 rounding differences and 37,145 substantive disagreements. The poster’s 39,591 and 56 are verified; the split is the useful detail behind the headline.">
+            <div class="poster-open" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open poster 3: normalization receipt">
+              <div class="poster-frame"><div class="poster-canvas" aria-hidden="true"><section class="slide s3" data-slide="3">
+  <div class="masthead">
+    <div>02 · Normalization</div>
+    <div class="mid">DBMS_Project / Receipt Chain</div>
+    <div class="right">Sheet 03 / 07</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">0NF → 1NF → 2NF → 3NF → BCNF</div>
+    <h2>From raw sheets to BCNF.<br><span class="lime">A receipt at every stage.</span></h2>
+  </div>
+
+  <div class="stages">
+    <div class="stage panel"><div class="tag">0NF</div><div><b>Source tables and registers</b><span>62 active source blocks. 3,448,470 values read.</span></div><div class="seq">01 / 05</div></div>
+    <div class="stage panel"><div class="tag">1NF</div><div><b>Atomic values</b><span>Repeating groups split; one value in each cell.</span></div><div class="seq">02 / 05</div></div>
+    <div class="stage panel"><div class="tag">2NF</div><div><b>Partial dependencies removed</b><span>Non-key fields depend on the whole key.</span></div><div class="seq">03 / 05</div></div>
+    <div class="stage panel"><div class="tag">3NF</div><div><b>Transitive dependencies removed</b><span>Non-key fields depend only on keys.</span></div><div class="seq">04 / 05</div></div>
+    <div class="stage panel bcnf"><div class="tag">BCNF</div><div><b>Every determinant is a candidate key</b><span>Final schema: 21 tables, loaded into SQLite.</span></div><div class="seq">05 / 05</div></div>
+  </div>
+
+  <div class="receipts">
+    <div class="receipt panel"><b>39,591</b><strong>displaced source values</strong><span>Competing values not loaded, kept in the conflicts register.</span></div>
+    <div class="receipt panel warn"><b>56</b><strong>rows or values quarantined</strong><span>Recorded with a reason instead of forced into the schema.</span></div>
+  </div>
+
+  <div class="foot"><span>CSV at every stage + full traceability</span><span>03 / 07</span></div>
+</section></div></div>
+              <span class="poster-zoom">Open poster</span>
+            </div>
+            <div class="poster-cap">
+              <div class="poster-cap-top"><span class="poster-index">03 / 07</span></div>
+              <h3>Normalization receipt</h3>
+              <p>0NF → BCNF, with a receipt at every stage: 39,591 displaced values and 56 quarantined rows or values.</p>
+              <p class="poster-fix"><b>Precision:</b> 39,591 = 2,446 rounding + 37,145 substantive.</p>
+            </div>
+          </article>
+
+          <article class="poster-slide" data-poster-slide data-title="Schema atlas: a simplified domain map" data-caption="A simplified domain map of the 21 tables: time keys, climate observations, water, and forest/industry. It is a map, not the full ERD." data-note="<strong>Count check.</strong> The full schema has 28 foreign-key constraints: time 4, climate 15, water 3, forest and industry 6. The poster’s climate panel says 16 and its panel counts add to 29. Treat the panel labels as illustrative; use the full ERD and <code>schema.sql</code> as authoritative.">
+            <div class="poster-open" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open poster 4: schema atlas">
+              <div class="poster-frame"><div class="poster-canvas" aria-hidden="true"><section class="slide s4" data-slide="4">
+  <div class="masthead">
+    <div>03 · Schema map</div>
+    <div class="mid">DBMS_Project / Schema Atlas</div>
+    <div class="right">Sheet 04 / 07</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">21 tables · 28 foreign keys · 2 views</div>
+    <h2>21 tables. 28 relationships.<br><span class="lime">One map.</span></h2>
+  </div>
+
+  <div class="map">
+    <div class="panel time-panel">
+      <div class="panel-head"><span>A / Time keys</span><span><b>4 tables · 4 foreign keys</b></span></div>
+      <div class="row" style="margin-top:10px">
+        <div class="box time">Year_Time</div><div class="arr">→</div>
+        <div class="box time">Month_Time</div><div class="arr">→</div>
+        <div class="box time">Day_Time</div>
+        <div class="sub" style="margin:0 0 0 12px;font-size:15px">Daily, monthly and fiscal-period grains stay distinct.</div>
+      </div>
+      <div class="branch">
+        <div class="box soft">Year_Time</div><div class="arr">→</div><div class="box soft">Fiscal_Year</div>
+        <span>Start_Year and End_Year each reference Year_Time</span>
+      </div>
+    </div>
+
+    <div class="panel climate">
+      <div class="panel-head"><span>B / Climate observations</span><span><b>9 tables · 16 foreign keys</b></span></div>
+      <div class="row" style="margin-top:9px">
+        <div class="box soft">District</div><div class="arr">→</div>
+        <div class="box hub">Station</div>
+        <span class="sub" style="margin:0 0 0 6px;font-size:14px">station hub · Station_Name PK · District_Name FK</span>
+      </div>
+      <div class="records">
+        <div class="box time">Temperature_Record</div>
+        <div class="box time">Humidity_Record</div>
+        <div class="box time">Rainfall_Record</div>
+        <div class="box time">Wind_Record</div>
+        <div class="box time">Climatic_Event_Record</div>
+        <div class="box">Sunshine_Record</div>
+        <div class="box">Radiation_Record</div>
+      </div>
+      <div class="sub"><b>Station_Name FK</b> in all 7 record tables · <b>Month_Time (Year, Month)</b> feeds the 5 lime-outlined monthly records · <b>Day_Time (Year, Month, Day)</b> feeds Sunshine_Record and Radiation_Record.</div>
+      <div class="branch"><span>Station → District</span><span>·</span><span>7 records → Station</span><span>·</span><span>5 records → Month_Time</span><span>·</span><span>2 records → Day_Time</span></div>
+    </div>
+
+    <div class="two">
+      <div class="panel water">
+        <div class="panel-head"><span>C / Water</span><span><b>3 tables · 3 foreign keys</b></span></div>
+        <div class="flowgroup">
+          <div class="row">
+            <div class="box soft">River</div><div class="arr">→</div>
+            <div class="box">River_Station</div><div class="arr">→</div>
+            <div class="box hub">Water_Quality</div>
+          </div>
+          <div class="branch" style="margin-top:0"><div class="box soft">Year_Time</div><div class="arr">→</div><div class="box">Water_Quality</div></div>
+        </div>
+        <div class="sub" style="padding-top:10px"><b>417 rivers · 321 river–station pairs</b><br>River_Station.River_Name → River · Water_Quality.WQ_Station_Name → River_Station · Water_Quality.Year → Year_Time.</div>
+      </div>
+      <div class="panel forest">
+        <div class="panel-head"><span>D / Forest &amp; industry</span><span><b>3 tables + 3 references</b></span></div>
+        <div class="fk-list">
+          <div class="fk-row"><div class="what">Forest_Area_Record · FK to</div><div class="refs"><b>Fiscal_Year</b> (Start_Year, End_Year) · <b>District</b> (District_Name)</div></div>
+          <div class="fk-row"><div class="what">Type_Of_Establishments · FK to</div><div class="refs"><b>Fiscal_Year</b> (Start_Year, End_Year) · <b>Size</b> (Size_Name)</div></div>
+          <div class="fk-row"><div class="what">Industry_Usage · FK to</div><div class="refs"><b>Fiscal_Year</b> (Start_Year, End_Year) · <b>Industry_Type</b> (Industry_Name)</div></div>
+        </div>
+        <div class="sub" style="margin-top:auto;padding-top:10px">Fiscal_Year joins all three tables. Reference tables: Size, Industry_Type, District.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats statsbar">
+    <div class="stat"><b>21</b><span>tables</span></div>
+    <div class="stat"><b>28</b><span>foreign keys</span></div>
+    <div class="stat"><b>2</b><span>views</span></div>
+    <div class="stat"><b>0</b><span>FK violations</span></div>
+  </div>
+  <div class="foot"><span>Simplified map · full ERD in repo</span><span>04 / 07</span></div>
+</section></div></div>
+              <span class="poster-zoom">Open poster</span>
+            </div>
+            <div class="poster-cap">
+              <div class="poster-cap-top"><span class="poster-index">04 / 07</span></div>
+              <h3>Schema atlas</h3>
+              <p>A simplified map of the 21 tables across time, climate, water, forest and industry.</p>
+              <p class="poster-fix"><b>Count check:</b> its panel FK counts add to 29; the verified split is 4 + 15 + 3 + 6 = 28.</p>
+            </div>
+          </article>
+
+          <article class="poster-slide" data-poster-slide data-title="Exclusion ledger: not every value made it in" data-caption="Not every value made it in. We kept the receipts: 39,591 displaced source values, 56 quarantined rows or values, 40 stations without a published district mapping. Weather precedence runs BMD → BRRI → BBS; monthly derivation rules turn daily readings into the approved grain." data-note="<strong>Verified.</strong> The database confirms 40 of 56 stations have no district mapping (16 do). The precedence order and monthly rules match <code>DATA_REVIEW.md</code> and the report’s ETL chapter.">
+            <div class="poster-open" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open poster 5: exclusion ledger">
+              <div class="poster-frame"><div class="poster-canvas" aria-hidden="true"><section class="slide s5" data-slide="5">
+  <div class="masthead">
+    <div>04 · Data quality</div>
+    <div class="mid">DBMS_Project / Exclusion Ledger</div>
+    <div class="right">Sheet 05 / 07</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">Exclusion ledger · kept with reason</div>
+    <h2>Not every value made it in.<br><span class="lime">We kept the receipts.</span></h2>
+  </div>
+
+  <div class="body">
+    <div class="metrics">
+      <div class="metric panel"><div class="no">01 / CONFLICTS</div><b>39,591</b><strong>displaced source values</strong><span>Competing values not loaded, kept in the conflicts register.</span></div>
+      <div class="metric panel warn"><div class="no">02 / QUARANTINE</div><b>56</b><strong>rows or values quarantined</strong><span>Recorded with a reason instead of forced into the schema.</span></div>
+      <div class="metric panel info"><div class="no">03 / UNMAPPED</div><b>40</b><strong>stations without a published district mapping</strong><span>Left unmapped rather than guessed.</span></div>
+    </div>
+
+    <div class="rule panel">
+      <div class="rule-label">Precedence when weather values disagree</div>
+      <div class="precedence">
+        <span class="lead">Use the first source that carries the value:</span>
+        <span class="prec top">BMD</span><span class="prec-arrow">→</span>
+        <span class="prec">BRRI</span><span class="prec-arrow">→</span>
+        <span class="prec">BBS</span>
+      </div>
+    </div>
+
+    <div class="rule panel">
+      <div class="rule-label">Monthly rules</div>
+      <div class="monthly">
+        <div class="month-item"><span>Daily temperature</span><b>→ monthly max / min</b></div>
+        <div class="month-item"><span>Rainfall</span><b>→ monthly sum</b></div>
+        <div class="month-item"><span>Humidity</span><b>→ monthly average</b></div>
+        <div class="month-item"><span>Sunshine</span><b>→ stays daily</b></div>
+      </div>
+    </div>
+
+    <div class="closing panel">
+      <b>730,324</b>
+      <p>Every excluded file and value has a written reason. That record is what made the final 730,324 rows defensible.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>Data review + exclusion register in repo</span><span>05 / 07</span></div>
+</section></div></div>
+              <span class="poster-zoom">Open poster</span>
+            </div>
+            <div class="poster-cap">
+              <div class="poster-cap-top"><span class="poster-index">05 / 07</span></div>
+              <h3>Exclusion ledger</h3>
+              <p>39,591 displaced, 56 quarantined, 40 unmapped; precedence BMD → BRRI → BBS; monthly rules.</p>
+            </div>
+          </article>
+
+          <article class="poster-slide" data-poster-slide data-title="Build receipt: the database is already built" data-caption="Already built, checked in one command, and queryable immediately. Coverage runs 1948–2024, with 35 districts, 56 stations and 417 rivers; a MySQL/MariaDB clone is included." data-note="<strong>Note.</strong> “Two engines” means the committed SQLite file plus the separate MySQL/MariaDB clone. The verification command shown on the poster checks the SQLite database.">
+            <div class="poster-open" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open poster 6: build receipt">
+              <div class="poster-frame"><div class="poster-canvas" aria-hidden="true"><section class="slide s6" data-slide="6">
+  <div class="masthead">
+    <div>05 · The artifact</div>
+    <div class="mid">DBMS_Project / Build Receipt</div>
+    <div class="right">Sheet 06 / 07</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">Already loaded · one-command check</div>
+    <h2>The database is<br><span class="lime">already built.</span></h2>
+    <p class="sub">Clone the repo, run one check, and query it. SQLite is committed; a MySQL/MariaDB clone is included.</p>
+  </div>
+
+  <div class="term panel">
+    <div class="term-bar">
+      <span style="display:flex;align-items:center;gap:8px"><span class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span> DBMS_Project / verify</span>
+      <span>Documented check from README.md</span>
+    </div>
+    <pre><span class="cmd">$ python3 -B -m schema.scripts.setup.verify_database</span>
+<span class="ok">Database check passed.</span>
+Checked 21 tables, 28 relationships, 2 views, and
+730,324 rows.</pre>
+  </div>
+
+  <div class="features">
+    <div class="feat panel"><b>Already loaded</b><span>21 final relation sizes total 730,324 rows.</span></div>
+    <div class="feat panel"><b>Two engines</b><span>SQLite file + MySQL/MariaDB clone.</span></div>
+    <div class="feat panel"><b>One-command setup</b><span>Windows .bat and Linux/WSL .sh launchers.</span></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>1948–2024</b><span>loaded coverage</span></div>
+    <div class="stat"><b>35</b><span>districts</span></div>
+    <div class="stat"><b>56</b><span>stations</span></div>
+    <div class="stat"><b>417</b><span>rivers</span></div>
+  </div>
+
+  <div class="linkbar panel">
+    <span>Repository</span>
+    <b>github.com/sheikhti1205/DBMS_Project</b>
+  </div>
+
+  <div class="foot"><span>Loaded coverage: 1948–2024</span><span>06 / 07</span></div>
+</section></div></div>
+              <span class="poster-zoom">Open poster</span>
+            </div>
+            <div class="poster-cap">
+              <div class="poster-cap-top"><span class="poster-index">06 / 07</span></div>
+              <h3>Build receipt</h3>
+              <p>Already loaded and checked in one command: 21 tables, 28 relationships, 730,324 rows; coverage 1948–2024.</p>
+            </div>
+          </article>
+
+          <article class="poster-slide" data-poster-slide data-title="Team roster: built by four students" data-caption="Built by four students, reviewed at every step. The roles show primary ownership; the group reviewed and revised the work together." data-note="<strong>Attribution.</strong> Roles match the report’s collaboration chapter, including Sheikh Tawsif Bin Aftab’s Team Lead and Scrum Master roles, Trello board, extraction, database implementation and competency queries. All four teammates agreed to be named and shown with these posters.">
+            <div class="poster-open" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Open poster 7: team roster">
+              <div class="poster-frame"><div class="poster-canvas" aria-hidden="true"><section class="slide s7" data-slide="7">
+  <div class="masthead">
+    <div>06 · Team</div>
+    <div class="mid">DBMS_Project / Team Roster</div>
+    <div class="right">Sheet 07 / 07</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">ByteForge · Group 07</div>
+    <h2>Built by four students.<br><span class="lime">Reviewed at every step.</span></h2>
+  </div>
+
+  <div class="roster">
+    <div class="member panel">
+      <div class="idx">01</div>
+      <div><div class="name">Sheikh Tawsif Bin Aftab</div><div class="role">Team lead &amp; Scrum Master; Trello board; extraction; database implementation; competency queries.</div></div>
+    </div>
+    <div class="member panel">
+      <div class="idx">02</div>
+      <div><div class="name">Sanjida Mahi</div><div class="role">Source review; ERD preparation and revision; verification; normalization to BCNF.</div></div>
+    </div>
+    <div class="member panel">
+      <div class="idx">03</div>
+      <div><div class="name">Syed Mehraz Monwar</div><div class="role">Data discovery; documentation; report structure; drawing; review; verification.</div></div>
+    </div>
+    <div class="member panel">
+      <div class="idx">04</div>
+      <div><div class="name">Safwan Ahmed Rayed</div><div class="role">Data discovery; data extraction; ERD preparation; verification; normalization; documentation.</div></div>
+    </div>
+  </div>
+
+  <div class="course panel">
+    <div>
+      <b>ByteForge · Group 07</b>
+      <span>Database Systems Lab · University of Chittagong · August 2026<br>Supervisor: Prof. Dr. Rudra Pratap Deb Nath</span>
+    </div>
+    <div class="repo">github.com/sheikhti1205<br>/DBMS_Project</div>
+  </div>
+
+  <p class="note">Course project · April–August 2026 · Roles show primary ownership; the group reviewed and revised the work together.</p>
+  <div class="foot"><span>Roles from the project report</span><span>07 / 07</span></div>
+</section></div></div>
+              <span class="poster-zoom">Open poster</span>
+            </div>
+            <div class="poster-cap">
+              <div class="poster-cap-top"><span class="poster-index">07 / 07</span></div>
+              <h3>Team roster</h3>
+              <p>Built by four students; primary ownership areas, reviewed and revised together.</p>
+              <p class="poster-fix"><b>Attribution:</b> all four teammates agreed to be named and shown with these posters.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="poster-dots" data-poster-dots role="group" aria-label="Jump to poster"></div>
+    </div>
+  </section>
+
+  <!-- ================= 05 Team ================= -->
+  <div class="wrap">
+    <section class="case-body reveal" id="team">
+      <div class="case-aside"><span class="num">05</span><h2>Team &amp; contribution</h2></div>
+      <div class="prose prose--wide">
+        <p>We built this as <strong>ByteForge, Group 07</strong> — four students sharing discovery, extraction, ERD review, normalization and verification. The roles below show primary ownership, not separate silos: a schema change sent work back through extraction, loading, queries and the report.</p>
+
+        <div class="member-grid">
+          <div class="member-card">
+            <div class="member-top"><strong>Sheikh Tawsif Bin Aftab</strong><span class="member-tag">Team Lead · Scrum Master</span></div>
+            <p class="member-role"><b>Primary ownership:</b> team coordination, extraction, schema implementation, deployment, maintenance and verification.</p>
+            <p class="member-extra">Maintained the Trello board and prepared the competency queries (report, Collaboration).</p>
+          </div>
+          <div class="member-card">
+            <div class="member-top"><strong>Syed Mehraz Monwar</strong><span class="member-tag">Documentation · Review</span></div>
+            <p class="member-role"><b>Primary ownership:</b> documentation, report structure, drawing, review and verification.</p>
+            <p class="member-extra">Also contributed to data discovery and the shared report and diagram work.</p>
+          </div>
+          <div class="member-card">
+            <div class="member-top"><strong>Safwan Ahmed Rayed</strong><span class="member-tag">Sources · Modelling</span></div>
+            <p class="member-role"><b>Primary ownership:</b> source collection, ER modelling, normalization and documentation.</p>
+            <p class="member-extra">Worked alongside Sheikh Tawsif during data extraction and supported ERD preparation and verification.</p>
+          </div>
+          <div class="member-card">
+            <div class="member-top"><strong>Sanjida Mahi</strong><span class="member-tag">ERD · Normalization</span></div>
+            <p class="member-role"><b>Primary ownership:</b> source review, normalization, final ERD and verification.</p>
+            <p class="member-extra">Prepared and revised the ERD, checked the model after major changes, and worked through normalization to BCNF.</p>
+          </div>
+        </div>
+
+        <div class="contribution">
+          <span class="mono">My contribution</span>
+          <h3>Sheikh Tawsif Bin Aftab</h3>
+          <p>My primary areas were team coordination, extraction, schema implementation, deployment, maintenance and verification. In practice that meant helping turn the selected sources into extracted blocks, implementing and testing the SQLite database against the approved ERD, and preparing the competency queries.</p>
+          <p>The ERD, normalization, report and final verification were shared team work. We reviewed and revised one another’s outputs rather than treating any section as one person’s private deliverable.</p>
+        </div>
+
+        <div class="consent-note">
+          <strong>Attribution note.</strong> Names and roles follow the project report and poster set. All four teammates agreed to be named and shown in this case study.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 06 Limits ================= -->
+  <div class="wrap">
+    <section class="case-body reveal" id="limits">
+      <div class="case-aside"><span class="num">06</span><h2>Where it falls short</h2></div>
+      <div class="prose prose--wide">
+        <h3>Where the dataset falls short</h3>
+        <ul class="limits-list">
+          <li><b>Not a live service</b><span>It is a course project and a fixed snapshot. The delivered database covers 1948–2024 and is not continuously updated.</span></li>
+          <li><b>Uneven coverage</b><span>40 of 56 climate stations lack a published district mapping; BMD’s two sunshine blocks could not be loaded because the source gives no usable station identity; the retained industry source contains one category.</span></li>
+          <li><b>Evidence kept</b><span>The 39,591 displaced values and 56 quarantined rows or values are not deleted; they stay in the project’s conflict and quarantine registers with reasons.</span></li>
+          <li><b>Scoped comparison</b><span>The report’s comparison with Group-08 covers the materials inspected at the time. No executable Group-08 database was available there, so the report assigns it no row counts or integrity results.</span></li>
+        </ul>
+
+        <details class="disclosure">
+          <summary><span>How the work was done</span><span class="disclosure-meta">Disclosure</span></summary>
+          <div class="disclosure-body">
+            <p>We used LLM tools for source-search assistance, transcription, wording review, and troubleshooting with LaTeX, Python and SQL. The report says so, and it belongs here too. Model outputs were checked against project files and the SQLite database; the retained sources and the database remained the basis for factual claims.</p>
+          </div>
+        </details>
+
+        <details class="disclosure">
+          <summary><span>Behind the numbers</span><span class="disclosure-meta">Provenance</span></summary>
+          <div class="disclosure-body">
+            <ul class="provenance">
+              <li><b>Authority.</b> <code>ERD/Final_ERD.png</code> and <code>report/assets/Final_ERD.png</code> are byte-identical copies (same SHA-256). The editable source is <code>report/assets/Grp-07_Environment_ERD.excalidraw</code>; its scene elements were last updated on 4 September 2026.</li>
+              <li><b>Older share link.</b> The Excalidraw URL beginning <code>#json=Yg8i58…</code> was decrypted read-only on 19 December 2026. It contains an older 298-element scene, last edited on 20 August 2026, with earlier labels such as “Station Name” and “Station_Name” mixed together. It was not edited and is not used for this map.</li>
+              <li><b>This page.</b> The schema map is live SVG redrawn from the repository ERD, <code>report/assets/Grp-07_Environment_ERD.excalidraw</code> — the editable source beside the final report — not from the poster. Every row count and column comes from the delivered SQLite database. The “Compare export” control overlays the committed <code>ERD/Final_ERD.png</code> so you can check the alignment in the same coordinate space.</li>
+              <li><b>Numbers.</b> 21 tables, 28 foreign-key constraints, 2 views, 730,324 rows, 0 FK violations, 16 mapped districts and 40 unmapped stations come from a read-only check of <code>schema/environment.db</code> on 19 December 2026. Funnel and ledger counts come from the report and <code>normalization/STATISTICS.md</code>, <code>DATA_REVIEW.md</code> and <code>DATA_QUALITY_LOG.md</code>.</li>
+              <li><b>Poster corrections.</b> The seven poster notes mark every place where the artwork’s wording or panel counts differ from the report or verified schema — including the “four definitions” line and the schema atlas panel totals.</li>
+            </ul>
+          </div>
+        </details>
+
+        <div class="link-row">
+          <a class="btn btn-ghost btn-sm" href="https://github.com/sheikhti1205/DBMS_Project" rel="noopener">Repository <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+          <a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1KjoO2aXPX3MEvbx64_3Viq4KVtmV7cKm/view?usp=sharing" rel="noopener">Final report PDF <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/sheikhti1205/DBMS_Project/blob/main/schema/sql/schema.sql" rel="noopener">schema.sql <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/sheikhti1205/DBMS_Project/blob/main/normalization/DATA_REVIEW.md" rel="noopener">DATA_REVIEW.md <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <p class="footer-brand">Sheikh Tawsif Bin Aftab</p>
+        <p class="footer-tag">Product-minded software developer. Web, Android, backend and embedded systems.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3>Elsewhere</h3>
+          <a href="https://github.com/sheikhti1205" rel="me noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/sheikh-tawsif-bin-aftab-6204853bb/" rel="me noopener">LinkedIn</a>
+          <a href="mailto:sheikhti1205@outlook.com">Email</a>
+        </div>
+        <div class="footer-col">
+          <h3>Site</h3>
+          <a href="/work/">Work</a>
+          <a href="/notes/">Notes</a>
+          <a href="/resume.html">Résumé</a>
+        </div>
+        <div class="footer-col">
+          <h3>Status</h3>
+          <span style="font-size:13.5px;color:var(--text-2)">Open to internships</span>
+          <span style="font-size:13.5px;color:var(--text-2)">Chattogram, Bangladesh</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Sheikh Tawsif Bin Aftab</span>
+      <span>Static HTML, CSS and JavaScript · no trackers</span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="poster-dialog" data-poster-dialog aria-labelledby="poster-dialog-title">
+  <div class="poster-dialog-inner">
+    <button class="dialog-close" type="button" data-poster-close aria-label="Close poster">×</button>
+    <button class="dialog-nav dialog-nav--prev" type="button" data-poster-dialog-prev aria-label="Previous poster">‹</button>
+    <button class="dialog-nav dialog-nav--next" type="button" data-poster-dialog-next aria-label="Next poster">›</button>
+    <div class="dialog-image-wrap">
+      <div class="poster-frame poster-frame--dialog" data-poster-dialog-frame>
+        <div class="poster-canvas" data-poster-dialog-canvas></div>
+      </div>
+    </div>
+    <div class="dialog-copy">
+      <span class="dialog-count" data-poster-dialog-count>01 / 07</span>
+      <h3 id="poster-dialog-title" data-poster-dialog-title></h3>
+      <p data-poster-dialog-caption></p>
+      <p class="dialog-note" data-poster-dialog-note></p>
+    </div>
+  </div>
+</dialog>
+
+<script>window.DBMS_DATA = {"tables": {"Climatic_Event_Record": {"name": "Climatic_Event_Record", "group": "climate", "rows": 4006, "columns": [{"name": "Station_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": true}, {"name": "Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Month", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Thunderstorm", "type": "REAL", "notnull": false, "pk": false, "fk": false}, {"name": "Lightning", "type": "REAL", "notnull": false, "pk": false, "fk": false}], "outgoing": [{"target": "Month_Time", "from": ["Year", "Month"], "to": ["Year", "Month"]}, {"target": "Station", "from": ["Station_Name"], "to": ["Station_Name"]}], "incoming": []}, "Day_Time": {"name": "Day_Time", "group": "time", "rows": 23348, "columns": [{"name": "Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Month", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Day", "type": "INTEGER", "notnull": true, "pk": true, "fk": false}], "outgoing": [{"target": "Month_Time", "from": ["Year", "Month"], "to": ["Year", "Month"]}], "incoming": ["Radiation_Record", "Sunshine_Record"]}, "District": {"name": "District", "group": "land", "rows": 35, "columns": [{"name": "District_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": false}], "outgoing": [], "incoming": ["Forest_Area_Record", "Station"]}, "Fiscal_Year": {"name": "Fiscal_Year", "group": "time", "rows": 6, "columns": [{"name": "Start_Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "End_Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}], "outgoing": [{"target": "Year_Time", "from": ["End_Year"], "to": ["Year"]}, {"target": "Year_Time", "from": ["Start_Year"], "to": ["Year"]}], "incoming": ["Forest_Area_Record", "Industry_Usage", "Type_Of_Establishments"]}, "Forest_Area_Record": {"name": "Forest_Area_Record", "group": "land", "rows": 175, "columns": [{"name": "District_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": true}, {"name": "Fiscal_Start_Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Fiscal_End_Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Protected_Area", "type": "REAL", "notnull": false, "pk": false, "fk": false}, {"name": "Unclassed_State_Forest_FD_Acre", "type": "REAL", "notnull": false, "pk": false, "fk": false}, {"name": "Unclassed_State_Forest_Admin_Acre", "type": "REAL", "notnull": false, "pk": false, "fk": false}, {"name": "Reserved_Forest_Section_20_Acre", "type": "REAL", "notnull": false, "pk": false, "fk": false}, {"name": "Reserved_Forest_Section_4_6_Acre", "type": "REAL", "notnull": false, "pk": false, "fk": false}, {"name": "Acquired_Vested_Forest", "type": "REAL", "notnull": false, "pk": false, "fk": false}, {"name": "Total_Forest_FD_Acre", "type": "REAL", "notnull": false, "pk": false, "fk": false}, {"name": "Total_Forest_Land", "type": "REAL", "notnull": false, "pk": false, "fk": false}], "outgoing": [{"target": "Fiscal_Year", "from": ["Fiscal_Start_Year", "Fiscal_End_Year"], "to": ["Start_Year", "End_Year"]}, {"target": "District", "from": ["District_Name"], "to": ["District_Name"]}], "incoming": []}, "Humidity_Record": {"name": "Humidity_Record", "group": "climate", "rows": 25350, "columns": [{"name": "Station_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": true}, {"name": "Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Month", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Humidity", "type": "REAL", "notnull": false, "pk": false, "fk": false}], "outgoing": [{"target": "Month_Time", "from": ["Year", "Month"], "to": ["Year", "Month"]}, {"target": "Station", "from": ["Station_Name"], "to": ["Station_Name"]}], "incoming": []}, "Industry_Type": {"name": "Industry_Type", "group": "land", "rows": 1, "columns": [{"name": "Industry_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": false}], "outgoing": [], "incoming": ["Industry_Usage"]}, "Industry_Usage": {"name": "Industry_Usage", "group": "land", "rows": 3, "columns": [{"name": "Industry_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": true}, {"name": "Start_Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "End_Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Quantity", "type": "REAL", "notnull": false, "pk": false, "fk": false}, {"name": "Percentage", "type": "REAL", "notnull": false, "pk": false, "fk": false}], "outgoing": [{"target": "Fiscal_Year", "from": ["Start_Year", "End_Year"], "to": ["Start_Year", "End_Year"]}, {"target": "Industry_Type", "from": ["Industry_Name"], "to": ["Industry_Name"]}], "incoming": []}, "Month_Time": {"name": "Month_Time", "group": "time", "rows": 924, "columns": [{"name": "Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Month", "type": "INTEGER", "notnull": true, "pk": true, "fk": false}], "outgoing": [{"target": "Year_Time", "from": ["Year"], "to": ["Year"]}], "incoming": ["Climatic_Event_Record", "Day_Time", "Humidity_Record", "Rainfall_Record", "Temperature_Record", "Wind_Record"]}, "Radiation_Record": {"name": "Radiation_Record", "group": "climate", "rows": 62931, "columns": [{"name": "Station_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": true}, {"name": "Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Month", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Day", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Sample_No", "type": "INTEGER", "notnull": true, "pk": true, "fk": false}, {"name": "Radiation", "type": "REAL", "notnull": false, "pk": false, "fk": false}], "outgoing": [{"target": "Day_Time", "from": ["Year", "Month", "Day"], "to": ["Year", "Month", "Day"]}, {"target": "Station", "from": ["Station_Name"], "to": ["Station_Name"]}], "incoming": []}, "Rainfall_Record": {"name": "Rainfall_Record", "group": "climate", "rows": 25453, "columns": [{"name": "Station_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": true}, {"name": "Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Month", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Rainfall", "type": "REAL", "notnull": false, "pk": false, "fk": false}], "outgoing": [{"target": "Month_Time", "from": ["Year", "Month"], "to": ["Year", "Month"]}, {"target": "Station", "from": ["Station_Name"], "to": ["Station_Name"]}], "incoming": []}, "River": {"name": "River", "group": "water", "rows": 417, "columns": [{"name": "River_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": false}], "outgoing": [], "incoming": ["River_Station"]}, "River_Station": {"name": "River_Station", "group": "water", "rows": 321, "columns": [{"name": "WQ_Station_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": false}, {"name": "River_Name", "type": "TEXT", "notnull": true, "pk": false, "fk": true}], "outgoing": [{"target": "River", "from": ["River_Name"], "to": ["River_Name"]}], "incoming": ["Water_Quality"]}, "Size": {"name": "Size", "group": "land", "rows": 4, "columns": [{"name": "Size_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": false}], "outgoing": [], "incoming": ["Type_Of_Establishments"]}, "Station": {"name": "Station", "group": "climate", "rows": 56, "columns": [{"name": "Station_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": false}, {"name": "District_Name", "type": "TEXT", "notnull": false, "pk": false, "fk": true}], "outgoing": [{"target": "District", "from": ["District_Name"], "to": ["District_Name"]}], "incoming": ["Climatic_Event_Record", "Humidity_Record", "Radiation_Record", "Rainfall_Record", "Sunshine_Record", "Temperature_Record", "Wind_Record"]}, "Sunshine_Record": {"name": "Sunshine_Record", "group": "climate", "rows": 533140, "columns": [{"name": "Station_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": true}, {"name": "Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Month", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Day", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Sunshine_Hours", "type": "REAL", "notnull": false, "pk": false, "fk": false}], "outgoing": [{"target": "Day_Time", "from": ["Year", "Month", "Day"], "to": ["Year", "Month", "Day"]}, {"target": "Station", "from": ["Station_Name"], "to": ["Station_Name"]}], "incoming": []}, "Temperature_Record": {"name": "Temperature_Record", "group": "climate", "rows": 42295, "columns": [{"name": "Station_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": true}, {"name": "Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Month", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Type", "type": "TEXT", "notnull": true, "pk": true, "fk": false}, {"name": "Temp", "type": "REAL", "notnull": false, "pk": false, "fk": false}], "outgoing": [{"target": "Month_Time", "from": ["Year", "Month"], "to": ["Year", "Month"]}, {"target": "Station", "from": ["Station_Name"], "to": ["Station_Name"]}], "incoming": []}, "Type_Of_Establishments": {"name": "Type_Of_Establishments", "group": "land", "rows": 12, "columns": [{"name": "Size_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": true}, {"name": "Start_Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "End_Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Quantity", "type": "INTEGER", "notnull": false, "pk": false, "fk": false}, {"name": "Percentage", "type": "REAL", "notnull": false, "pk": false, "fk": false}], "outgoing": [{"target": "Fiscal_Year", "from": ["Start_Year", "End_Year"], "to": ["Start_Year", "End_Year"]}, {"target": "Size", "from": ["Size_Name"], "to": ["Size_Name"]}], "incoming": []}, "Water_Quality": {"name": "Water_Quality", "group": "water", "rows": 2327, "columns": [{"name": "WQ_Station_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": true}, {"name": "Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Parameter_Type", "type": "TEXT", "notnull": true, "pk": true, "fk": false}, {"name": "Value", "type": "REAL", "notnull": false, "pk": false, "fk": false}], "outgoing": [{"target": "Year_Time", "from": ["Year"], "to": ["Year"]}, {"target": "River_Station", "from": ["WQ_Station_Name"], "to": ["WQ_Station_Name"]}], "incoming": []}, "Wind_Record": {"name": "Wind_Record", "group": "climate", "rows": 9443, "columns": [{"name": "Station_Name", "type": "TEXT", "notnull": true, "pk": true, "fk": true}, {"name": "Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Month", "type": "INTEGER", "notnull": true, "pk": true, "fk": true}, {"name": "Type", "type": "TEXT", "notnull": true, "pk": true, "fk": false}, {"name": "Wind_Speed", "type": "REAL", "notnull": false, "pk": false, "fk": false}, {"name": "Direction", "type": "TEXT", "notnull": false, "pk": false, "fk": false}], "outgoing": [{"target": "Month_Time", "from": ["Year", "Month"], "to": ["Year", "Month"]}, {"target": "Station", "from": ["Station_Name"], "to": ["Station_Name"]}], "incoming": []}, "Year_Time": {"name": "Year_Time", "group": "time", "rows": 77, "columns": [{"name": "Year", "type": "INTEGER", "notnull": true, "pk": true, "fk": false}], "outgoing": [], "incoming": ["Fiscal_Year", "Month_Time", "Water_Quality"]}}, "groups": {"climate": ["Station", "Temperature_Record", "Humidity_Record", "Rainfall_Record", "Wind_Record", "Climatic_Event_Record", "Sunshine_Record", "Radiation_Record"], "time": ["Year_Time", "Month_Time", "Day_Time", "Fiscal_Year"], "water": ["River", "River_Station", "Water_Quality"], "land": ["District", "Forest_Area_Record", "Industry_Type", "Industry_Usage", "Type_Of_Establishments", "Size"]}, "meta": {"bounds": {"minX": -771.4562751421729, "minY": -1046.2550561414464, "maxX": 1358.0859325256156, "maxY": 668.1669786017076}, "layout": {"Station": {"x": 1948.9393283769982, "y": 1360.129988894222, "width": 371.00189251567576, "height": 270.5517736182323}, "Humidity_Record": {"x": 2732.966932082872, "y": 1441.8132665145627, "width": 316.14930716054914, "height": 334.0046834981567}, "Wind_Record": {"x": 873.0662288750651, "y": 1256.4584566669396, "width": 326.8926432350312, "height": 345.35477816545097}, "Temperature_Record": {"x": 1367.9222765072711, "y": 918.5218052022684, "width": 339.6632303564321, "height": 358.8466182959215}, "Sunshine_Record": {"x": 1959.1528741982927, "y": 456.6042877694926, "width": 341.8580807663925, "height": 361.16542874370884}, "Rainfall_Record": {"x": 1280.2180505718952, "y": 1463.293808333636, "width": 336.17572239102384, "height": 355.1621440054497}, "Month_Time": {"x": 1728.552631392436, "y": 1851.2262040184337, "width": 237.69237967553207, "height": 251.11669152933877}, "District": {"x": 3554.553849698119, "y": 1255.221066408612, "width": 389.44114108092384, "height": 411.4358694508835}, "Radiation_Record": {"x": 2560.83681518282, "y": 855.3611937737447, "width": 319.1554971502459, "height": 337.1806560949718}, "Climatic_Event_Record": {"x": 2310.6668841377887, "y": 1784.448909052995, "width": 304.37952610388453, "height": 321.570172627388}, "Forest_Area_Record": {"x": 3076.533422457324, "y": 1778.0476837352298, "width": 320.9247714757475, "height": 339.0498549125117}, "Year_Time": {"x": 2427.162779836983, "y": 2558.6805785930583, "width": 202.0123224208955, "height": 213.42150776453911}, "Day_Time": {"x": 280.89487824258435, "y": 2730.369426795227, "width": 234.7071130729371, "height": 247.96282402378392}, "Water_Quality": {"x": 2070.597909875515, "y": 2908.01628022703, "width": 202.0123224208955, "height": 213.42150776453911}, "River_Station": {"x": 1393.3536110812677, "y": 2905.9275098399467, "width": 202.0123224208955, "height": 213.42150776453911}, "River": {"x": 782.5420524845885, "y": 2913.7333162021378, "width": 202.0123224208955, "height": 213.42150776453911}, "Fiscal_Year": {"x": 3038.7345127828034, "y": 2557.4878723545644, "width": 202.0123224208955, "height": 213.42150776453911}, "Industry_Usage": {"x": 3815.038602091208, "y": 2549.383731388918, "width": 359.3473721118738, "height": 379.64247451970374}, "Type_Of_Establishments": {"x": 3034.09412926087, "y": 3104.386101666412, "width": 265.6127112010219, "height": 280.613898333588}, "Industry_Type": {"x": 3819.7101800079445, "y": 2129.419362587137, "width": 220.33589506970083, "height": 151.6739000971732}, "Size": {"x": 3748.545902046046, "y": 3155.286389513397, "width": 192.96490327443962, "height": 147.5373397592403}}, "width": 4200, "height": 3405, "rels": [{"id": "rel-1", "diamond": "K5yxFQV5irKReh2tSo2yZ", "tables": ["Humidity_Record", "Station"], "label": "Station Monitors Humidity"}, {"id": "rel-2", "diamond": "sT-wNognBygNsUmMCGn9s", "tables": ["Station", "Wind_Record"], "label": "Station Monitors Wind"}, {"id": "rel-3", "diamond": "18SSLocJpenbvL6ou1CWG", "tables": ["District", "Station"], "label": "Has station"}, {"id": "rel-4", "diamond": "5R8OouKPvgkLsyqGQDQzB", "tables": ["Rainfall_Record", "Station"], "label": "Station Monitors Rainfall"}, {"id": "rel-5", "diamond": "Oxa3UGWKI8nRcVG3qS_-E", "tables": ["Radiation_Record", "Station"], "label": "Station Monitors Radiation"}, {"id": "rel-6", "diamond": "0fhXHn8iPlkBWnzVLHeiN", "tables": ["Climatic_Event_Record", "Station"], "label": "Station Monitors climate"}, {"id": "rel-7", "diamond": "T5upNCgMqyGkbkBhGwzkV", "tables": ["Station", "Temperature_Record"], "label": "Station Monitors Temperature"}, {"id": "rel-8", "diamond": "TC5MPYWlFdXKzk2SkSOl_", "tables": ["Station", "Sunshine_Record"], "label": "Station Monitors sunshine"}, {"id": "rel-9", "diamond": "tpou17rhr4HQGXaOD2FD_", "tables": ["Climatic_Event_Record", "Month_Time"], "label": "Time Associates Climate"}, {"id": "rel-10", "diamond": "NyK8rTNhd7fr3BX0gfjiQ", "tables": ["Day_Time", "Radiation_Record"], "label": "Time Associates Radiation"}, {"id": "rel-11", "diamond": "dNqrt_kOSPZaH2dIvymRO", "tables": ["Humidity_Record", "Month_Time"], "label": "Time Associates Humidity"}, {"id": "rel-12", "diamond": "bkPOWD4T5ypWd_U_bu647", "tables": ["Month_Time", "Temperature_Record"], "label": "Time Associates Temperature"}, {"id": "rel-13", "diamond": "g6wPZbbaqnrKszBf6Ivo9", "tables": ["Month_Time", "Wind_Record"], "label": "Time Associates Wind"}, {"id": "rel-14", "diamond": "96GhuUrYyeNUdk04VbcFh", "tables": ["Day_Time", "Sunshine_Record"], "label": "Time Associates Sunshine"}, {"id": "rel-15", "diamond": "xtTgn_bWYS_P9wLY0C612", "tables": ["Month_Time", "Rainfall_Record"], "label": "Time Associates Rainfall"}, {"id": "rel-16", "diamond": "d1TgNakvUAawCPhyqyPmb", "tables": ["District", "Forest_Area_Record"], "label": "Has Forest Area Record"}, {"id": "rel-17", "diamond": "vWP2NCs_3T4Ps0e0WqjTq", "tables": ["Fiscal_Year", "Forest_Area_Record"], "label": "Time Associates Forest Area"}, {"id": "rel-18", "diamond": "4FDsbJDnFSxSnypW5RV4V", "tables": ["Day_Time", "Month_Time"], "label": "has day time"}, {"id": "rel-19", "diamond": "mfqVNRI1h8_YUNuBb6ihl", "tables": ["Month_Time", "Year_Time"], "label": "has month time"}, {"id": "rel-20", "diamond": "sHFmtBIddRbwcfWJi716u", "tables": ["Water_Quality", "Year_Time"], "label": "Time Associates water quality"}, {"id": "rel-21", "diamond": "s61YNjsFoWc2eIW5ZXlRO", "tables": ["River_Station", "Water_Quality"], "label": "Station Monitors water quality"}, {"id": "rel-22", "diamond": "8iVIo5zK0qdsNoC2f33aP", "tables": ["River", "River_Station"], "label": "River has station"}, {"id": "rel-23", "diamond": "BPmBtQEeR8-aUeSdVuvdX", "tables": ["Fiscal_Year", "Year_Time"], "label": "Forms"}, {"id": "rel-24", "diamond": "CtimXlVo0S_CtyXJ_XNPc", "tables": ["Fiscal_Year", "Type_Of_Establishments"], "label": "Quantifies"}, {"id": "rel-25", "diamond": "aupZk4HGlSLtUmu4uUKvO", "tables": ["Fiscal_Year", "Industry_Usage"], "label": "measures"}, {"id": "rel-26", "diamond": "R3xG2lo8MGrmaCMHtSGVY", "tables": ["Industry_Type", "Industry_Usage"], "label": "Tracked by"}, {"id": "rel-27", "diamond": "hwHQ16Dt-jQllPo2UPBRD", "tables": ["Size", "Type_Of_Establishments"], "label": "Categorized by"}], "counts": {"elements": 296, "texts": 121, "rectangles": 21, "diamonds": 27, "relationships": 27, "last_updated": 1788538206002, "updated_iso": "2026-09-04"}}, "view": {"width": 4200, "height": 3405}};</script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/dbms.js" defer></script>
+</body>
+</html>

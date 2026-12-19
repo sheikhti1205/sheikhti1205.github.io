@@ -15,14 +15,20 @@ work/reifold.html             case study
 work/lnotes.html              case study
 work/minutemeadow.html        case study
 work/ai-desk-assistant.html   case study
+work/dbms.html                case study: interactive schema map, ledger and posters
 notes/index.html              engineering notes index
 notes/*.html                  individual notes
 resume.html                   one-page résumé with print styles
 404.html                      not-found page
 assets/css/site.css           design tokens, themes and layout
+assets/css/dbms.css           DBMS case study exhibit layer
+assets/css/posters.css        embedded HTML poster typography
 assets/js/site.js             theme switch, navigation, carousel, catalogue filters
+assets/js/dbms.js             DBMS schema map, table navigator, tour, compare and posters
 assets/icons/sprite.svg       interface icon sprite (Tabler-style outline set)
+assets/fonts/                 self-hosted poster fonts with OFL licences
 assets/img/                   project marks
+assets/erd-original.png       source ERD export for the compare wipe
 data/projects.json            generated catalogue data
 scripts/                      repository discovery and validation
 ```

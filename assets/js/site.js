@@ -258,6 +258,9 @@
     var countEl = plate.querySelector("[data-slider-count]");
     var liveEl = plate.querySelector("[data-slider-live]");
     var ui = plate.querySelector(".shot-slider-ui");
+    var noun = plate.getAttribute("data-slider-noun") || "Screenshot";
+    var fixedOrientation = plate.getAttribute("data-slider-orientation") || "";
+    var noLightbox = plate.hasAttribute("data-slider-nolightbox");
     if (!slider || !scroller || !track || !allSlides.length) return;
     var always = plate.hasAttribute("data-slider-always");
 
@@ -273,7 +276,7 @@
 
     var slides = [];
     var count = 0;
-    var orientation = narrowQuery.matches ? "portrait" : "landscape";
+    var orientation = fixedOrientation || (narrowQuery.matches ? "portrait" : "landscape");
     var index = 0;
     var activeBackdrop = 0;
     var isOpen = false;
@@ -291,7 +294,7 @@
     var scrollLockUntil = 0;
     var scrollFrame = null;
     var dots = [];
-    var AUTOPLAY_MS = 2800;
+    var AUTOPLAY_MS = Number(plate.getAttribute("data-slider-interval")) || 2800;
     var logoHost = plate.querySelector("[data-logo-anim]");
     var logoMarkup = logoHost ? logoHost.innerHTML : "";
 
@@ -350,7 +353,7 @@
       setBackdrop(i, false);
       if (speak && liveEl) {
         var img = slides[i] ? slides[i].querySelector("img") : null;
-        liveEl.textContent = "Screenshot " + (i + 1) + " of " + count + (img && img.alt ? ": " + img.alt : "");
+        liveEl.textContent = noun + " " + (i + 1) + " of " + count + (img && img.alt ? ": " + img.alt : "");
       }
     }
 
@@ -425,7 +428,7 @@
         var dot = document.createElement("button");
         dot.type = "button";
         dot.className = "shot-dot";
-        dot.setAttribute("aria-label", img && img.alt ? "Show screenshot " + (i + 1) + " of " + count + ": " + img.alt : "Show screenshot " + (i + 1) + " of " + count);
+        dot.setAttribute("aria-label", img && img.alt ? "Show " + noun.toLowerCase() + " " + (i + 1) + " of " + count + ": " + img.alt : "Show " + noun.toLowerCase() + " " + (i + 1) + " of " + count);
         dot.setAttribute("aria-current", i === 0 ? "true" : "false");
         dot.addEventListener("click", function (event) {
           event.stopPropagation();
@@ -508,7 +511,7 @@
       goTo(index + 1, true, true);
       holdAuto(2600);
     });
-    if (expandBtn) expandBtn.addEventListener("click", function (event) {
+    if (expandBtn && !noLightbox) expandBtn.addEventListener("click", function (event) {
       event.stopPropagation();
       openLightbox(orientation, index);
     });
@@ -538,6 +541,7 @@
     plate.addEventListener("pointerenter", function (event) {
       if (event.pointerType !== "mouse") return;
       if (recentTouch()) return;
+      if (always) { clearTimer(); return; }
       open();
     });
 
@@ -546,6 +550,7 @@
       if (recentTouch()) return;
       if (isDragging) return;
       if (keyboardActive && plate.contains(document.activeElement)) return;
+      if (always) { scheduleAuto(); return; }
       close();
     });
 
@@ -715,6 +720,7 @@
     else if (reduceQuery.addListener) reduceQuery.addListener(onMotionChange);
 
     function onNarrowChange() {
+      if (fixedOrientation) return;
       var next = narrowQuery.matches ? "portrait" : "landscape";
       if (next !== orientation) setOrientation(next, true);
     }
@@ -734,14 +740,15 @@
 
     /* ---------- Fullscreen screenshot gallery ---------- */
 
-    var lbScroller = lightbox ? lightbox.querySelector("[data-lightbox-scroller]") : null;
-    var lbTrack = lightbox ? lightbox.querySelector("[data-lightbox-track]") : null;
-    var lbTabs = lightbox ? Array.prototype.slice.call(lightbox.querySelectorAll("[data-lightbox-tab]")) : [];
-    var lbClose = lightbox ? lightbox.querySelector("[data-lightbox-close]") : null;
-    var lbPrev = lightbox ? lightbox.querySelector("[data-lightbox-prev]") : null;
-    var lbNext = lightbox ? lightbox.querySelector("[data-lightbox-next]") : null;
-    var lbCount = lightbox ? lightbox.querySelector("[data-lightbox-count]") : null;
-    var lbLive = lightbox ? lightbox.querySelector("[data-lightbox-live]") : null;
+    var lbRoot = (!noLightbox && lightbox) ? lightbox : null;
+    var lbScroller = lbRoot ? lbRoot.querySelector("[data-lightbox-scroller]") : null;
+    var lbTrack = lbRoot ? lbRoot.querySelector("[data-lightbox-track]") : null;
+    var lbTabs = lbRoot ? Array.prototype.slice.call(lbRoot.querySelectorAll("[data-lightbox-tab]")) : [];
+    var lbClose = lbRoot ? lbRoot.querySelector("[data-lightbox-close]") : null;
+    var lbPrev = lbRoot ? lbRoot.querySelector("[data-lightbox-prev]") : null;
+    var lbNext = lbRoot ? lbRoot.querySelector("[data-lightbox-next]") : null;
+    var lbCount = lbRoot ? lbRoot.querySelector("[data-lightbox-count]") : null;
+    var lbLive = lbRoot ? lbRoot.querySelector("[data-lightbox-live]") : null;
 
     var galleryItems = allSlides.map(function (slide) {
       var img = slide.querySelector("img");
@@ -935,7 +942,7 @@
       }
     }
 
-    if (lightbox && lbScroller && lbTrack) {
+    if (lbRoot && lbScroller && lbTrack) {
       lbTabs.forEach(function (tab) {
         tab.addEventListener("click", function () {
           if (!lightboxOpen) return;

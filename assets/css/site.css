@@ -827,6 +827,16 @@ button {
 }
 .brand-tile img { width: 78%; height: 78%; object-fit: contain; }
 .brand-tile svg { width: 78%; height: 78%; }
+.brand-tile--monogram {
+  font-family: var(--font-sans);
+  font-size: clamp(32px, 5.4vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  color: var(--accent);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 28px -18px rgba(16, 20, 28, 0.28);
+}
 
 .plate-caption {
   display: grid;
@@ -1710,6 +1720,7 @@ html.has-reveal [data-reveal].is-revealed { opacity: 1; transform: none; }
 
 .plate--slider { cursor: default; }
 .plate--slider:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.plate--posters .shot-slide img { background: #081a2b; }
 .plate--slider .shot-stage {
   position: relative;
   flex: 1;

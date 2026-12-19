@@ -135,7 +135,7 @@
           <p class="section-index">01</p>
           <h2 class="section-title">Selected work</h2>
         </div>
-        <p class="section-note">Three projects that best show the work: an Android beta, a tested browser tool and an Android notes app. The rest are in the <a href="/work/">catalogue</a>.</p>
+        <p class="section-note">Five projects that best show the work: an Android beta, a Windows memory utility, a tested browser tool, a database case study and a notes app on hold. The rest are in the <a href="/work/">catalogue</a>.</p>
       </div>
 
       <div class="carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Selected projects">
@@ -151,7 +151,7 @@
 
         <div class="carousel-track" tabindex="0" role="group" aria-label="Project slides">
 
-          <article class="slide" role="group" aria-roledescription="slide" aria-label="1 of 3: Norfold">
+          <article class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5: Norfold">
             <div class="slide-grid">
               <div class="slide-body">
                 <p class="slide-index"><span class="bar" aria-hidden="true"></span> 01 / Product</p>
@@ -282,10 +282,36 @@
             </div>
           </article>
 
-          <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3: ReiFold">
+          <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Norlith Cleaner">
             <div class="slide-grid">
               <div class="slide-body">
-                <p class="slide-index"><span class="bar" aria-hidden="true"></span> 02 / Tooling</p>
+                <p class="slide-index"><span class="bar" aria-hidden="true"></span> 02 / Desktop</p>
+                <h3 class="slide-title"><a href="https://github.com/sheikhti1205/NorlithCleaner" rel="noopener">Norlith Cleaner</a></h3>
+                <p class="slide-desc">A compact Windows 11 memory utility and successor to Windows Memory Cleaner, rebuilt in Rust with a floating edge rail. Every build runs all eight memory operations in CI and captures the window and rail for review.</p>
+                <dl class="spec">
+                  <div class="spec-row"><dt class="spec-k">Stack</dt><dd class="spec-v">Rust · Win32 · Direct2D</dd></div>
+                  <div class="spec-row"><dt class="spec-k">Status</dt><dd class="spec-v"><span class="status status--beta" data-live-badge="NorlithCleaner">Beta · v1.0.0-beta.3</span></dd></div>
+                  <div class="spec-row"><dt class="spec-k">Evidence</dt><dd class="spec-v">8 memory operations in CI · window and rail captures</dd></div>
+                </dl>
+                <p class="slide-links">
+                  <a class="text-link" href="https://github.com/sheikhti1205/NorlithCleaner/releases" rel="noopener">Releases <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg></a>
+                  <a class="text-link" href="https://github.com/sheikhti1205/NorlithCleaner" rel="noopener">Source <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg></a>
+                </p>
+              </div>
+              <div class="plate plate--shot" data-tilt>
+                <figure class="shot">
+                  <div class="shot-bar"><span class="shot-url">Norlith Cleaner · Windows 11</span><span class="shot-live">Beta</span></div>
+                  <img src="/assets/img/norlith-overview.png" alt="Norlith Cleaner overview screen with CPU, memory, GPU and disk activity cards above a CPU activity chart." width="992" height="620" loading="lazy">
+                </figure>
+                <div class="plate-caption"><span class="plate-name">Norlith Cleaner</span><span class="plate-sub">Overview screen · captured in CI</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5: ReiFold">
+            <div class="slide-grid">
+              <div class="slide-body">
+                <p class="slide-index"><span class="bar" aria-hidden="true"></span> 03 / Tooling</p>
                 <h3 class="slide-title"><a href="/work/reifold.html">ReiFold</a></h3>
                 <p class="slide-desc">A local-first workspace for planning and finishing work. A browser prototype and a command-line tool share one JSON model; a native Android app is in development. No build step, no runtime dependency, and a Pages deploy gated on the tests.</p>
                 <dl class="spec">
@@ -299,20 +325,67 @@
                   <a class="text-link" href="https://github.com/sheikhti1205/reifold" rel="noopener">Source <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg></a>
                 </p>
               </div>
-              <div class="plate plate--shot" data-tilt>
-                <figure class="shot">
-                  <div class="shot-bar"><span class="shot-url">sheikhti1205.github.io/reifold/</span><span class="shot-live">Prototype live</span></div>
-                  <img src="/assets/img/reifold-live.png" alt="ReiFold browser prototype showing a Kanban board with In Progress and To Do lanes." width="1440" height="900" loading="lazy">
-                </figure>
-                <div class="plate-caption"><span class="plate-name">ReiFold</span><span class="plate-sub">Live browser prototype · December 2026</span></div>
+              <div class="plate">
+                <div class="plate-top"><span>Web · CLI · Android</span><span>Prototype live</span></div>
+                <div class="plate-mark"><span class="brand-tile brand-tile--monogram" aria-hidden="true">RF</span></div>
+                <div class="plate-caption"><span class="plate-name">ReiFold</span><span class="plate-sub">Local-first planning workspace</span></div>
               </div>
             </div>
           </article>
 
-          <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3: LNotes">
+          <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5: DBMS Project">
             <div class="slide-grid">
               <div class="slide-body">
-                <p class="slide-index"><span class="bar" aria-hidden="true"></span> 03 / Mobile</p>
+                <p class="slide-index"><span class="bar" aria-hidden="true"></span> 04 / Data</p>
+                <h3 class="slide-title"><a href="/work/dbms.html">DBMS Project</a></h3>
+                <p class="slide-desc">A normalized environmental database built from Bangladesh weather, water and land records: 730,324 rows across 21 tables, four source organisations and 28 relationships, with an interactive ERD, disagreement ledger and poster series.</p>
+                <dl class="spec">
+                  <div class="spec-row"><dt class="spec-k">Stack</dt><dd class="spec-v">Python · SQL · SQLite · MySQL</dd></div>
+                  <div class="spec-row"><dt class="spec-k">Status</dt><dd class="spec-v"><span class="status status--paused">Coursework</span></dd></div>
+                  <div class="spec-row"><dt class="spec-k">Evidence</dt><dd class="spec-v">21 tables · 28 relationships · 730,324 rows</dd></div>
+                </dl>
+                <p class="slide-links">
+                  <a class="text-link" href="/work/dbms.html">Case study <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-right"></use></svg></a>
+                  <a class="text-link" href="https://github.com/sheikhti1205/DBMS_Project" rel="noopener">Source <svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg></a>
+                </p>
+              </div>
+              <div class="plate plate--shot plate--slider plate--posters" data-slider-plate data-slider-always data-slider-orientation="portrait" data-slider-noun="Poster" data-slider-nolightbox data-slider-interval="4600" data-tilt>
+                <figure class="shot">
+                  <div class="shot-bar"><span class="shot-url">Poster series · 7 sheets</span><span class="shot-live">Coursework</span></div>
+                  <div class="shot-stage">
+                    <div class="shot-slider" data-slider aria-hidden="true">
+                      <div class="shot-slider-backdrop" data-slider-backdrop aria-hidden="true"><span class="shot-slider-bg"></span><span class="shot-slider-bg"></span></div>
+                      <div class="shot-slider-scroller" data-slider-scroller>
+                        <div class="shot-slider-track" data-slider-track>
+                          <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/dbms-posters/poster-01.png" alt="The headline: 730,324 rows, one schema — the poster ERD fragment highlights 8 of the 21 tables." width="1080" height="1350" loading="lazy" decoding="async" draggable="false"></figure>
+                          <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/dbms-posters/poster-02.png" alt="Source register and row funnel — four source organisations and counts of 62 blocks, 3,448,470 values read, 791,701 rows offered and 730,324 rows loaded." width="1080" height="1350" loading="lazy" decoding="async" draggable="false"></figure>
+                          <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/dbms-posters/poster-03.png" alt="Normalization receipt — 0NF to BCNF stages, 39,591 displaced source values and 56 quarantined rows or values." width="1080" height="1350" loading="lazy" decoding="async" draggable="false"></figure>
+                          <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/dbms-posters/poster-04.png" alt="Schema atlas — a simplified domain map of the 21 tables across time, climate, water, forest and industry." width="1080" height="1350" loading="lazy" decoding="async" draggable="false"></figure>
+                          <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/dbms-posters/poster-05.png" alt="Exclusion ledger — 39,591 displaced values, 56 quarantined rows or values, 40 unmapped stations, BMD to BRRI to BBS precedence and monthly derivation rules." width="1080" height="1350" loading="lazy" decoding="async" draggable="false"></figure>
+                          <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/dbms-posters/poster-06.png" alt="Build receipt — the database is already built, checked in one command and queryable immediately, covering 1948 to 2024." width="1080" height="1350" loading="lazy" decoding="async" draggable="false"></figure>
+                          <figure class="shot-slide" data-orientation="portrait"><img src="/assets/img/dbms-posters/poster-07.png" alt="Team roster — four students of ByteForge Group 07 with their primary ownership areas." width="1080" height="1350" loading="lazy" decoding="async" draggable="false"></figure>
+                        </div>
+                      </div>
+                      <div class="shot-slider-count" data-slider-count aria-hidden="true">01 / 07</div>
+                      <div class="shot-slider-ui">
+                        <button class="shot-slider-btn" type="button" data-slider-prev aria-label="Previous poster"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-left"></use></svg></button>
+                        <div class="shot-slider-dots" data-slider-dots role="group" aria-label="Choose a poster"></div>
+                        <button class="shot-slider-btn" type="button" data-slider-next aria-label="Next poster"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-chevron-right"></use></svg></button>
+                        <a class="shot-slider-btn shot-slider-expand" href="/work/dbms.html#posters" aria-label="Open the poster series" title="Open the poster series"><svg aria-hidden="true"><use href="/assets/icons/sprite.svg#i-arrow-up-right"></use></svg></a>
+                      </div>
+                      <span class="sr-only" data-slider-live aria-live="polite"></span>
+                    </div>
+                  </div>
+                </figure>
+                <div class="plate-caption"><span class="plate-name">DBMS Project</span><span class="plate-sub">Seven-poster series · 01–07</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5: LNotes">
+            <div class="slide-grid">
+              <div class="slide-body">
+                <p class="slide-index"><span class="bar" aria-hidden="true"></span> 05 / Mobile</p>
                 <h3 class="slide-title"><a href="/work/lnotes.html">LNotes</a></h3>
                 <p class="slide-desc">A local-first, Markdown-first notes project: a React web prototype and a native Kotlin and Jetpack Compose Android app, with two tagged alpha releases and a Gradle build workflow.</p>
                 <dl class="spec">
@@ -337,8 +410,10 @@
 
         <div class="dots" role="group" aria-label="Choose a project">
           <button class="dot" type="button" data-dot aria-label="Go to project 1: Norfold" aria-current="true"></button>
-          <button class="dot" type="button" data-dot aria-label="Go to project 2: ReiFold"></button>
-          <button class="dot" type="button" data-dot aria-label="Go to project 3: LNotes"></button>
+          <button class="dot" type="button" data-dot aria-label="Go to project 2: Norlith Cleaner"></button>
+          <button class="dot" type="button" data-dot aria-label="Go to project 3: ReiFold"></button>
+          <button class="dot" type="button" data-dot aria-label="Go to project 4: DBMS Project"></button>
+          <button class="dot" type="button" data-dot aria-label="Go to project 5: LNotes"></button>
         </div>
       </div>
     </div>
