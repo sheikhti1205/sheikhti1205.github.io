@@ -305,9 +305,37 @@
 
     function pad(n) { return n < 10 ? "0" + n : String(n); }
 
+    function slideLabel(slide) {
+      if (!slide) return "";
+      var img = slide.querySelector("img");
+      if (img && img.getAttribute("alt")) return img.getAttribute("alt");
+      return slide.getAttribute("data-label") || "";
+    }
+
     function slideSrc(i) {
       var img = slides[i] ? slides[i].querySelector("img") : null;
       return img ? img.getAttribute("src") : "";
+    }
+
+    function scaleLiveSlides() {
+      slides.forEach(function (slide) {
+        if (slide.hidden) return;
+        var frame = slide.querySelector(".shot-live-frame");
+        var canvas = frame ? frame.querySelector(".poster-canvas") : null;
+        if (!frame || !canvas) return;
+        var cs = window.getComputedStyle(slide);
+        var padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+        var padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+        var availW = slide.clientWidth - padX;
+        var availH = slide.clientHeight - padY;
+        if (availW <= 0 || availH <= 0) return;
+        var baseW = canvas.offsetWidth || 1;
+        var baseH = canvas.offsetHeight || 1;
+        var scale = Math.min(availW / baseW, availH / baseH);
+        frame.style.width = Math.round(baseW * scale) + "px";
+        frame.style.height = Math.round(baseH * scale) + "px";
+        canvas.style.transform = "scale(" + scale + ")";
+      });
     }
 
     function setBackdrop(i, instant) {
@@ -352,8 +380,8 @@
       if (countEl) countEl.textContent = pad(i + 1) + " / " + pad(count);
       setBackdrop(i, false);
       if (speak && liveEl) {
-        var img = slides[i] ? slides[i].querySelector("img") : null;
-        liveEl.textContent = noun + " " + (i + 1) + " of " + count + (img && img.alt ? ": " + img.alt : "");
+        var label = slideLabel(slides[i]);
+        liveEl.textContent = noun + " " + (i + 1) + " of " + count + (label ? ": " + label : "");
       }
     }
 
@@ -424,11 +452,11 @@
       while (dotsWrap.firstChild) dotsWrap.removeChild(dotsWrap.firstChild);
       dots = [];
       slides.forEach(function (slide, i) {
-        var img = slide.querySelector("img");
+        var label = slideLabel(slide);
         var dot = document.createElement("button");
         dot.type = "button";
         dot.className = "shot-dot";
-        dot.setAttribute("aria-label", img && img.alt ? "Show " + noun.toLowerCase() + " " + (i + 1) + " of " + count + ": " + img.alt : "Show " + noun.toLowerCase() + " " + (i + 1) + " of " + count);
+        dot.setAttribute("aria-label", label ? "Show " + noun.toLowerCase() + " " + (i + 1) + " of " + count + ": " + label : "Show " + noun.toLowerCase() + " " + (i + 1) + " of " + count);
         dot.setAttribute("aria-current", i === 0 ? "true" : "false");
         dot.addEventListener("click", function (event) {
           event.stopPropagation();
@@ -467,6 +495,7 @@
       buildDots();
       clearTimer();
       resetSlider();
+      scaleLiveSlides();
       if (restart && isOpen) {
         warmImages();
         scheduleAuto(AUTOPLAY_MS);
@@ -729,6 +758,7 @@
 
     if ("ResizeObserver" in window) {
       var resizeObserver = new ResizeObserver(function () {
+        scaleLiveSlides();
         if (!isOpen) return;
         var previous = scroller.style.scrollBehavior;
         scroller.style.scrollBehavior = "auto";
@@ -1046,6 +1076,7 @@
     }
 
     setOrientation(orientation, false);
+    if (typeof window.requestAnimationFrame === "function") window.requestAnimationFrame(scaleLiveSlides);
     if (always) open();
     }
   })();

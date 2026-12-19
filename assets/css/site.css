@@ -1721,6 +1721,43 @@ html.has-reveal [data-reveal].is-revealed { opacity: 1; transform: none; }
 .plate--slider { cursor: default; }
 .plate--slider:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .plate--posters .shot-slide img { background: #081a2b; }
+.plate--posters .shot-slider,
+.plate--posters .shot-slider-backdrop { background: var(--bg-raised); }
+.plate--posters .shot-slider::after { display: none; }
+.plate--posters .shot-slider-count { background: var(--bg-raised); border-color: var(--border-strong); color: var(--text-2); }
+.plate--posters .shot-slider-ui { background: var(--bg-raised); border-color: var(--border-strong); }
+.plate--posters .shot-slider-btn { color: var(--text); text-decoration: none; }
+.plate--posters .shot-slider-btn:hover { background: var(--surface); }
+.plate--posters .shot-slider-btn:focus-visible { outline-color: var(--accent); }
+.plate--posters .shot-slider-expand::before { background: var(--border-strong); }
+.plate--posters .shot-dot::before { background: var(--border-strong); }
+.plate--posters .shot-dot:hover::before { background: var(--text-2); }
+.plate--posters .shot-dot[aria-current="true"]::before { background: var(--text); }
+
+/* Live HTML poster slides in the DBMS plate */
+.shot-slide--live { place-items: center; }
+.shot-live-frame {
+  position: relative;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--bg-raised);
+  box-shadow: 0 0 0 1px var(--border-strong), 0 14px 30px -18px rgba(16, 20, 28, 0.35);
+  opacity: 0.72;
+  transform: scale(0.96) translateY(6px);
+  transition: opacity 420ms var(--ease), transform 520ms var(--ease);
+}
+.shot-slide.is-active .shot-live-frame { opacity: 1; transform: none; }
+.shot-live-frame .poster-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  pointer-events: none;
+}
+.shot-slide--live[data-orientation="landscape"] .poster-canvas { width: 1440px; height: 900px; }
+.shot-slide--live[data-orientation="portrait"] .poster-canvas { width: 1080px; height: 1350px; }
 .plate--slider .shot-stage {
   position: relative;
   flex: 1;
