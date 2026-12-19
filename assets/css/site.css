@@ -1591,7 +1591,7 @@ button {
   .note-row { grid-template-columns: 1fr auto; gap: var(--s2) var(--s4); }
   .note-date { grid-column: 1 / -1; }
   .project-row { grid-template-columns: 44px minmax(0, 1fr); }
-  .project-links { grid-column: 2; justify-content: flex-start; margin-top: 6px; }
+  .project-links { grid-column: 2; justify-content: flex-start; margin-top: 6px; flex-wrap: wrap; gap: 8px var(--s4); min-width: 0; }
   .resume-section { grid-template-columns: 1fr; gap: var(--s3); }
   .resume-head { grid-template-columns: 1fr; }
   .resume-contact { text-align: left; }
